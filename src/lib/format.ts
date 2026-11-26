@@ -1,4 +1,5 @@
 import { SITE } from "../data/site";
+import { freeThreshold } from "./sale";
 
 const nf = new Intl.NumberFormat("sr-RS", { maximumFractionDigits: 0 });
 
@@ -20,5 +21,10 @@ export function discountPct(price: number, compareAt: number | null): number | n
 
 /** Koliko još do besplatne dostave; 0 znači da je ostvarena */
 export function toFreeShipping(subtotal: number): number {
-  return Math.max(0, SITE.freeShippingThreshold - subtotal);
+  return Math.max(0, freeThreshold(SITE.freeShippingThreshold) - subtotal);
+}
+
+/** Iznos stavke u korpi: u akciji precrtan stari iznos pa novi (samo brojevi, bezbedno za innerHTML). */
+export function lineHtml(it: { price: number; qty: number; was?: number }): string {
+  return (it.was && it.was !== it.price ? `<s class="line__old">${money(it.was * it.qty)}</s> ` : "") + money(it.price * it.qty);
 }

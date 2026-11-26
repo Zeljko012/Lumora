@@ -13,6 +13,7 @@ import { withBase } from "../lib/url";
   <div class="container">
     <Breadcrumbs items={[{ label: "Korpa" }]} />
     <h1 class="page-h1">Korpa</h1>
+    <p class="k-sale on-sale"><b>Crni petak −20%</b> je već uračunat u cene · akcija traje do nedelje u ponoć <span data-sale-countdown></span></p>
 
     <div class="cart" data-cart hidden>
       <ul class="cart__list" data-list></ul>
@@ -59,6 +60,18 @@ import { withBase } from "../lib/url";
 </template>
 
 <style>
+  .k-sale {
+    margin: 0 0 1.25rem;
+    padding: 0.7rem 0.9rem;
+    background: #141110;
+    color: #f4ecdd;
+    border-radius: 10px;
+    font-size: 0.9rem;
+  }
+  .k-sale b,
+  .k-sale span {
+    color: #e0b872;
+  }
   .page-h1 {
     font-size: var(--step-3);
     padding-block: 0.5rem 1.5rem;
@@ -220,7 +233,7 @@ import { withBase } from "../lib/url";
 
 <script>
   import { getCart, setQty, removeItem, cartSubtotal, onCartChange, type CartItem } from "../lib/cart";
-  import { money, toFreeShipping, amount } from "../lib/format";
+  import { money, toFreeShipping, amount, lineHtml } from "../lib/format";
   import { SITE } from "../data/site";
   import { withBase } from "../lib/url";
 
@@ -248,7 +261,7 @@ import { withBase } from "../lib/url";
       node.querySelector<HTMLElement>("[data-name]")!.textContent = it.name;
       node.querySelector<HTMLElement>("[data-color]")!.textContent = `Boja: ${it.colorLabel}`;
       node.querySelector<HTMLElement>("[data-qty]")!.textContent = String(it.qty);
-      node.querySelector<HTMLElement>("[data-line]")!.textContent = money(it.price * it.qty);
+      node.querySelector<HTMLElement>("[data-line]")!.innerHTML = lineHtml(it);
       node.querySelector("[data-dec]")!.addEventListener("click", () => setQty(it.key, it.qty - 1));
       node.querySelector("[data-inc]")!.addEventListener("click", () => setQty(it.key, it.qty + 1));
       node.querySelector("[data-remove]")!.addEventListener("click", () => removeItem(it.key));

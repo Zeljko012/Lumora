@@ -426,3 +426,45 @@ p {
     transform: translateY(8px);
   }
 }
+
+/* ---------- akcija (Crni petak): prekidač je html[data-sale="on"], v. src/lib/sale.ts i SaleKit ---------- */
+html:not([data-sale="on"]) .on-sale {
+  display: none !important;
+}
+html[data-sale="on"] .off-sale {
+  display: none !important;
+}
+.pr__old {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+  font-weight: 500;
+  margin-right: 0.4rem;
+}
+.pr__new {
+  color: var(--sale, #b23b2e);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+:root[data-theme="dark"] .pr__new {
+  color: #e8a07a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pr__new {
+    color: #e8a07a;
+  }
+}
+.line__old {
+  color: var(--ink-soft);
+  font-weight: 500;
+  margin-right: 0.25rem;
+}
+.sale-pill {
+  display: inline-block;
+  background: #141110;
+  color: #e0b872;
+  font: 700 0.7rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.55rem;
+  border-radius: 6px;
+}

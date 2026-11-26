@@ -8,12 +8,16 @@ export interface CartItem {
   name: string;
   color: string;
   colorLabel: string;
+  /** cena koju kupac plaća sada (u akciji već umanjena) */
   price: number;
+  /** obična cena, samo kad je akcija u toku (za precrtan prikaz) */
+  was?: number;
   image: string;
   qty: number;
 }
 
 import { px } from "./pixel";
+import { effPrice } from "./sale";
 
 export type CartInput = Omit<CartItem, "key" | "qty">;
 
@@ -36,6 +40,17 @@ function read(): CartItem[] {
   }
 }
 
+/**
+ * U localStorage-u se uvek čuva OBIČNA cena. Cena koju kupac vidi i plaća računa se pri svakom čitanju
+ * (akcija se uključuje i isključuje po vremenu), pa stara korpa nikad ne zadrži pogrešnu cenu.
+ */
+function view(items: CartItem[]): CartItem[] {
+  return items.map((i) => {
+    const p = effPrice(i.price);
+    return p === i.price ? { ...i, was: undefined } : { ...i, price: p, was: i.price };
+  });
+}
+
 function write(items: CartItem[]): void {
   try {
     localStorage.setItem(KEY, JSON.stringify(items));
@@ -43,7 +58,7 @@ function write(items: CartItem[]): void {
     /* private mode / quota — ignoriši */
   }
   if (typeof window !== "undefined") {
-    window.dispatchEvent(new CustomEvent(EVENT, { detail: items }));
+    window.dispatchEvent(new CustomEvent(EVENT, { detail: view(items) }));
   }
 }
 
@@ -64,7 +79,7 @@ export function getCartId(): string {
 }
 
 export function getCart(): CartItem[] {
-  return read();
+  return view(read());
 }
 
 export function cartCount(): number {
@@ -72,7 +87,7 @@ export function cartCount(): number {
 }
 
 export function cartSubtotal(): number {
-  return read().reduce((s, i) => s + i.price * i.qty, 0);
+  return view(read()).reduce((s, i) => s + i.price * i.qty, 0);
 }
 
 export function addItem(input: CartInput, qty = 1): CartItem[] {
@@ -87,10 +102,10 @@ export function addItem(input: CartInput, qty = 1): CartItem[] {
   write(items);
   px("AddToCart", {
     content_ids: [input.slug],
-    contents: [{ id: input.slug, quantity: qty, item_price: input.price }],
+    contents: [{ id: input.slug, quantity: qty, item_price: effPrice(input.price) }],
     content_type: "product",
     content_name: input.name,
-    value: input.price * qty,
+    value: effPrice(input.price) * qty,
     currency: "RSD",
   });
   return items;
@@ -105,13 +120,13 @@ export function setQty(key: string, qty: number): CartItem[] {
     if (it) it.qty = Math.min(MAX_QTY, qty);
   }
   write(items);
-  return items;
+  return view(items);
 }
 
 export function removeItem(key: string): CartItem[] {
   const items = read().filter((i) => i.key !== key);
   write(items);
-  return items;
+  return view(items);
 }
 
 export function clearCart(): void {
@@ -119,7 +134,7 @@ export function clearCart(): void {
 }
 
 export function onCartChange(cb: (items: CartItem[]) => void): () => void {
-  const handler = (e: Event) => cb((e as CustomEvent<CartItem[]>).detail ?? read());
+  const handler = () => cb(view(read()));
   window.addEventListener(EVENT, handler);
   return () => window.removeEventListener(EVENT, handler);
 }

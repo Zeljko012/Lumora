@@ -1,0 +1,8 @@
+---
+// Prag besplatne dostave: obično 6.000 RSD, u akciji precrtano 6.000 pa 5.000 RSD.
+import { SITE } from "../data/site";
+import { SALE } from "../lib/sale";
+import { money } from "../lib/format";
+---
+
+<span class="off-sale">{money(SITE.freeShippingThreshold)}</span><span class="on-sale"><s>{money(SITE.freeShippingThreshold)}</s> <b>{money(SALE.freeShipping)}</b></span>

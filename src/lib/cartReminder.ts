@@ -4,6 +4,7 @@
 import { Resend } from "resend";
 import { SITE } from "../data/site";
 import { PRODUCTS } from "../data/products";
+import { salePrice } from "./sale";
 import { sbDelete, sbInsert, sbSelect, supabaseConfigured } from "./supabase";
 
 export const FIRST_AFTER_MIN = 60;
@@ -47,7 +48,8 @@ export function cleanItems(raw: unknown): ReminderItem[] {
   for (const it of raw.slice(0, 20)) {
     const p = PRODUCTS.find((x) => x.slug === it?.slug);
     if (!p) continue;
-    const allowed = [p.price, ...(p.options ?? []).map((o) => o.price)];
+    const regular = [p.price, ...(p.options ?? []).map((o) => o.price)];
+    const allowed = [...regular, ...regular.map(salePrice)];
     const price = allowed.includes(Number(it.price)) ? Number(it.price) : p.price;
     const qty = Math.min(20, Math.max(1, Math.floor(Number(it.qty) || 1)));
     // boja: samo slova, razmaci i nekoliko znakova, kratko

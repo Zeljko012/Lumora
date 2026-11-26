@@ -7,6 +7,8 @@ import CartDrawer from "../components/CartDrawer.astro";
 import ConsentBanner from "../components/ConsentBanner.astro";
 import NovoPopup from "../components/NovoPopup.astro";
 import { SITE } from "../data/site";
+import { SALE } from "../lib/sale";
+import SaleKit from "../components/SaleKit.astro";
 import { withBase } from "../lib/url";
 
 interface Props {
@@ -85,6 +87,21 @@ const umamiId = import.meta.env.PUBLIC_UMAMI_ID as string | undefined;
 
     <Seo title={title} description={description} image={image} type={type} noindex={noindex} />
 
+    <script is:inline define:vars={{ saleStart: SALE.startsAt, saleEnd: SALE.endsAt }}>
+      // Akcija (Crni petak) se uključuje po vremenu, pre prvog iscrtavanja (bez treptaja cena). Probno: ?sale=1 (isključuje ?sale=0)
+      (function () {
+        var on = false;
+        try {
+          var q = new URLSearchParams(location.search).get("sale");
+          if (q === "1") sessionStorage.setItem("lumora.sale", "1");
+          if (q === "0") sessionStorage.removeItem("lumora.sale");
+          on = sessionStorage.getItem("lumora.sale") === "1";
+        } catch (e) {}
+        var n = Date.now();
+        document.documentElement.setAttribute("data-sale", on || (n >= saleStart && n < saleEnd) ? "on" : "off");
+      })();
+    </script>
+
     <script is:inline>
       // Spreči treptaj teme pre učitavanja CSS-a
       try {
@@ -120,6 +137,7 @@ const umamiId = import.meta.env.PUBLIC_UMAMI_ID as string | undefined;
     <CartDrawer />
     <ConsentBanner />
     <NovoPopup />
+    <SaleKit />
     <div class="toast-wrap" data-toast-wrap aria-live="polite"></div>
 
     <script>

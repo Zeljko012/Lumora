@@ -2,6 +2,8 @@
 import Base from "../../layouts/Base.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ProductCard from "../../components/ProductCard.astro";
+import Price from "../../components/Price.astro";
+import { SALE } from "../../lib/sale";
 import { SITE, PRODUCT_COLORS } from "../../data/site";
 import {
   PRODUCTS,
@@ -169,8 +171,13 @@ const gallery = p.images.map((im) => ({
         <p class="info__price">
           {p.compareAt && <span class="price__old">{money(p.compareAt)}</span>}
           <span class:list={["price", "info__now", { "price__now--sale": !!p.compareAt }]} data-price-now>
-            {money(p.price)}
+            <Price value={p.price} prefix={p.options && p.options.length > 1 ? "od " : ""} />
           </span>
+          <span class="sale-pill on-sale">−{SALE.percent}%</span>
+        </p>
+        <p class="sale-note on-sale">
+          <b>{SALE.name}: −{SALE.percent}% na sve.</b> Akcija traje {SALE.untilText}
+          <span class="sale-note__t" data-sale-countdown></span>
         </p>
 
         <p class="info__lead">{p.lead}</p>
@@ -205,7 +212,7 @@ const gallery = p.images.map((im) => ({
                         checked={i === 0}
                       />
                       <span class="opt__l">{o.label}{o.pieces > 1 ? ` (${o.pieces} komada)` : ""}</span>
-                      <span class="opt__p">{money(o.price)}</span>
+                      <Price class="opt__p" value={o.price} />
                     </label>
                   ))}
                 </div>
@@ -262,10 +269,12 @@ const gallery = p.images.map((im) => ({
             </div>
             <button type="submit" class="btn btn--lg buy__add">Dodaj u korpu</button>
           </div>
+          <p class="buy__sale on-sale">⏳ {SALE.name} −{SALE.percent}%: akcija traje {SALE.untilText}. Poruči na vreme.</p>
         </form>
 
         <ul class="usp">
-          <li>Besplatna dostava preko {money(SITE.freeShippingThreshold)}</li>
+          <li class="off-sale">Besplatna dostava preko {money(SITE.freeShippingThreshold)}</li>
+          <li class="on-sale">Besplatna dostava preko <s>{money(SITE.freeShippingThreshold)}</s> <b>{money(SALE.freeShipping)}</b> dok traje akcija</li>
           <li>Izrada u Srbiji, {SITE.deliveryTime}</li>
           <li>{SITE.paymentNote}</li>
           <li>Materijal: PLA, plastika biljnog porekla</li>
@@ -645,6 +654,37 @@ const gallery = p.images.map((im) => ({
     gap: clamp(1.5rem, 4vw, 3rem);
     border-top: 1px solid var(--line);
   }
+  .buy__sale {
+    margin: 0.6rem 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .sale-note {
+    margin: 0.2rem 0 0.9rem;
+    padding: 0.7rem 0.9rem;
+    background: #141110;
+    color: #f4ecdd;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  .sale-note b {
+    color: #e0b872;
+  }
+  .sale-note__t {
+    display: inline-block;
+    margin-left: 0.35rem;
+    color: #e0b872;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .sale-note__t:empty {
+    display: none;
+  }
+  .info__price .sale-pill {
+    margin-left: 0.6rem;
+    vertical-align: middle;
+  }
   .pnote {
     font-size: 0.85rem;
     color: var(--ink-soft);
@@ -681,6 +721,7 @@ const gallery = p.images.map((im) => ({
 <script>
   import { addItem } from "../../lib/cart";
   import { px } from "../../lib/pixel";
+  import { salePrice } from "../../lib/sale";
 
   // ── Galerija ────────────────────────────────────────────────────────
   const gallery = document.querySelector<HTMLElement>("[data-gallery]");
@@ -750,7 +791,18 @@ const gallery = p.images.map((im) => ({
       const fallback = ["prve figure", "druge figure", "treće figure"];
       const legendFor = (i: number) => (pieces > 1 || labels.length ? `Boja ${labels[i] ?? fallback[i] ?? ""}`.trim() : "Boja");
       if (optName) optName.textContent = o.dataset.label || "";
-      if (priceEl) priceEl.textContent = `${fmt.format(Number(o.dataset.price))} RSD`;
+      if (priceEl) {
+        // obična cena (precrtana u akciji) i akcijska cena izabrane opcije
+        const v = Number(o.dataset.price);
+        const set = (sel: string, n: number) => {
+          const el = priceEl.querySelector<HTMLElement>(sel);
+          if (el) el.textContent = `${fmt.format(n)} RSD`;
+        };
+        priceEl.querySelector(".pr__pre")?.remove();
+        set(".pr__reg", v);
+        set(".pr__old", v);
+        set(".pr__new", salePrice(v));
+      }
       if (colorLegend) colorLegend.textContent = legendFor(0);
       form.querySelectorAll<HTMLElement>("[data-colors-n]").forEach((fs) => {
         const n = Number(fs.dataset.colorsN);

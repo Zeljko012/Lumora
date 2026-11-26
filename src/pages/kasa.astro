@@ -102,6 +102,7 @@ import { withBase } from "../lib/url";
 
       <aside class="co__summary">
         <h2>Vaša porudžbina</h2>
+        <p class="co__sale on-sale"><b>Crni petak −20%</b> je već uračunat u cene. Akcija traje do nedelje u ponoć <span data-sale-countdown></span></p>
         <ul class="co__items" data-items></ul>
         <div class="co__line"><span>Međuzbir</span><span class="price" data-subtotal></span></div>
         <div class="co__line"><span>Dostava</span><span data-shipping></span></div>
@@ -234,6 +235,19 @@ import { withBase } from "../lib/url";
       top: 90px;
     }
   }
+  .co__sale {
+    margin: 0 0 0.9rem;
+    padding: 0.6rem 0.75rem;
+    background: #141110;
+    color: #f4ecdd;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+  .co__sale b,
+  .co__sale span {
+    color: #e0b872;
+  }
   .co__summary h2 {
     font-size: 1.2rem;
     margin-bottom: 1rem;
@@ -304,7 +318,7 @@ import { withBase } from "../lib/url";
 
 <script>
   import { getCart, cartSubtotal, clearCart, getCartId } from "../lib/cart";
-  import { money, toFreeShipping, amount } from "../lib/format";
+  import { money, toFreeShipping, amount, lineHtml } from "../lib/format";
   import { SITE } from "../data/site";
   import { withBase } from "../lib/url";
   import { px } from "../lib/pixel";
@@ -343,7 +357,7 @@ import { withBase } from "../lib/url";
       img.alt = it.name;
       n.querySelector<HTMLElement>("[data-name]")!.textContent = it.name;
       n.querySelector<HTMLElement>("[data-meta]")!.textContent = `${it.colorLabel} · ${it.qty} kom`;
-      n.querySelector<HTMLElement>("[data-line]")!.textContent = money(it.price * it.qty);
+      n.querySelector<HTMLElement>("[data-line]")!.innerHTML = lineHtml(it);
       itemsEl.appendChild(n);
     }
 

@@ -1,0 +1,40 @@
+---
+// Pokreće akciju u pregledaču: prebacuje html[data-sale] kad akcija počne/završi (bez osvežavanja stranice)
+// i ažurira odbrojavanje ([data-sale-countdown]).
+---
+
+<script>
+  import { SALE } from "../lib/sale";
+
+  const root = document.documentElement;
+  const pad = (n: number) => String(n).padStart(2, "0");
+
+  function forced(): boolean {
+    try {
+      return sessionStorage.getItem("lumora.sale") === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  function tick() {
+    const now = Date.now();
+    const on = forced() || (now >= SALE.startsAt && now < SALE.endsAt);
+    const was = root.dataset.sale === "on";
+    if (on !== was) {
+      root.dataset.sale = on ? "on" : "off";
+      // korpa i cene se preračunavaju
+      window.dispatchEvent(new CustomEvent("lumora:cart"));
+    }
+    const left = Math.max(0, SALE.endsAt - now);
+    const s = Math.floor(left / 1000);
+    const d = Math.floor(s / 86400);
+    const txt = on ? `još ${d > 0 ? d + "d " : ""}${pad(Math.floor((s % 86400) / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}` : "";
+    document.querySelectorAll<HTMLElement>("[data-sale-countdown]").forEach((el) => {
+      if (el.textContent !== txt) el.textContent = txt;
+    });
+  }
+
+  tick();
+  window.setInterval(tick, 1000);
+</script>

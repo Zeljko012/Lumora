@@ -52,11 +52,13 @@ const ld = {
     })),
   },
 };
+import SaleStrip from "../../components/SaleStrip.astro";
 ---
 
 <Base title={seo.title} description={fill(seo.description, vars)} jsonLd={[ld]}>
   <div class="container">
     <Breadcrumbs items={[{ label: "Prodavnica", href: "/prodavnica" }, { label: meta.title }]} />
+    <SaleStrip />
     <header class="listing-head">
       <h1>{seo.h1}</h1>
       <p>{meta.intro}</p>

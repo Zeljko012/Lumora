@@ -1,4 +1,5 @@
 ---
+import { SALE } from "../lib/sale";
 import { SITE } from "../data/site";
 import { withBase } from "../lib/url";
 ---
@@ -22,6 +23,8 @@ import { withBase } from "../lib/url";
       </svg>
     </button>
   </header>
+
+  <p class="cd-sale on-sale"><b>{SALE.name} −{SALE.percent}%</b> · akcija traje {SALE.untilText} <span data-sale-countdown></span></p>
 
   <div class="cd-ship" data-cart-ship hidden>
     <div class="cd-ship__bar"><span data-cart-ship-fill></span></div>
@@ -118,6 +121,18 @@ import { withBase } from "../lib/url";
     font-size: 1.25rem;
   }
 
+  .cd-sale {
+    margin: 0;
+    padding: 0.55rem 1.25rem;
+    background: #141110;
+    color: #f4ecdd;
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+  .cd-sale b,
+  .cd-sale span {
+    color: #e0b872;
+  }
   .cd-ship {
     padding: 0.9rem 1.1rem;
     border-bottom: 1px solid var(--line);
@@ -268,8 +283,9 @@ import { withBase } from "../lib/url";
     onCartChange,
     type CartItem,
   } from "../lib/cart";
-  import { money, toFreeShipping, amount } from "../lib/format";
+  import { money, toFreeShipping, amount, lineHtml } from "../lib/format";
   import { SITE } from "../data/site";
+  import { freeThreshold } from "../lib/sale";
   import { withBase } from "../lib/url";
 
   const drawer = document.querySelector<HTMLElement>("[data-cart-drawer]")!;
@@ -349,7 +365,7 @@ import { withBase } from "../lib/url";
       node.querySelector<HTMLElement>("[data-name]")!.textContent = it.name;
       node.querySelector<HTMLElement>("[data-color]")!.textContent = `Boja: ${it.colorLabel}`;
       node.querySelector<HTMLElement>("[data-qty]")!.textContent = String(it.qty);
-      node.querySelector<HTMLElement>("[data-line]")!.textContent = money(it.price * it.qty);
+      node.querySelector<HTMLElement>("[data-line]")!.innerHTML = lineHtml(it);
       node
         .querySelector("[data-dec]")!
         .addEventListener("click", () => setQty(it.key, it.qty - 1));
@@ -366,7 +382,7 @@ import { withBase } from "../lib/url";
     subtotalEl.textContent = money(sub);
 
     const left = toFreeShipping(sub);
-    const pct = Math.min(1, sub / SITE.freeShippingThreshold);
+    const pct = Math.min(1, sub / freeThreshold(SITE.freeShippingThreshold));
     shipFill.style.transform = `scaleX(${pct})`;
     shipText.textContent =
       left === 0

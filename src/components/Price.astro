@@ -1,0 +1,15 @@
+---
+// Cena sa akcijom: van akcije se vidi obična cena, u akciji precrtana stara + nova (prekidač je html[data-sale="on"], v. SaleKit).
+import { money } from "../lib/format";
+import { salePrice } from "../lib/sale";
+
+interface Props {
+  value: number;
+  /** npr. "od " kod proizvoda sa više opcija */
+  prefix?: string;
+  class?: string;
+}
+const { value, prefix = "", class: cls = "" } = Astro.props;
+---
+
+<span class:list={["pr", cls]} data-pr={value}>{prefix && <span class="pr__pre">{prefix}</span>}<span class="off-sale pr__reg">{money(value)}</span><span class="on-sale pr__sale"><s class="pr__old">{money(value)}</s><b class="pr__new">{money(salePrice(value))}</b></span></span>

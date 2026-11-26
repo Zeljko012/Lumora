@@ -3,6 +3,8 @@ import { deflateRawSync } from "node:zlib";
 import { Resend } from "resend";
 import { fixCase, type SiteOrderPayload } from "../../../admin/src/lib/siteOrderCodec";
 import { SITE } from "../../data/site";
+import { PRODUCTS } from "../../data/products";
+import { SALE, inSaleWindow, salePrice } from "../../lib/sale";
 import { sbInsert, sbRpc, supabaseConfigured, upsertContact } from "../../lib/supabase";
 import { sendPush } from "../../lib/push";
 import { cancelCartReminders } from "../../lib/cartReminder";
@@ -84,6 +86,25 @@ function validate(b: any): string | null {
   }
   if (!b.totals || typeof b.totals.total !== "number") return "Neispravan iznos.";
   return null;
+}
+
+/**
+ * Cene i dostava se proveravaju na serveru: cena mora biti obična ili (samo dok traje akcija) akcijska cena iz kataloga,
+ * inače se vraća obična. Tako se akcijska cena ne može iskoristiti pre početka ni posle kraja akcije.
+ */
+function fixPrices(b: OrderPayload): void {
+  const sale = inSaleWindow();
+  for (const it of b.items) {
+    const p = PRODUCTS.find((x) => x.slug === it.slug);
+    if (!p) continue;
+    const regular = [p.price, ...(p.options ?? []).map((o) => o.price)];
+    const allowed = new Set([...regular, ...(sale ? regular.map(salePrice) : [])]);
+    if (!allowed.has(it.price)) it.price = p.price;
+    it.lineTotal = it.price * it.qty;
+  }
+  const subtotal = b.items.reduce((s, i) => s + i.lineTotal, 0);
+  const threshold = sale ? Math.min(SITE.freeShippingThreshold, SALE.freeShipping) : SITE.freeShippingThreshold;
+  b.totals = { subtotal, shippingFree: subtotal >= threshold, total: subtotal };
 }
 
 const BORDER = "#e3dccb";
@@ -194,6 +215,7 @@ export const POST: APIRoute = async ({ request }) => {
 
   const err = validate(body);
   if (err) return json({ ok: false, error: err }, 400);
+  fixPrices(body);
 
   // kupac je završio porudžbinu: otkaži zakazane podsetnike za napuštenu korpu (ne sme da uspori porudžbinu)
   await Promise.race([

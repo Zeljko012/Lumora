@@ -3,6 +3,8 @@ import type { Product } from "../data/products";
 import { PRODUCT_COLORS, colorLabel } from "../data/site";
 import { money, discountPct } from "../lib/format";
 import { withBase } from "../lib/url";
+import { SALE } from "../lib/sale";
+import Price from "./Price.astro";
 
 interface Props {
   product: Product;
@@ -22,6 +24,7 @@ const swatches = PRODUCT_COLORS.filter((c) => p.colors.includes(c.key));
 <article class="pc">
   <a class="pc__media" href={href}>
     {off && <span class="pill pill--sale pc__badge">−{off}%</span>}
+    <span class="pill pill--sale pc__badge on-sale">−{SALE.percent}%</span>
     <img
       src={imgSrc}
       alt={img?.alt ?? p.name}
@@ -59,7 +62,7 @@ const swatches = PRODUCT_COLORS.filter((c) => p.colors.includes(c.key));
           <span class="price__old">{money(p.compareAt)}</span>
         )
       }
-      <span class:list={["price", { "price__now--sale": !!p.compareAt }]}>{p.options && p.options.length > 1 ? "od " : ""}{money(p.price)}</span>
+      <Price class="price" value={p.price} prefix={p.options && p.options.length > 1 ? "od " : ""} />
     </p>
   </div>
 </article>

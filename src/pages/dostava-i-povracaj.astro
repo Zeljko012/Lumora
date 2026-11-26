@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import { SITE } from "../data/site";
 import { money } from "../lib/format";
+import Threshold from "../components/Threshold.astro";
 ---
 
 <Base
@@ -20,7 +21,7 @@ import { money } from "../lib/format";
         <li>Rok izrade i slanja: <strong>{SITE.deliveryTime}</strong> od potvrde porudžbine.</li>
         <li>Pred praznike i u vreme pojačane potražnje: <strong>{SITE.deliveryTimeBusy}</strong>.</li>
         <li>
-          Poštarina je <strong>besplatna</strong> za porudžbine preko {money(SITE.freeShippingThreshold)}.
+          Poštarina je <strong>besplatna</strong> za porudžbine preko <Threshold />.
           Za manje porudžbine dostava se naplaćuje po ceni kurirske službe.
         </li>
         <li>Poštarina (kad se naplaćuje) se plaća kuriru, zajedno sa iznosom porudžbine.</li>

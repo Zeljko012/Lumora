@@ -23,6 +23,8 @@ const itemListLd = {
     name: p.name,
   })),
 };
+import SaleStrip from "../../components/SaleStrip.astro";
+import Threshold from "../../components/Threshold.astro";
 ---
 
 <Base
@@ -32,11 +34,12 @@ const itemListLd = {
 >
   <div class="container">
     <Breadcrumbs items={[{ label: "Prodavnica" }]} />
+    <SaleStrip />
     <header class="listing-head">
       <h1>Svi proizvodi</h1>
       <p>
         {PRODUCTS.length} komada, svaki u 7 boja. Cene {money(minP)}–{money(maxP)}.
-        Besplatna dostava preko {money(SITE.freeShippingThreshold)}.
+        Besplatna dostava preko <Threshold />.
       </p>
       <nav class="chips" aria-label="Kategorije">
         <a href={withBase("/prodavnica")} aria-current="page">Sve</a>

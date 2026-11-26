@@ -13,11 +13,14 @@ import { money } from "../lib/format";
 import { GIFT_PAGES, THEME_PAGES } from "../data/seo";
 import { PRODUCTS } from "../data/products";
 import { withBase } from "../lib/url";
+import Price from "../components/Price.astro";
+import { SALE } from "../lib/sale";
 
 const best = bestsellers();
 const minPrice = Math.min(...PRODUCTS.map((p) => p.price));
 const featured = featuredProducts().slice(0, 2);
 const heroImg = withBase("/images/products/donut-vaza/1-lg.webp");
+const heroSale = withBase("/images/crni-petak-hero.webp");
 
 const cats: Category[] = ["vaze", "figure", "svecnjaci", "dom"];
 const catCounts = Object.fromEntries(
@@ -31,6 +34,7 @@ const websiteLd = {
   url: SITE.url,
   inLanguage: "sr-RS",
 };
+import Threshold from "../components/Threshold.astro";
 ---
 
 <Base
@@ -40,14 +44,20 @@ const websiteLd = {
 >
   <section class="hero container">
     <div class="hero__copy">
-      <span class="eyebrow">Štampano u 3D-u · dizajnirano u Srbiji</span>
+      <span class="eyebrow off-sale">Štampano u 3D-u · dizajnirano u Srbiji</span>
+      <p class="hero__sale on-sale">
+        <span class="sale-pill">{SALE.name} −{SALE.percent}%</span>
+        <span>na sve {SALE.untilText}</span>
+        <b data-sale-countdown></b>
+        <span class="hero__sale-ship">Besplatna dostava preko <s>{money(SITE.freeShippingThreshold)}</s> <b>{money(SALE.freeShipping)}</b></span>
+      </p>
       <h1>3D štampane dekoracije za dom koje menjaju sobu, ne samo policu.</h1>
       <p class="hero__lead">
         Vaze, figure i svećnjaci crtani digitalno i štampani iz PLA materijala —
         svaki komad po porudžbini, u 7 boja.
       </p>
       <div class="hero__cta">
-        <a href={withBase("/prodavnica")} class="btn btn--lg">Pogledaj sve proizvode</a>
+        <a href={withBase("/prodavnica")} class="btn btn--lg"><span class="off-sale">Pogledaj sve proizvode</span><span class="on-sale">Pogledaj akciju −{SALE.percent}%</span></a>
         <a href={withBase("/o-nama")} class="btn btn--ghost btn--lg">Kako nastaju</a>
       </div>
       <ul class="hero__trust">
@@ -59,12 +69,22 @@ const websiteLd = {
     </div>
     <div class="hero__art">
       <img
+        class="off-sale"
         src={heroImg}
         alt="Donut Vaza — 3D štampana dekoracija kružnog oblika, Lumora"
         width="900"
         height="1125"
         fetchpriority="high"
       />
+      <a class="on-sale hero__sale-link" href={withBase("/prodavnica")}>
+        <img
+          src={heroSale}
+          alt="Crni petak: −20% na sve do nedelje u ponoć, svećnjak irvas i jelka, Lumora"
+          width="1080"
+          height="1200"
+          fetchpriority="high"
+        />
+      </a>
     </div>
   </section>
 
@@ -99,7 +119,8 @@ const websiteLd = {
   <section class="section container">
     <div class="section-head">
       <h2>Izdvajamo</h2>
-      <span class="eyebrow">{money(SITE.freeShippingThreshold)}+ = besplatna dostava</span>
+      <span class="eyebrow off-sale">{money(SITE.freeShippingThreshold)}+ = besplatna dostava</span>
+      <span class="eyebrow on-sale">{money(SALE.freeShipping)}+ = besplatna dostava u akciji</span>
     </div>
     <div class="feature">
       {
@@ -111,7 +132,7 @@ const websiteLd = {
             <div class="feature__body">
               <h3>{p.name}</h3>
               <p>{p.lead}</p>
-              <span class="price">{money(p.price)}</span>
+              <Price class="price" value={p.price} />
             </div>
           </a>
         ))
@@ -154,7 +175,7 @@ const websiteLd = {
       </p>
       <p>
         Cene počinju od {money(minPrice)}, plaćanje je pouzećem, a dostava po celoj Srbiji traje {SITE.deliveryTime}.
-        Za porudžbine preko {money(SITE.freeShippingThreshold)} dostava je besplatna. Ako ti treba savet,
+        Za porudžbine preko <Threshold /> dostava je besplatna. Ako ti treba savet,
         pročitaj naš <a href={withBase("/vodic")}>vodič kroz dekoraciju doma</a>.
       </p>
     </div>
@@ -228,6 +249,36 @@ const websiteLd = {
     overflow: hidden;
     border: 1px solid var(--line);
     background: var(--surface-tint);
+  }
+  html[data-sale="on"] .hero__art {
+    border-radius: var(--radius-lg);
+    background: #131210;
+    border-color: #131210;
+    max-height: none;
+  }
+  .hero__sale-link {
+    display: block;
+  }
+  html[data-sale="on"] .hero__art img {
+    aspect-ratio: 1080 / 1200;
+  }
+  .hero__sale {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.7rem;
+    margin: 0 0 0.9rem;
+    font-size: 0.92rem;
+  }
+  .hero__sale b {
+    font-variant-numeric: tabular-nums;
+  }
+  .hero__sale-ship {
+    flex-basis: 100%;
+    color: var(--ink-soft);
+  }
+  .hero__sale-ship s {
+    opacity: 0.7;
   }
   .hero__art img {
     width: 100%;

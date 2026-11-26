@@ -1,0 +1,49 @@
+---
+// Traka akcije na vrhu stranica sa spiskom proizvoda (vidi se samo dok akcija traje).
+import { SITE } from "../data/site";
+import { SALE } from "../lib/sale";
+import { money } from "../lib/format";
+---
+
+<div class="sale-strip on-sale">
+  <span class="sale-strip__name">{SALE.name} −{SALE.percent}%</span>
+  <span>na sve {SALE.untilText} <b data-sale-countdown></b></span>
+  <span class="sale-strip__ship">Besplatna dostava preko <s>{money(SITE.freeShippingThreshold)}</s> <b>{money(SALE.freeShipping)}</b></span>
+</div>
+
+<style>
+  .sale-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.8rem;
+    margin: 0 0 1.25rem;
+    padding: 0.8rem 1rem;
+    background: #141110;
+    color: #f4ecdd;
+    border-radius: 12px;
+    font-size: 0.92rem;
+  }
+  .sale-strip__name {
+    color: #e0b872;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .sale-strip b {
+    color: #e0b872;
+    font-variant-numeric: tabular-nums;
+  }
+  .sale-strip s {
+    opacity: 0.6;
+  }
+  .sale-strip__ship {
+    margin-left: auto;
+  }
+  @media (max-width: 560px) {
+    .sale-strip__ship {
+      margin-left: 0;
+      flex-basis: 100%;
+    }
+  }
+</style>
