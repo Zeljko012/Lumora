@@ -5,6 +5,7 @@ import { fixCase, type SiteOrderPayload } from "../../../admin/src/lib/siteOrder
 import { SITE } from "../../data/site";
 import { PRODUCTS } from "../../data/products";
 import { SALE, inSaleWindow, salePrice } from "../../lib/sale";
+import { checkField, CHECKOUT_FIELDS } from "../../lib/checkout";
 import { sbInsert, sbRpc, supabaseConfigured, upsertContact } from "../../lib/supabase";
 import { sendPush } from "../../lib/push";
 import { cancelCartReminders } from "../../lib/cartReminder";
@@ -71,7 +72,11 @@ function validate(b: any): string | null {
     if (typeof c[f] !== "string" || !c[f].trim() || c[f].length > 200)
       return `Nedostaje ili je neispravno polje: ${f}.`;
   }
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email)) return "Neispravna email adresa.";
+  // ista pravila kao na kasi: ime, prezime, ulica sa brojem, grad, telefon (i mejl, poštanski broj) moraju biti ispravni
+  for (const f of CHECKOUT_FIELDS) {
+    const msg = checkField(f, c[f]);
+    if (msg) return msg;
+  }
   if (!Array.isArray(b.items) || b.items.length === 0) return "Korpa je prazna.";
   if (b.items.length > 50) return "Previše stavki.";
   for (const it of b.items) {

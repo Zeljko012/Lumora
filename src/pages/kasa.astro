@@ -319,6 +319,7 @@ import { withBase } from "../lib/url";
 <script>
   import { getCart, cartSubtotal, clearCart, getCartId } from "../lib/cart";
   import { money, toFreeShipping, amount, lineHtml } from "../lib/format";
+  import { checkField, CHECKOUT_FIELDS } from "../lib/checkout";
   import { SITE } from "../data/site";
   import { withBase } from "../lib/url";
   import { px } from "../lib/pixel";
@@ -391,17 +392,10 @@ import { withBase } from "../lib/url";
     }
   }
 
-  const RULES: Record<string, (v: string) => string | null> = {
-    firstName: (v) => (v.trim().length >= 2 ? null : "Unesite ime."),
-    lastName: (v) => (v.trim().length >= 2 ? null : "Unesite prezime."),
-    phone: (v) =>
-      /^[0-9+\s/-]{6,}$/.test(v.trim()) ? null : "Unesite ispravan broj telefona.",
-    email: (v) =>
-      /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim()) ? null : "Unesite ispravnu email adresu.",
-    address: (v) => (v.trim().length >= 4 ? null : "Unesite ulicu i broj."),
-    city: (v) => (v.trim().length >= 2 ? null : "Unesite grad ili mesto."),
-    zip: (v) => (/^\d{4,6}$/.test(v.trim()) ? null : "Poštanski broj: 4–6 cifara."),
-  };
+  // ista pravila kao na serveru (src/lib/checkout.ts): bez adrese sa brojem porudžbina ne prolazi
+  const RULES: Record<string, (v: string) => string | null> = Object.fromEntries(
+    CHECKOUT_FIELDS.map((f) => [f, (v: string) => checkField(f, v)]),
+  );
 
   function validate(): boolean {
     let ok = true;
@@ -420,6 +414,22 @@ import { withBase } from "../lib/url";
       formError.textContent = "Morate prihvatiti uslove korišćenja.";
     }
     return ok;
+  }
+
+  // greška se vidi odmah kad kupac napusti polje (npr. adresa bez broja), a nestaje čim ispravi
+  const showFieldError = (name: string) => {
+    const input = form.elements.namedItem(name) as HTMLInputElement;
+    const errEl = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+    const msg = RULES[name](input.value);
+    input.closest(".field")?.classList.toggle("invalid", !!msg);
+    if (errEl) errEl.textContent = msg || "";
+  };
+  for (const name of Object.keys(RULES)) {
+    const input = form.elements.namedItem(name) as HTMLInputElement;
+    input.addEventListener("blur", () => showFieldError(name));
+    input.addEventListener("input", () => {
+      if (input.closest(".field")?.classList.contains("invalid")) showFieldError(name);
+    });
   }
 
   // Podsetnik za napuštenu korpu: kad kupac upiše ispravan mejl, server zakazuje podsetnike (posle 1 h i 24 h).
