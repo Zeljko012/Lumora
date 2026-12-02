@@ -1,21 +1,23 @@
 ---
-// Iskačući prozor "Novo u ponudi": pojavi se 3 sekunde po ulasku na sajt, jednom po poseti, i lako se zatvara.
-// Prikazuje najnoviji proizvod iz src/data/novo.json. Za probu dodaj ?novo=1 na adresu (prikaže se i ako je već viđen).
-import { NOVO_SORTED } from "../data/novo";
+// Iskačući prozor: pojavi se 3 sekunde po ulasku na sajt, jednom po poseti, i lako se zatvara.
+// Predstavlja setove (prvi set iz kolekcije "setovi" u src/data/novo.json); tokom akcije (SaleKit) prikazuje akciju.
+// Za probu dodaj ?novo=1 na adresu (prikaže se i ako je već viđen).
+import { collectionProducts } from "../data/novo";
 import { money } from "../lib/format";
 import { withBase } from "../lib/url";
-import Price from "./Price.astro";
 import { SITE } from "../data/site";
 import { SALE } from "../lib/sale";
 
-const p = NOVO_SORTED[0];
+const sets = collectionProducts("setovi");
+const p = sets[0];
+const maxSave = Math.max(0, ...sets.map((x) => (x.compareAt ?? x.price) - x.price));
 ---
 
 {
   p && (
-    <div class="novo-pop" data-novo-pop data-slug={p.slug} hidden>
+    <div class="novo-pop" data-novo-pop data-slug="setovi" hidden>
       <div class="novo-pop__backdrop" data-novo-close />
-      <div class="novo-pop__card" role="dialog" aria-modal="true" aria-label="Novo u ponudi">
+      <div class="novo-pop__card" role="dialog" aria-modal="true" aria-label="Setovi sa uštedom">
         <button type="button" class="novo-pop__x" data-novo-close aria-label="Zatvori">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
             <path d="M5 5l14 14M19 5L5 19" />
@@ -31,17 +33,21 @@ const p = NOVO_SORTED[0];
           <a class="btn novo-pop__cta" href={withBase("/prodavnica")}>Pogledaj akciju</a>
           <button type="button" class="novo-pop__later" data-novo-close>Nastavi razgledanje</button>
         </div>
-        <a class="novo-pop__img off-sale" href={withBase(`/proizvod/${p.slug}`)}>
-          <img src={withBase(p.images[0].src)} data-src={withBase(p.images[0].src)} alt={p.images[0].alt} width="864" height="864" loading="lazy" decoding="async" />
-          <span class="novo-pop__badge">Novo u ponudi</span>
+        <a class="novo-pop__img novo-pop__img--set off-sale" href={withBase("/setovi")}>
+          <img src={withBase("/images/setovi-popup.webp")} data-src={withBase("/images/setovi-popup.webp")} alt={p.images[0].alt} width="1001" height="671" loading="lazy" decoding="async" />
+          <span class="novo-pop__badge">Setovi sa uštedom</span>
         </a>
         <div class="novo-pop__body off-sale">
           <h2>{p.name}</h2>
-          <p>{p.lead}</p>
-          <div class="novo-pop__price"><Price value={p.price} prefix={p.options && p.options.length > 1 ? "od " : ""} /></div>
-          <a class="btn novo-pop__cta" href={withBase(`/proizvod/${p.slug}`)}>
-            Pogledaj
+          <p>Ceo praznični ugao u jednom paketu: 7 figura, boju biraš za svaku.</p>
+          <div class="novo-pop__price">
+            <s>{money(p.compareAt ?? p.price)}</s> <b>{money(p.price)}</b>
+            <span class="novo-pop__save">Uštedi {money((p.compareAt ?? p.price) - p.price)}</span>
+          </div>
+          <a class="btn novo-pop__cta" href={withBase("/setovi")}>
+            Pogledaj sve setove
           </a>
+          <p class="novo-pop__more">{sets.length} setova · ušteda do {money(maxSave)}</p>
           <button type="button" class="novo-pop__later" data-novo-close>
             Nastavi razgledanje
           </button>
@@ -106,6 +112,31 @@ const p = NOVO_SORTED[0];
     display: block;
     aspect-ratio: 1;
     background: var(--surface-tint);
+  }
+  .novo-pop__img--set {
+    aspect-ratio: 1001 / 671;
+    background: #f6f2e9;
+  }
+  .novo-pop__price s {
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin-right: 0.15rem;
+  }
+  .novo-pop__price b {
+    font-size: 1.15rem;
+  }
+  .novo-pop__save {
+    display: inline-block;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 0.72rem;
+    padding: 0.28rem 0.55rem;
+    border-radius: 999px;
+  }
+  .novo-pop__body .novo-pop__more {
+    font-size: 0.8rem;
   }
   .novo-pop__img--sale {
     aspect-ratio: 1080 / 1200;
@@ -185,6 +216,9 @@ const p = NOVO_SORTED[0];
     .novo-pop__img {
       aspect-ratio: 16 / 10;
     }
+    .novo-pop__img--set {
+      aspect-ratio: 1001 / 671;
+    }
     .novo-pop__img--sale {
       aspect-ratio: 1080 / 1200;
     }
@@ -238,7 +272,7 @@ const p = NOVO_SORTED[0];
       /* bez sessionStorage-a prikaži bar jednom po stranici */
     }
     // ne smeta pri porudžbini, na stranici istog proizvoda ni ako je već viđen u ovoj poseti
-    const skip = /\/(kasa|korpa|hvala)(\/|$)/.test(path) || (!saleOn && path.includes(`/proizvod/${slug}`));
+    const skip = /\/(kasa|korpa|hvala)(\/|$)/.test(path) || (!saleOn && /\/setovi(\/|$)|\/proizvod\/set-/.test(path));
     if (force || (!skip && seen !== key)) {
       const close = () => {
         pop.hidden = true;
