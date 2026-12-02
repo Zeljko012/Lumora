@@ -385,6 +385,8 @@ export interface ProductOption {
   pieceNames?: string[];
   /** dodatak nazivu u korpi (npr. "par"); bez njega: za više komada naziv opcije */
   cartName?: string;
+  /** natpis u korpi kad su sve boje iste (npr. "ceo set") */
+  sameLabel?: string;
 }
 
 export interface Product {
@@ -413,6 +415,10 @@ export interface Product {
   /** posebna ponuda kojoj proizvod pripada (npr. "novogodisnja-ponuda") */
   collection?: string;
   /** Originalni Shopify handle — samo za referencu */
+  /** napomena na dnu stranice proizvoda */
+  priceNote?: string;
+  /** delovi seta (stranica "Setovi"): šta dobijaš i koliko bi koštalo pojedinačno */
+  setItems?: { slug: string; name: string; price: number; note?: string }[];
   sourceHandle: string;
 }
 

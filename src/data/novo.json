@@ -1183,6 +1183,620 @@
           "a": "Visoka je 18 cm, pa stane na policu, komodu ili noćni stočić. Štampa se po porudžbini u boji koju izaberete."
         }
       }
+    },
+    {
+      "slug": "set-patuljci",
+      "name": "Set Patuljci",
+      "category": "dom",
+      "price": 3600,
+      "compareAt": 4100,
+      "lead": "Ceo praznični ugao u jednom paketu: tri patuljka, patuljak sa šoljom kakaa i tri mala Deda Mraza. Boju biraš za svaki komad.",
+      "forWhom": "Poklon za Novu godinu i Božić, za porodicu koja voli da ukrasi ceo ugao.",
+      "dimension": "",
+      "colors": [
+        "white",
+        "beige",
+        "gray",
+        "black",
+        "pink",
+        "green",
+        "red"
+      ],
+      "options": [
+        {
+          "id": "set",
+          "label": "Ceo set",
+          "price": 3600,
+          "pieces": 7,
+          "pieceLabels": [
+            "najvećeg patuljka",
+            "velikog patuljka",
+            "srednjeg patuljka",
+            "patuljka sa šoljom",
+            "prvog Deda Mraza",
+            "drugog Deda Mraza",
+            "trećeg Deda Mraza"
+          ],
+          "pieceNames": [
+            "najveći patuljak",
+            "veliki patuljak",
+            "srednji patuljak",
+            "patuljak sa šoljom",
+            "Deda Mraz 1",
+            "Deda Mraz 2",
+            "Deda Mraz 3"
+          ],
+          "cartName": "ceo set",
+          "sameLabel": "ceo set"
+        }
+      ],
+      "setItems": [
+        {
+          "slug": "bozicni-patuljci-trio",
+          "name": "Trio Patuljaka, sva tri",
+          "price": 2000,
+          "note": "Tri patuljka u tri visine."
+        },
+        {
+          "slug": "bozicni-patuljak-sa-soljom",
+          "name": "Patuljak sa šoljom kakaa",
+          "price": 1200,
+          "note": "Pleteni džemper i šolja kakaa."
+        },
+        {
+          "slug": "mali-deda-mraz-trio",
+          "name": "Mali Deda Mrazovi, set od 3",
+          "price": 900,
+          "note": "Tri mala Deda Mraza."
+        }
+      ],
+      "collection": "setovi",
+      "images": [
+        {
+          "src": "/images/products/set-patuljci/1.webp",
+          "alt": "Set Patuljci: trio patuljaka, patuljak sa šoljom kakaa i mali Deda Mrazovi, 3D štampani novogodišnji ukrasi, Lumora"
+        },
+        {
+          "src": "/images/products/set-patuljci/2.webp",
+          "alt": "Trio Patuljaka, sva tri, deo seta Set Patuljci, Lumora"
+        },
+        {
+          "src": "/images/products/set-patuljci/3.webp",
+          "alt": "Patuljak sa šoljom kakaa, deo seta Set Patuljci, Lumora"
+        },
+        {
+          "src": "/images/products/set-patuljci/4.webp",
+          "alt": "Mali Deda Mrazovi, set od 3, deo seta Set Patuljci, Lumora"
+        }
+      ],
+      "seoTitle": "Set Patuljci – Novogodišnja Dekoracija | Lumora",
+      "seoDescription": "Set patuljaka i Deda Mrazova: 7 komada, boja za svaki posebno. Novogodišnja dekoracija i poklon, 3.600 RSD umesto 4.100. Dostava po Srbiji.",
+      "featured": false,
+      "bestseller": false,
+      "priceNote": "Napomena: set ima 7 komada: tri patuljka (najveći, veliki i srednji), jednog patuljka sa šoljom i tri mala Deda Mraza, u bojama koje izabereš.",
+      "sourceHandle": "set-patuljci",
+      "addedAt": "2026-12-02",
+      "showInNovo": false,
+      "copy": {
+        "title": "Set Patuljci – novogodišnja dekoracija",
+        "body": [
+          "Set Patuljci slaže ceo praznični ugao odjednom: trio patuljaka u tri visine, patuljka u pletenom džemperu sa šoljom kakaa i tri mala ukrasna Deda Mraza sa vrećama poklona. Ukupno sedam figura za komodu, policu ili sto pored jelke.",
+          "Kupljen u setu je povoljniji nego komad po komad, a boju biraš za svaku figuru posebno, pa možeš da napraviš jednoličnu ili šarenu postavku. Svaki komad se štampa po porudžbini, u bojama koje izabereš. Pred praznike izrada traje 5–7 radnih dana."
+        ],
+        "faq": [
+          {
+            "q": "Mogu li da izaberem boju za svaki komad u setu?",
+            "a": "Da. Boju biraš posebno za svaki komad (7 komada), od 7 dostupnih boja."
+          },
+          {
+            "q": "Koliko se štedi na setu?",
+            "a": "Pojedinačno ovi komadi koštaju 4.100 RSD, a set 3.600 RSD, pa štediš 500 RSD."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "set-praznicni-sto",
+      "name": "Set Praznični sto",
+      "category": "dom",
+      "price": 3200,
+      "compareAt": 3600,
+      "lead": "Svetlo, jelka i ukras za granu: svećnjak sa irvasom i LED svećicom, spiralna jelka i pletena zvezda. Boju biraš za svaki komad.",
+      "forWhom": "Poklon za Novu godinu i Božić, za domaćine i praznični sto.",
+      "dimension": "",
+      "colors": [
+        "white",
+        "beige",
+        "gray",
+        "black",
+        "pink",
+        "green",
+        "red"
+      ],
+      "options": [
+        {
+          "id": "set",
+          "label": "Ceo set",
+          "price": 3200,
+          "pieces": 3,
+          "pieceLabels": [
+            "svećnjaka sa irvasom",
+            "spiralne jelke",
+            "pletene zvezde"
+          ],
+          "pieceNames": [
+            "svećnjak",
+            "jelka",
+            "zvezda"
+          ],
+          "cartName": "ceo set",
+          "sameLabel": "ceo set"
+        }
+      ],
+      "setItems": [
+        {
+          "slug": "irvas-i-jelka-svecnjak",
+          "name": "Svećnjak Irvas i Jelka",
+          "price": 1800,
+          "note": "LED svećica je u paketu."
+        },
+        {
+          "slug": "spiralna-jelka",
+          "name": "Spiralna jelka",
+          "price": 1200,
+          "note": "Jelka koja se ne kiti i ne opada."
+        },
+        {
+          "slug": "pletene-zvezde-ukras-za-jelku",
+          "name": "Pletena zvezda za jelku",
+          "price": 600,
+          "note": "Tekstura pletiva, ne lomi se."
+        }
+      ],
+      "collection": "setovi",
+      "images": [
+        {
+          "src": "/images/products/set-praznicni-sto/1.webp",
+          "alt": "Set Praznični sto: svećnjak irvas i jelka, spiralna jelka i pletena zvezda, Lumora"
+        },
+        {
+          "src": "/images/products/set-praznicni-sto/2.webp",
+          "alt": "Svećnjak Irvas i Jelka, deo seta Set Praznični sto, Lumora"
+        },
+        {
+          "src": "/images/products/set-praznicni-sto/3.webp",
+          "alt": "Spiralna jelka, deo seta Set Praznični sto, Lumora"
+        },
+        {
+          "src": "/images/products/set-praznicni-sto/4.webp",
+          "alt": "Pletena zvezda za jelku, deo seta Set Praznični sto, Lumora"
+        }
+      ],
+      "seoTitle": "Set Praznični Sto – Svećnjak i Jelka | Lumora",
+      "seoDescription": "Novogodišnji set za sto: svećnjak irvas sa LED svećicom, spiralna jelka i pletena zvezda. 3.200 RSD umesto 3.600, boja za svaki komad.",
+      "featured": false,
+      "bestseller": false,
+      "priceNote": "Napomena: set ima po jedan komad: svećnjak sa irvasom i LED svećicom, jednu spiralnu jelku i jednu pletenu zvezdu. Na fotografijama je prikazano više komada, samo radi primera.",
+      "sourceHandle": "set-praznicni-sto",
+      "addedAt": "2026-12-02",
+      "showInNovo": false,
+      "copy": {
+        "title": "Set Praznični sto – svećnjak, jelka i zvezda",
+        "body": [
+          "Set Praznični sto daje stolu ili komodi prazničnu atmosferu u tri komada: svećnjak sa nasmejanim irvasom i jelkom uz LED svećicu, rebrastu spiralnu jelku i pletenu zvezdu za granu ili prozor.",
+          "Svećnjaci su namenjeni isključivo LED svećicama i ne smeju se koristiti sa otvorenim plamenom. Svaki komad se štampa po porudžbini, u bojama koje izabereš. Pred praznike izrada traje 5–7 radnih dana."
+        ],
+        "faq": [
+          {
+            "q": "Mogu li da izaberem boju za svaki komad u setu?",
+            "a": "Da. Boju biraš posebno za svaki komad (3 komada), od 7 dostupnih boja."
+          },
+          {
+            "q": "Koliko se štedi na setu?",
+            "a": "Pojedinačno ovi komadi koštaju 3.600 RSD, a set 3.200 RSD, pa štediš 400 RSD."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "set-tri-irvasa",
+      "name": "Set Tri irvasa",
+      "category": "dom",
+      "price": 3200,
+      "compareAt": 3600,
+      "lead": "Tri stila, jedna cena: irvas sa šalom, rebrasti irvas i pleteni irvas. Boju biraš za svakog posebno.",
+      "forWhom": "Poklon za Novu godinu i Božić, za ljubitelje irvasa i zimske dekoracije.",
+      "dimension": "",
+      "colors": [
+        "white",
+        "beige",
+        "gray",
+        "black",
+        "pink",
+        "green",
+        "red"
+      ],
+      "options": [
+        {
+          "id": "set",
+          "label": "Ceo set",
+          "price": 3200,
+          "pieces": 3,
+          "pieceLabels": [
+            "irvasa sa šalom",
+            "rebrastog irvasa",
+            "pletenog irvasa"
+          ],
+          "pieceNames": [
+            "irvas sa šalom",
+            "rebrasti irvas",
+            "pleteni irvas"
+          ],
+          "cartName": "ceo set",
+          "sameLabel": "ceo set"
+        }
+      ],
+      "setItems": [
+        {
+          "slug": "bozicni-irvas-sa-salom",
+          "name": "Irvas sa šalom",
+          "price": 1200,
+          "note": "Nežan, za policu ili dečju sobu."
+        },
+        {
+          "slug": "rebrasti-irvas-figura",
+          "name": "Rebrasti irvas",
+          "price": 1200,
+          "note": "Skandinavski, rebra hvataju svetlo."
+        },
+        {
+          "slug": "irvas-pletena-tekstura",
+          "name": "Pleteni irvas",
+          "price": 1200,
+          "note": "Tekstura kao od vune."
+        }
+      ],
+      "collection": "setovi",
+      "images": [
+        {
+          "src": "/images/products/set-tri-irvasa/1.webp",
+          "alt": "Set Tri irvasa: irvas sa šalom, rebrasti irvas i pleteni irvas, 3D štampane novogodišnje figure, Lumora"
+        },
+        {
+          "src": "/images/products/set-tri-irvasa/2.webp",
+          "alt": "Irvas sa šalom, deo seta Set Tri irvasa, Lumora"
+        },
+        {
+          "src": "/images/products/set-tri-irvasa/3.webp",
+          "alt": "Rebrasti irvas, deo seta Set Tri irvasa, Lumora"
+        },
+        {
+          "src": "/images/products/set-tri-irvasa/4.webp",
+          "alt": "Pleteni irvas, deo seta Set Tri irvasa, Lumora"
+        }
+      ],
+      "seoTitle": "Set Tri Irvasa – Novogodišnje Figure | Lumora",
+      "seoDescription": "Set od tri irvas figure: sa šalom, rebrasti i pleteni. Boja za svakog posebno, 3.200 RSD umesto 3.600. Poklon za praznike, dostava po Srbiji.",
+      "featured": false,
+      "bestseller": false,
+      "priceNote": "Napomena: set ima tri irvasa, po jedan od svake vrste. Na fotografijama je prikazano više komada, samo radi primera.",
+      "sourceHandle": "set-tri-irvasa",
+      "addedAt": "2026-12-02",
+      "showInNovo": false,
+      "copy": {
+        "title": "Set Tri irvasa – novogodišnje figure",
+        "body": [
+          "Set Tri irvasa spaja tri različita stila u jednoj prazničnoj priči: nežnog irvasa sa šalom, minimalističkog rebrastog irvasa i toplog irvasa sa pletenom teksturom. Zajedno stoje na komodi, polici ili stolu pored jelke.",
+          "Možeš da ih obojiš u iste tonove ili da svakom daš svoju boju. Svaki komad se štampa po porudžbini, u bojama koje izabereš. Pred praznike izrada traje 5–7 radnih dana."
+        ],
+        "faq": [
+          {
+            "q": "Mogu li da izaberem boju za svaki komad u setu?",
+            "a": "Da. Boju biraš posebno za svaki komad (3 komada), od 7 dostupnih boja."
+          },
+          {
+            "q": "Koliko se štedi na setu?",
+            "a": "Pojedinačno ovi komadi koštaju 3.600 RSD, a set 3.200 RSD, pa štediš 400 RSD."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "set-polica-sa-karakterom",
+      "name": "Set Polica sa karakterom",
+      "category": "dom",
+      "price": 3800,
+      "compareAt": 4300,
+      "lead": "Naše tražene figure zajedno: Maska, Mislilac i Bubble svećnjak za policu sa karakterom. Boju biraš za svaki komad.",
+      "forWhom": "Poklon za useljenje, rođendan i ljubitelje modernih skulptura.",
+      "dimension": "",
+      "colors": [
+        "white",
+        "beige",
+        "gray",
+        "black",
+        "pink",
+        "green",
+        "red"
+      ],
+      "options": [
+        {
+          "id": "set",
+          "label": "Ceo set",
+          "price": 3800,
+          "pieces": 3,
+          "pieceLabels": [
+            "maske",
+            "mislioca",
+            "Bubble svećnjaka"
+          ],
+          "pieceNames": [
+            "maska",
+            "mislilac",
+            "svećnjak"
+          ],
+          "cartName": "ceo set",
+          "sameLabel": "ceo set"
+        }
+      ],
+      "setItems": [
+        {
+          "slug": "maska-figura",
+          "name": "Maska figura",
+          "price": 1800,
+          "note": "Naš najprodavaniji model."
+        },
+        {
+          "slug": "mislilac-figura",
+          "name": "Mislilac figura",
+          "price": 1800,
+          "note": "Za radni sto ili policu sa knjigama."
+        },
+        {
+          "slug": "bubble-svecnjak",
+          "name": "Bubble svećnjak",
+          "price": 700,
+          "note": "Mali svećnjak za LED svećicu."
+        }
+      ],
+      "collection": "setovi",
+      "images": [
+        {
+          "src": "/images/products/set-polica-sa-karakterom/1.webp",
+          "alt": "Set Polica sa karakterom: Maska figura, Mislilac figura i Bubble svećnjak, Lumora"
+        },
+        {
+          "src": "/images/products/set-polica-sa-karakterom/2.webp",
+          "alt": "Maska figura, deo seta Set Polica sa karakterom, Lumora"
+        },
+        {
+          "src": "/images/products/set-polica-sa-karakterom/3.webp",
+          "alt": "Mislilac figura, deo seta Set Polica sa karakterom, Lumora"
+        },
+        {
+          "src": "/images/products/set-polica-sa-karakterom/4.webp",
+          "alt": "Bubble svećnjak, deo seta Set Polica sa karakterom, Lumora"
+        }
+      ],
+      "seoTitle": "Set Polica sa Karakterom – Figure | Lumora",
+      "seoDescription": "Set za policu: Maska figura, Mislilac i Bubble svećnjak. Boja za svaki komad, 3.800 RSD umesto 4.300. 3D štampano u Srbiji.",
+      "featured": false,
+      "bestseller": false,
+      "priceNote": "Napomena: set ima po jedan komad: Maska figuru, Mislilac figuru i jedan Bubble svećnjak. Na fotografijama je prikazano više svećnjaka, samo radi primera.",
+      "sourceHandle": "set-polica-sa-karakterom",
+      "addedAt": "2026-12-02",
+      "showInNovo": false,
+      "copy": {
+        "title": "Set Polica sa karakterom – figure i svećnjak",
+        "body": [
+          "Set Polica sa karakterom sastavljen je za one koji žele da polica kaže nešto: Maska figura daje dramatičan akcenat, Mislilac mirnu, skulpturalnu liniju, a Bubble svećnjak mekan sjaj uz LED svećicu.",
+          "Svećnjaci su namenjeni isključivo LED svećicama i ne smeju se koristiti sa otvorenim plamenom. Svaki komad se štampa po porudžbini, u bojama koje izabereš. Pred praznike izrada traje 5–7 radnih dana."
+        ],
+        "faq": [
+          {
+            "q": "Mogu li da izaberem boju za svaki komad u setu?",
+            "a": "Da. Boju biraš posebno za svaki komad (3 komada), od 7 dostupnih boja."
+          },
+          {
+            "q": "Koliko se štedi na setu?",
+            "a": "Pojedinačno ovi komadi koštaju 4.300 RSD, a set 3.800 RSD, pa štediš 500 RSD."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "set-romanticni",
+      "name": "Romantični set",
+      "category": "dom",
+      "price": 3900,
+      "compareAt": 4500,
+      "lead": "Poklon za nju ili za vaš dom: figura Zaljubljeni par, Vaza Luna i Bubble svećnjak. Boju biraš za svaki komad.",
+      "forWhom": "Poklon za devojku, ženu, godišnjicu, Dan zaljubljenih i praznike.",
+      "dimension": "",
+      "colors": [
+        "white",
+        "beige",
+        "gray",
+        "black",
+        "pink",
+        "green",
+        "red"
+      ],
+      "options": [
+        {
+          "id": "set",
+          "label": "Ceo set",
+          "price": 3900,
+          "pieces": 3,
+          "pieceLabels": [
+            "zaljubljenog para",
+            "vaze Luna",
+            "Bubble svećnjaka"
+          ],
+          "pieceNames": [
+            "par",
+            "vaza",
+            "svećnjak"
+          ],
+          "cartName": "ceo set",
+          "sameLabel": "ceo set"
+        }
+      ],
+      "setItems": [
+        {
+          "slug": "zaljubljeni-par-figura",
+          "name": "Zaljubljeni par",
+          "price": 1800,
+          "note": "Poklon koji kaže sve bez reči."
+        },
+        {
+          "slug": "vaza-luna",
+          "name": "Vaza Luna",
+          "price": 2000,
+          "note": "Polumesec za suvo cveće."
+        },
+        {
+          "slug": "bubble-svecnjak",
+          "name": "Bubble svećnjak",
+          "price": 700,
+          "note": "Mali svećnjak za LED svećicu."
+        }
+      ],
+      "collection": "setovi",
+      "images": [
+        {
+          "src": "/images/products/set-romanticni/1.webp",
+          "alt": "Romantični set: figura Zaljubljeni par, Vaza Luna i Bubble svećnjak, Lumora"
+        },
+        {
+          "src": "/images/products/set-romanticni/2.webp",
+          "alt": "Zaljubljeni par, deo seta Romantični set, Lumora"
+        },
+        {
+          "src": "/images/products/set-romanticni/3.webp",
+          "alt": "Vaza Luna, deo seta Romantični set, Lumora"
+        },
+        {
+          "src": "/images/products/set-romanticni/4.webp",
+          "alt": "Bubble svećnjak, deo seta Romantični set, Lumora"
+        }
+      ],
+      "seoTitle": "Romantični Set – Poklon za Nju | Lumora",
+      "seoDescription": "Romantični poklon set: Zaljubljeni par, Vaza Luna i Bubble svećnjak. Boja za svaki komad, 3.900 RSD umesto 4.500. Dostava po Srbiji.",
+      "featured": false,
+      "bestseller": false,
+      "priceNote": "Napomena: set ima po jedan komad: figuru Zaljubljeni par, Vazu Luna i jedan Bubble svećnjak. Suvo cveće sa fotografije nije u setu.",
+      "sourceHandle": "set-romanticni",
+      "addedAt": "2026-12-02",
+      "showInNovo": false,
+      "copy": {
+        "title": "Romantični set – poklon za nju i za dom",
+        "body": [
+          "Romantični set spaja figuru Zaljubljeni par, Vazu Luna u obliku polumeseca i Bubble svećnjak u poklon koji ne traži objašnjenje. Lepo stoji na komodi, noćnom stočiću ili polici.",
+          "Vaza je ukrasna i namenjena suvom cveću, ne puni se vodom. Svećnjaci su namenjeni isključivo LED svećicama i ne smeju se koristiti sa otvorenim plamenom. Svaki komad se štampa po porudžbini, u bojama koje izabereš. Pred praznike izrada traje 5–7 radnih dana."
+        ],
+        "faq": [
+          {
+            "q": "Mogu li da izaberem boju za svaki komad u setu?",
+            "a": "Da. Boju biraš posebno za svaki komad (3 komada), od 7 dostupnih boja."
+          },
+          {
+            "q": "Koliko se štedi na setu?",
+            "a": "Pojedinačno ovi komadi koštaju 4.500 RSD, a set 3.900 RSD, pa štediš 600 RSD."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "set-moderan-dom",
+      "name": "Set Moderan dom",
+      "category": "dom",
+      "price": 3700,
+      "compareAt": 4200,
+      "lead": "Vaza i figura koje se slažu: Spiralna vaza za suvo cveće i elegantna Maca figura. Boju biraš za svaki komad.",
+      "forWhom": "Poklon za useljenje, rođendan i moderne enterijere.",
+      "dimension": "",
+      "colors": [
+        "white",
+        "beige",
+        "gray",
+        "black",
+        "pink",
+        "green",
+        "red"
+      ],
+      "options": [
+        {
+          "id": "set",
+          "label": "Ceo set",
+          "price": 3700,
+          "pieces": 2,
+          "pieceLabels": [
+            "spiralne vaze",
+            "mace"
+          ],
+          "pieceNames": [
+            "vaza",
+            "maca"
+          ],
+          "cartName": "ceo set",
+          "sameLabel": "ceo set"
+        }
+      ],
+      "setItems": [
+        {
+          "slug": "spiralna-vaza",
+          "name": "Spiralna vaza",
+          "price": 2400,
+          "note": "Za suvo cveće ili grane."
+        },
+        {
+          "slug": "maca-figura",
+          "name": "Maca figura",
+          "price": 1800,
+          "note": "Elegantna silueta mačke."
+        }
+      ],
+      "collection": "setovi",
+      "images": [
+        {
+          "src": "/images/products/set-moderan-dom/1.webp",
+          "alt": "Set Moderan dom: Spiralna vaza i Maca figura, 3D štampana dekoracija, Lumora"
+        },
+        {
+          "src": "/images/products/set-moderan-dom/2.webp",
+          "alt": "Spiralna vaza, deo seta Set Moderan dom, Lumora"
+        },
+        {
+          "src": "/images/products/set-moderan-dom/3.webp",
+          "alt": "Maca figura, deo seta Set Moderan dom, Lumora"
+        }
+      ],
+      "seoTitle": "Set Moderan Dom – Vaza i Figura | Lumora",
+      "seoDescription": "Set za moderan dom: Spiralna vaza i Maca figura. Boja za svaki komad, 3.700 RSD umesto 4.200. 3D štampano u Srbiji, plaćanje pouzećem.",
+      "featured": false,
+      "bestseller": false,
+      "priceNote": "Napomena: set ima jednu Spiralnu vazu i jednu Maca figuru. Suvo cveće sa fotografije nije u setu.",
+      "sourceHandle": "set-moderan-dom",
+      "addedAt": "2026-12-02",
+      "showInNovo": false,
+      "copy": {
+        "title": "Set Moderan dom – vaza i figura",
+        "body": [
+          "Set Moderan dom čine Spiralna vaza sa rebrastom spiralom i elegantna Maca figura. Rebra vaze i glatke linije mačke dobro se slažu na komodi, polici ili kafe stolu.",
+          "Vaza je ukrasna i namenjena suvom cveću i granama, ne puni se vodom. Svaki komad se štampa po porudžbini, u bojama koje izabereš. Pred praznike izrada traje 5–7 radnih dana."
+        ],
+        "faq": [
+          {
+            "q": "Mogu li da izaberem boju za svaki komad u setu?",
+            "a": "Da. Boju biraš posebno za svaki komad (2 komada), od 7 dostupnih boja."
+          },
+          {
+            "q": "Koliko se štedi na setu?",
+            "a": "Pojedinačno ovi komadi koštaju 4.200 RSD, a set 3.700 RSD, pa štediš 500 RSD."
+          }
+        ]
+      }
     }
   ]
 }

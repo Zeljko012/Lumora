@@ -17,7 +17,7 @@ export function ProductPicker({ onPick, onClose }: { onPick: (item: OrderItem) =
   const [product, setProduct] = useState<Product | null>(null)
   const [optionId, setOptionId] = useState('')
   /** boje po komadu: [0] je prvi komad (ili jedini), ostalo su dodatni komadi opcije (par, set od 3...) */
-  const [picked, setPicked] = useState<string[]>(['', '', ''])
+  const [picked, setPicked] = useState<string[]>(() => Array(12).fill(''))
   const [size, setSize] = useState('')
   const [qty, setQty] = useState(1)
 
@@ -44,7 +44,7 @@ export function ProductPicker({ onPick, onClose }: { onPick: (item: OrderItem) =
     setOptionId(p.options?.[0]?.id ?? '')
     const cs = uniq(p.variants.map((v) => v.color))
     const ss = uniq(p.variants.map((v) => v.size))
-    setPicked([cs.length === 1 ? cs[0] : '', '', ''])
+    setPicked([cs.length === 1 ? cs[0] : '', ...Array(11).fill('')])
     setSize(ss.length === 1 ? ss[0] : '')
   }
 
@@ -70,7 +70,7 @@ export function ProductPicker({ onPick, onClose }: { onPick: (item: OrderItem) =
       const cs = picked.slice(0, pieces)
       const names = opt.pieceNames ?? []
       const colorText = cs.every((c) => c === cs[0])
-        ? `${cap(cs[0])} (${pieces === 2 ? 'obe figure' : 'sve figure'})`
+        ? `${cap(cs[0])} (${opt.sameLabel || (pieces === 2 ? 'obe figure' : 'sve figure')})`
         : cs.map((c, i) => (names[i] ? `${names[i]}: ${cap(c)}` : cap(c))).join(names.length ? ', ' : ' + ')
       // više komada u raznim bojama: stavka nije vezana za jednu varijantu (zaliha se ne skida automatski)
       onPick({ id: uid(), productId: product.id, variantId: null, title, color: colorText, size: '', qty, price: opt.price, packed: false })

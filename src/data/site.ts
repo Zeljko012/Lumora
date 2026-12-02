@@ -77,6 +77,7 @@ export const NAV = [
   { label: "Dom", href: "/kategorija/dom" },
   { label: "Novo", href: "/novo" },
   { label: "Novogodišnja ponuda", href: "/novogodisnja-ponuda" },
+  { label: "Setovi", href: "/setovi" },
   { label: "Pokloni", href: "/pokloni" },
   { label: "O nama", href: "/o-nama" },
   { label: "Kontakt", href: "/kontakt" },

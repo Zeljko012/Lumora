@@ -75,6 +75,7 @@ export interface ProductOption {
   pieceLabels?: string[]
   pieceNames?: string[]
   cartName?: string
+  sameLabel?: string
 }
 
 export interface Product {

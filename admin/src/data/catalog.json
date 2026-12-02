@@ -1,5 +1,5 @@
 {
- "version": 155720273,
+ "version": 66680721,
  "products": [
   {
    "slug": "arch-vaza",
@@ -2049,6 +2049,354 @@
     }
    ],
    "image": "images/products/uvijena-novogodisnja-jelka/1.webp"
+  },
+  {
+   "slug": "set-patuljci",
+   "name": "Set Patuljci",
+   "category": "dom",
+   "price": 3600,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    },
+    {
+     "key": "beige",
+     "label": "bež"
+    },
+    {
+     "key": "gray",
+     "label": "siva"
+    },
+    {
+     "key": "black",
+     "label": "crna"
+    },
+    {
+     "key": "pink",
+     "label": "roze"
+    },
+    {
+     "key": "green",
+     "label": "maslinasto zelena"
+    },
+    {
+     "key": "red",
+     "label": "crvena"
+    }
+   ],
+   "image": "images/products/set-patuljci/1.webp",
+   "options": [
+    {
+     "id": "set",
+     "label": "Ceo set",
+     "price": 3600,
+     "pieces": 7,
+     "pieceLabels": [
+      "najvećeg patuljka",
+      "velikog patuljka",
+      "srednjeg patuljka",
+      "patuljka sa šoljom",
+      "prvog Deda Mraza",
+      "drugog Deda Mraza",
+      "trećeg Deda Mraza"
+     ],
+     "pieceNames": [
+      "najveći patuljak",
+      "veliki patuljak",
+      "srednji patuljak",
+      "patuljak sa šoljom",
+      "Deda Mraz 1",
+      "Deda Mraz 2",
+      "Deda Mraz 3"
+     ],
+     "cartName": "ceo set",
+     "sameLabel": "ceo set"
+    }
+   ]
+  },
+  {
+   "slug": "set-praznicni-sto",
+   "name": "Set Praznični sto",
+   "category": "dom",
+   "price": 3200,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    },
+    {
+     "key": "beige",
+     "label": "bež"
+    },
+    {
+     "key": "gray",
+     "label": "siva"
+    },
+    {
+     "key": "black",
+     "label": "crna"
+    },
+    {
+     "key": "pink",
+     "label": "roze"
+    },
+    {
+     "key": "green",
+     "label": "maslinasto zelena"
+    },
+    {
+     "key": "red",
+     "label": "crvena"
+    }
+   ],
+   "image": "images/products/set-praznicni-sto/1.webp",
+   "options": [
+    {
+     "id": "set",
+     "label": "Ceo set",
+     "price": 3200,
+     "pieces": 3,
+     "pieceLabels": [
+      "svećnjaka sa irvasom",
+      "spiralne jelke",
+      "pletene zvezde"
+     ],
+     "pieceNames": [
+      "svećnjak",
+      "jelka",
+      "zvezda"
+     ],
+     "cartName": "ceo set",
+     "sameLabel": "ceo set"
+    }
+   ]
+  },
+  {
+   "slug": "set-tri-irvasa",
+   "name": "Set Tri irvasa",
+   "category": "dom",
+   "price": 3200,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    },
+    {
+     "key": "beige",
+     "label": "bež"
+    },
+    {
+     "key": "gray",
+     "label": "siva"
+    },
+    {
+     "key": "black",
+     "label": "crna"
+    },
+    {
+     "key": "pink",
+     "label": "roze"
+    },
+    {
+     "key": "green",
+     "label": "maslinasto zelena"
+    },
+    {
+     "key": "red",
+     "label": "crvena"
+    }
+   ],
+   "image": "images/products/set-tri-irvasa/1.webp",
+   "options": [
+    {
+     "id": "set",
+     "label": "Ceo set",
+     "price": 3200,
+     "pieces": 3,
+     "pieceLabels": [
+      "irvasa sa šalom",
+      "rebrastog irvasa",
+      "pletenog irvasa"
+     ],
+     "pieceNames": [
+      "irvas sa šalom",
+      "rebrasti irvas",
+      "pleteni irvas"
+     ],
+     "cartName": "ceo set",
+     "sameLabel": "ceo set"
+    }
+   ]
+  },
+  {
+   "slug": "set-polica-sa-karakterom",
+   "name": "Set Polica sa karakterom",
+   "category": "dom",
+   "price": 3800,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    },
+    {
+     "key": "beige",
+     "label": "bež"
+    },
+    {
+     "key": "gray",
+     "label": "siva"
+    },
+    {
+     "key": "black",
+     "label": "crna"
+    },
+    {
+     "key": "pink",
+     "label": "roze"
+    },
+    {
+     "key": "green",
+     "label": "maslinasto zelena"
+    },
+    {
+     "key": "red",
+     "label": "crvena"
+    }
+   ],
+   "image": "images/products/set-polica-sa-karakterom/1.webp",
+   "options": [
+    {
+     "id": "set",
+     "label": "Ceo set",
+     "price": 3800,
+     "pieces": 3,
+     "pieceLabels": [
+      "maske",
+      "mislioca",
+      "Bubble svećnjaka"
+     ],
+     "pieceNames": [
+      "maska",
+      "mislilac",
+      "svećnjak"
+     ],
+     "cartName": "ceo set",
+     "sameLabel": "ceo set"
+    }
+   ]
+  },
+  {
+   "slug": "set-romanticni",
+   "name": "Romantični set",
+   "category": "dom",
+   "price": 3900,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    },
+    {
+     "key": "beige",
+     "label": "bež"
+    },
+    {
+     "key": "gray",
+     "label": "siva"
+    },
+    {
+     "key": "black",
+     "label": "crna"
+    },
+    {
+     "key": "pink",
+     "label": "roze"
+    },
+    {
+     "key": "green",
+     "label": "maslinasto zelena"
+    },
+    {
+     "key": "red",
+     "label": "crvena"
+    }
+   ],
+   "image": "images/products/set-romanticni/1.webp",
+   "options": [
+    {
+     "id": "set",
+     "label": "Ceo set",
+     "price": 3900,
+     "pieces": 3,
+     "pieceLabels": [
+      "zaljubljenog para",
+      "vaze Luna",
+      "Bubble svećnjaka"
+     ],
+     "pieceNames": [
+      "par",
+      "vaza",
+      "svećnjak"
+     ],
+     "cartName": "ceo set",
+     "sameLabel": "ceo set"
+    }
+   ]
+  },
+  {
+   "slug": "set-moderan-dom",
+   "name": "Set Moderan dom",
+   "category": "dom",
+   "price": 3700,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    },
+    {
+     "key": "beige",
+     "label": "bež"
+    },
+    {
+     "key": "gray",
+     "label": "siva"
+    },
+    {
+     "key": "black",
+     "label": "crna"
+    },
+    {
+     "key": "pink",
+     "label": "roze"
+    },
+    {
+     "key": "green",
+     "label": "maslinasto zelena"
+    },
+    {
+     "key": "red",
+     "label": "crvena"
+    }
+   ],
+   "image": "images/products/set-moderan-dom/1.webp",
+   "options": [
+    {
+     "id": "set",
+     "label": "Ceo set",
+     "price": 3700,
+     "pieces": 2,
+     "pieceLabels": [
+      "spiralne vaze",
+      "mace"
+     ],
+     "pieceNames": [
+      "vaza",
+      "maca"
+     ],
+     "cartName": "ceo set",
+     "sameLabel": "ceo set"
+    }
+   ]
   }
  ]
 }

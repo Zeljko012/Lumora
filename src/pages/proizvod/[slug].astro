@@ -174,6 +174,7 @@ const gallery = p.images.map((im) => ({
             <Price value={p.price} prefix={p.options && p.options.length > 1 ? "od " : ""} />
           </span>
           <span class="sale-pill on-sale">−{SALE.percent}%</span>
+          {p.setItems && p.compareAt && <span class="save-pill off-sale">Uštedi {money(p.compareAt - p.price)}</span>}
         </p>
         <p class="sale-note on-sale">
           <b>{SALE.name}: −{SALE.percent}% na sve.</b> Akcija traje {SALE.untilText}
@@ -181,6 +182,25 @@ const gallery = p.images.map((im) => ({
         </p>
 
         <p class="info__lead">{p.lead}</p>
+
+        {
+          p.setItems && (
+            <div class="setbox">
+              <h2>Šta dobijaš</h2>
+              <ul>
+                {p.setItems.map((it) => (
+                  <li>
+                    <a href={withBase(`/proizvod/${it.slug}`)}>{it.name}</a>
+                    <span>{money(it.price)}</span>
+                    {it.note && <small>{it.note}</small>}
+                  </li>
+                ))}
+              </ul>
+              <p class="setbox__row"><span>Pojedinačno</span><s>{money(p.compareAt ?? p.price)}</s></p>
+              <p class="setbox__row setbox__row--main"><span>Cena seta</span><b>{money(p.price)}</b></p>
+            </div>
+          )
+        }
 
         <form
           class="buy"
@@ -209,6 +229,7 @@ const gallery = p.images.map((im) => ({
                         data-labels={JSON.stringify(o.pieceLabels ?? [])}
                         data-names={JSON.stringify(o.pieceNames ?? [])}
                         data-cartname={o.cartName ?? ""}
+                        data-same={o.sameLabel ?? ""}
                         checked={i === 0}
                       />
                       <span class="opt__l">{o.label}{o.pieces > 1 ? ` (${o.pieces} komada)` : ""}</span>
@@ -654,6 +675,64 @@ const gallery = p.images.map((im) => ({
     gap: clamp(1.5rem, 4vw, 3rem);
     border-top: 1px solid var(--line);
   }
+  .save-pill {
+    display: inline-block;
+    margin-left: 0.6rem;
+    vertical-align: middle;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font: 600 0.75rem/1 var(--font-body);
+    padding: 0.4rem 0.65rem;
+    border-radius: 999px;
+  }
+  .setbox {
+    margin: 0 0 1.1rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .setbox h2 {
+    font-size: var(--step-1);
+    margin: 0 0 0.4rem;
+  }
+  .setbox ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .setbox li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 0.75rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.92rem;
+  }
+  .setbox li a {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .setbox li span {
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .setbox li small {
+    flex-basis: 100%;
+    color: var(--ink-soft);
+  }
+  .setbox__row {
+    display: flex;
+    justify-content: space-between;
+    margin: 0.5rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+  .setbox__row--main {
+    color: var(--ink);
+    font-size: 1.05rem;
+  }
   .buy__sale {
     margin: 0.6rem 0 0;
     font-size: 0.85rem;
@@ -853,7 +932,7 @@ const gallery = p.images.map((im) => ({
           const names: string[] = JSON.parse(opt.dataset.names || "[]");
           cartColor = `set:${keys.join("+")}`;
           colorLabel = keys.every((k) => k === keys[0])
-            ? `${labels[0]} (${pieces === 2 ? "obe figure" : "sve figure"})`
+            ? `${labels[0]} (${opt.dataset.same || (pieces === 2 ? "obe figure" : "sve figure")})`
             : labels.map((l, i) => (names[i] ? `${names[i]}: ${l}` : l)).join(names.length ? ", " : " + ");
         }
       }

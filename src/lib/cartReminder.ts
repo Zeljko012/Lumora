@@ -55,7 +55,7 @@ export function cleanItems(raw: unknown): ReminderItem[] {
     // boja: samo slova, razmaci i nekoliko znakova, kratko
     const color = String(it.color ?? "")
       .replace(/[^\p{L}\d +:,()–-]/gu, "")
-      .slice(0, 80);
+      .slice(0, 400);
     out.push({ slug: p.slug, qty, price, color });
   }
   return out;

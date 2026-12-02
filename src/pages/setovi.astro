@@ -1,0 +1,134 @@
+---
+import Base from "../layouts/Base.astro";
+import ProductCard from "../components/ProductCard.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import FaqBlock from "../components/FaqBlock.astro";
+import SaleStrip from "../components/SaleStrip.astro";
+import Threshold from "../components/Threshold.astro";
+import { SITE } from "../data/site";
+import { collectionProducts } from "../data/novo";
+import { money } from "../lib/format";
+import { withBase } from "../lib/url";
+
+const items = collectionProducts("setovi");
+const from = Math.min(...items.map((p) => p.price));
+const saves = items.map((p) => (p.compareAt ?? p.price) - p.price);
+const minSave = Math.min(...saves);
+const maxSave = Math.max(...saves);
+
+const faqs = [
+  {
+    q: "Mogu li da izaberem boju za svaki komad u setu?",
+    a: "Da. Na stranici seta biraš boju posebno za svaki komad, od 7 dostupnih boja.",
+  },
+  {
+    q: "Koliko se štedi na setu?",
+    a: `Set je povoljniji od iste kupovine komad po komad: ušteda je od ${money(minSave)} do ${money(maxSave)}, zavisno od seta.`,
+  },
+  {
+    q: "Mogu li da zamenim neki komad u setu drugim?",
+    a: "Setovi se prodaju u ovom sastavu. Ako želiš drugu kombinaciju, poruči komade pojedinačno ili nam piši na Instagramu ili mejlom.",
+  },
+  {
+    q: "Koliko traje izrada?",
+    a: `Svaki komad se štampa po porudžbini: obično ${SITE.deliveryTime}, a pred praznike ${SITE.deliveryTimeBusy}.`,
+  },
+  {
+    q: "Kako se plaća?",
+    a: "Pouzećem, gotovinom kuriru pri preuzimanju.",
+  },
+];
+
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Setovi dekoracija",
+  url: new URL("/setovi", SITE.url).href,
+  inLanguage: "sr-RS",
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: items.length,
+    itemListElement: items.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: new URL(`/proizvod/${p.slug}`, SITE.url).href,
+      name: p.name,
+    })),
+  },
+};
+---
+
+<Base
+  title="Setovi dekoracija – povoljniji pokloni za dom"
+  description={`Setovi 3D štampanih dekoracija: novogodišnji, za policu, romantični i za moderan dom. Boju biraš za svaki komad, ušteda do ${money(maxSave)}. Od ${money(from)}.`}
+  jsonLd={[ld]}
+>
+  <div class="container">
+    <Breadcrumbs items={[{ label: "Setovi" }]} />
+    <SaleStrip />
+    <header class="listing-head">
+      <h1>Setovi</h1>
+      <p>
+        Više komada u jednom paketu, povoljnije nego pojedinačno. Novogodišnji setovi, set za policu, romantični set i
+        set za moderan dom. Boju biraš za svaki komad posebno. Cene od {money(from)}.
+      </p>
+      <p>Besplatna dostava preko <Threshold />.</p>
+    </header>
+
+    <div class="section">
+      <div class="product-grid">
+        {items.map((p, i) => <ProductCard product={p} eager={i < 4} />)}
+      </div>
+    </div>
+
+    <div class="faq-wrap">
+      <FaqBlock faqs={faqs} />
+    </div>
+
+    <nav class="also" aria-label="Još ideja">
+      <h2>Još ideja</h2>
+      <ul>
+        <li><a href={withBase("/novogodisnja-ponuda")}>Novogodišnja ponuda</a></li>
+        <li><a href={withBase("/pokloni/pokloni-za-novu-godinu")}>Pokloni za Novu godinu</a></li>
+        <li><a href={withBase("/pokloni/poklon-za-useljenje")}>Poklon za useljenje</a></li>
+        <li><a href={withBase("/prodavnica")}>Cela ponuda</a></li>
+      </ul>
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .listing-head {
+    padding-block: 0.5rem 1.5rem;
+  }
+  .listing-head h1 {
+    font-size: var(--step-3);
+  }
+  .listing-head p {
+    color: var(--ink-soft);
+    margin-top: 0.5rem;
+    max-width: 62ch;
+  }
+  .faq-wrap {
+    margin-top: 3rem;
+    max-width: 68ch;
+  }
+  .also {
+    margin-top: 3rem;
+    padding-bottom: 2rem;
+  }
+  .also h2 {
+    font-size: var(--step-1);
+  }
+  .also a {
+    color: var(--accent);
+  }
+  .also ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+</style>

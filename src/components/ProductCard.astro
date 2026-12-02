@@ -19,11 +19,13 @@ const imgSrc = withBase(img?.src ?? "");
 const off = discountPct(p.price, p.compareAt);
 const defaultColor = p.colors[0] ?? "white";
 const swatches = PRODUCT_COLORS.filter((c) => p.colors.includes(c.key));
+// setovi i trojke: boja se bira za svaki komad na stranici proizvoda, pa nema brzog dodavanja
+const needsColors = (p.options?.[0]?.pieces ?? 1) > 1;
 ---
 
 <article class="pc">
   <a class="pc__media" href={href}>
-    {off && <span class="pill pill--sale pc__badge">−{off}%</span>}
+    {off && (p.setItems ? <span class="pill pill--sale pc__badge off-sale">Uštedi {money(p.compareAt! - p.price)}</span> : <span class="pill pill--sale pc__badge">−{off}%</span>)}
     <span class="pill pill--sale pc__badge on-sale">−{SALE.percent}%</span>
     <img
       src={imgSrc}
@@ -34,20 +36,26 @@ const swatches = PRODUCT_COLORS.filter((c) => p.colors.includes(c.key));
       fetchpriority={eager ? "high" : "auto"}
       decoding="async"
     />
-    <button
-      type="button"
-      class="pc__add"
-      data-quick-add
-      data-slug={p.slug}
-      data-name={p.name}
-      data-price={p.price}
-      data-color={defaultColor}
-      data-color-label={colorLabel(defaultColor)}
-      data-image={imgSrc}
-      aria-label={`Dodaj „${p.name}” u korpu`}
-    >
-      Dodaj u korpu
-    </button>
+    {
+      needsColors ? (
+        <span class="pc__add pc__add--pick">Izaberi boje</span>
+      ) : (
+        <button
+          type="button"
+          class="pc__add"
+          data-quick-add
+          data-slug={p.slug}
+          data-name={p.name}
+          data-price={p.price}
+          data-color={defaultColor}
+          data-color-label={colorLabel(defaultColor)}
+          data-image={imgSrc}
+          aria-label={`Dodaj „${p.name}” u korpu`}
+        >
+          Dodaj u korpu
+        </button>
+      )
+    }
   </a>
 
   <div class="pc__body">
@@ -132,6 +140,13 @@ const swatches = PRODUCT_COLORS.filter((c) => p.colors.includes(c.key));
       margin-top: 0.5rem;
       background: var(--surface);
       border: 1px solid var(--line-strong);
+    }
+  }
+
+  /* na telefonu se ceo kartica dodiruje, pa natpis nije potreban */
+  @media (hover: none) {
+    .pc__add--pick {
+      display: none;
     }
   }
 
