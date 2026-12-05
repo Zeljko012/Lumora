@@ -295,6 +295,9 @@
   .otable tr.pack-red td:first-child {
     box-shadow: inset 4px 0 0 var(--red);
   }
+  .otable tr.pack-yellow td:first-child {
+    box-shadow: inset 4px 0 0 var(--yellow);
+  }
   .otable tr.pack-green td:first-child {
     box-shadow: inset 4px 0 0 var(--green);
   }

@@ -45,5 +45,24 @@ export function translateColor(raw: string) {
 }
 
 export function swatch(color: string) {
-  return SWATCHES[color.trim().toLowerCase()] ?? null
+  // "bež (ceo set)" → kružić za "bež"
+  const key = color.replace(/\s*\([^)]*\)\s*$/, '').trim().toLowerCase()
+  return SWATCHES[key] ?? null
+}
+
+/**
+ * Boje po figurama iz jednog teksta: "maska: siva, mislilac: bež" ili "bela + bež" → po jedan red za svaku figuru.
+ * Obična boja (ili "bež (ceo set)") ostaje jedan red bez imena.
+ */
+export function colorParts(text: string): { name: string; color: string }[] {
+  const named = text.split(/\s*,\s*/)
+  if (named.length > 1 && named.every((p) => p.includes(':')))
+    return named.map((p) => {
+      const at = p.indexOf(':')
+      const name = p.slice(0, at).trim()
+      return { name: name ? name[0].toUpperCase() + name.slice(1) : '', color: p.slice(at + 1).trim() }
+    })
+  const plus = text.split(/\s+\+\s+/)
+  if (plus.length > 1) return plus.map((color, n) => ({ name: `${n + 1}.`, color }))
+  return [{ name: '', color: text }]
 }

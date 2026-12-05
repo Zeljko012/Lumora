@@ -15,6 +15,9 @@
   --green-bg: #e3f3e8;
   --amber: #b07d0a;
   --amber-bg: #fdf3d3;
+  --yellow: #f5c72f;
+  --yellow-line: #e0b52a;
+  --yellow-bg: #fff3c4;
   --blue: #2f5bb7;
   --blue-bg: #e6edfb;
 
@@ -350,13 +353,44 @@ img { display: block; max-width: 100%; }
 }
 .check-row .box { width: 32px; height: 32px; border-radius: 9px; border: 2px solid var(--red); display: grid; place-items: center; flex: none; color: #fff; }
 .check-row .box svg { width: 20px; height: 20px; opacity: 0; }
-.check-row.on { border-color: color-mix(in srgb, var(--green) 45%, var(--line)); background: var(--green-bg); }
-.check-row.on .box { background: var(--green); border-color: var(--green); }
-.check-row.on .box svg { opacity: 1; }
 .check-row .main { flex: 1; min-width: 0; }
 .check-row .name { font-weight: 700; font-size: 17px; }
-.check-row .opts { color: var(--ink-2); font-size: 15px; }
+.check-row .opts { display: block; color: var(--ink-2); font-size: 15px; }
 .check-row .qty { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* stavka u pakovanju: crvena → žuta (napravljeno) → zelena (spakovano) */
+.check-item { border-radius: var(--radius); border: 1.5px solid color-mix(in srgb, var(--red) 35%, var(--line)); background: var(--surface); overflow: hidden; }
+.check-item > .check-row { border: 0; border-radius: 0; background: none; }
+.check-item.made { border-color: var(--yellow-line); background: var(--yellow-bg); }
+.check-item.made .box { border-color: #a87f00; }
+.check-item.on { border-color: color-mix(in srgb, var(--green) 45%, var(--line)); background: var(--green-bg); }
+.check-item.on .box { background: var(--green); border-color: var(--green); }
+.check-item.on .box svg { opacity: 1; }
+.made-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: calc(100% - 20px); min-height: 44px; margin: 0 10px 10px;
+  border-radius: 10px; border: 1.5px dashed var(--yellow-line); background: var(--surface); color: #6b4c05; font-weight: 700; font-size: 15px;
+}
+.made-btn[aria-pressed='true'] { border-style: solid; background: var(--yellow); border-color: var(--yellow); color: #3a2a00; }
+.made-btn svg { width: 18px; height: 18px; }
+.made-wrap { display: flow-root; }
+.made-order { display: flex; align-items: center; gap: 10px; }
+.made-order > .list-row { flex: 1; min-width: 0; }
+.made-btn.mini { width: auto; flex: none; min-height: 36px; margin: 0; padding: 0 12px; font-size: 13px; }
+.sum-item.made { background: var(--yellow-bg); }
+.sum-item + .sum-item { border-top: 1px solid var(--line); }
+
+.color-lines { display: grid; gap: 2px; margin-top: 3px; }
+.color-line { display: flex; align-items: center; gap: 7px; }
+.color-line .dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgb(0 0 0 / 18%); flex: none; }
+.item-summary { display: grid; gap: 4px; min-width: 0; }
+.item-summary .is-item { display: block; }
+.item-summary .is-item.made > span:first-child { background: var(--yellow-bg); box-shadow: 0 0 0 2px var(--yellow-bg); border-radius: 3px; }
+.item-summary .color-lines { margin: 2px 0 0 10px; }
+.pack-pill.yellow { background: var(--yellow); color: #3a2a00; }
+.pack-head.yellow { background: var(--yellow); color: #3a2a00; }
+.pack-head.yellow .progress { background: rgb(0 0 0 / 15%); }
+.pack-head.yellow .progress i { background: #3a2a00; }
+.order-card.pack-yellow { background: var(--yellow-bg); border-color: var(--yellow-line); }
 
 .pack-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: var(--radius); font-weight: 700; margin-bottom: 10px; }
 .pack-head.red { background: var(--red); color: #fff; }

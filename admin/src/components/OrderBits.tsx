@@ -4,6 +4,8 @@ import type { Order, OrderStatus } from '../types'
 import { codAmount, itemLabel, orderTotal, packProgress, sourceLabel, statusLabel } from '../lib/orders'
 import { dateRelative, money } from '../lib/format'
 import { Icon } from './Icon'
+import { ColorLines } from './ColorLines'
+import { colorParts } from '../lib/colors'
 
 export function StatusBadge({ status }: { status: OrderStatus }) {
   return (
@@ -13,10 +15,11 @@ export function StatusBadge({ status }: { status: OrderStatus }) {
   )
 }
 
-/** Crveno dok nije sve spakovano, zeleno kad jeste — samo dok porudžbina čeka slanje. */
-export function packTone(o: Order): 'red' | 'green' | null {
+/** Crveno dok ima nenapravljenog, žuto kad je sve napravljeno, zeleno kad je spakovano — samo dok porudžbina čeka slanje. */
+export function packTone(o: Order): 'red' | 'yellow' | 'green' | null {
   if (o.status !== 'nova' && o.status !== 'spakovano') return null
-  return packProgress(o).all ? 'green' : 'red'
+  const p = packProgress(o)
+  return p.all ? 'green' : p.allMade ? 'yellow' : 'red'
 }
 
 export function PackPill({ order }: { order: Order }) {
@@ -26,7 +29,27 @@ export function PackPill({ order }: { order: Order }) {
   return (
     <span className={`pack-pill ${tone}`}>
       {p.all ? <Icon name="check" /> : <Icon name="box" />}
-      {p.all ? 'Spakovano' : `${p.done}/${p.total}`}
+      {p.all ? 'Spakovano' : p.allMade ? 'Napravljeno' : `${p.done}/${p.total}`}
+    </span>
+  )
+}
+
+/** Stavke porudžbine na kartici i u tabeli: svaka u svom redu, setovi sa bojom po figuri. */
+function ItemSummary({ items }: { items: Order['items'] }) {
+  return (
+    <span className="item-summary">
+      {items.map((i) => {
+        const multi = colorParts(i.color).length > 1
+        return (
+          <span className={`is-item ${i.made && !i.packed ? 'made' : ''}`} key={i.id}>
+            <span>
+              {multi ? i.title : itemLabel(i)}
+              {i.qty > 1 ? ` × ${i.qty}` : ''}
+            </span>
+            {multi && <ColorLines color={i.color} size={i.size} />}
+          </span>
+        )
+      })}
     </span>
   )
 }
@@ -66,7 +89,7 @@ export function OrderCard({ order, courierName, overdueDays, selecting, selected
         {order.items.length === 0 ? (
           <span className="muted">Nema stavki</span>
         ) : (
-          order.items.map((i) => `${itemLabel(i)}${i.qty > 1 ? ` × ${i.qty}` : ''}`).join(', ')
+          <ItemSummary items={order.items} />
         )}
       </div>
       <div className="oc-bottom">
@@ -158,7 +181,9 @@ export function OrdersTable({
                 <td>
                   <div className="c-items">
                     <ThumbRow items={o.items} />
-                    <span className="c-sub">{o.items.map((i) => `${itemLabel(i)}${i.qty > 1 ? ` × ${i.qty}` : ''}`).join(', ')}</span>
+                    <span className="c-sub">
+                      <ItemSummary items={o.items} />
+                    </span>
                   </div>
                 </td>
                 <td className="c-date">

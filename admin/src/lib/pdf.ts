@@ -1,5 +1,6 @@
 // Pravljenje PDF-a: adresnice (A6 i A4 4 po strani), liste za pakovanje i spisak predaje kuriru.
 // Učitava se tek kad zatreba (dinamički import), da početni ekran ostane brz.
+import { colorParts } from './colors'
 import { jsPDF } from 'jspdf'
 import type { LabelFormat, Order, Settings } from '../types'
 import { codAmount, payerOf } from './orders'
@@ -190,7 +191,11 @@ function drawPackingList(doc: jsPDF, o: Order, x: number, y: number, w: number, 
   const box = big ? 5 : 4
   for (let idx = 0; idx < o.items.length; idx++) {
     const i = o.items[idx]
-    if (cy + rowH > bottom - (big ? 30 : 18)) {
+    const parts = colorParts(i.color)
+    const multi = parts.length > 1
+    const subH = big ? 5.5 : 4.2
+    const extra = multi ? parts.length * subH + 1 : 0
+    if (cy + rowH + extra > bottom - (big ? 30 : 18)) {
       para(doc, `+ još ${o.items.length - idx} stavki (vidi aplikaciju)`, cx, cy, cw, size - 1)
       break
     }
@@ -199,12 +204,20 @@ function drawPackingList(doc: jsPDF, o: Order, x: number, y: number, w: number, 
     doc.text(`${i.qty}×`, cx + box + 3, cy + rowH / 2 + size * PT * 0.35)
     const tx = cx + box + (big ? 16 : 13)
     doc.setFont(FONT, 'bold').setFontSize(size)
-    const opts = [i.color, i.size].filter(Boolean).join(', ')
-    const title = (doc.splitTextToSize(i.title, cw - (tx - cx) - (big ? 40 : 28)) as string[])[0]
+    const opts = [multi ? '' : i.color, i.size].filter(Boolean).join(', ')
+    const title = (doc.splitTextToSize(i.title, cw - (tx - cx) - (multi && !i.size ? 0 : big ? 40 : 28)) as string[])[0]
     doc.text(title, tx, cy + rowH / 2 + size * PT * 0.35)
     doc.setFont(FONT, 'normal')
     doc.text(opts, cx + cw, cy + rowH / 2 + size * PT * 0.35, { align: 'right' })
     cy += rowH
+    if (multi) {
+      doc.setFontSize(size - 1)
+      for (const part of parts) {
+        doc.text(`${part.name}${part.name && !part.name.endsWith('.') ? ':' : ''} ${part.color}`.trim(), tx, cy + subH * 0.55)
+        cy += subH
+      }
+      cy += 1
+    }
     doc.setLineWidth(0.15).setDrawColor(160).line(cx, cy, cx + cw, cy)
     doc.setDrawColor(0)
   }

@@ -5,6 +5,7 @@ import { TopBar, useUi } from '../components/ui'
 import { countUnmatched, decodeSiteOrder, findImported, importSiteOrder, type SiteOrderPayload } from '../lib/siteOrder'
 import { dateTime, money, plural } from '../lib/format'
 import type { Order } from '../types'
+import { ColorLines } from '../components/ColorLines'
 
 export default function ImportSitePage() {
   const nav = useNavigate()
@@ -172,7 +173,9 @@ export default function ImportSitePage() {
                   <div className="name">
                     {i.qty} × {i.name}
                   </div>
-                  <div className="opts">{i.color}</div>
+                  <div className="opts">
+                    <ColorLines color={i.color.toLowerCase()} />
+                  </div>
                 </div>
                 <strong style={{ fontVariantNumeric: 'tabular-nums' }}>{money(i.qty * i.price)}</strong>
               </div>

@@ -6,8 +6,8 @@ import { Icon } from '../components/Icon'
 import { Segmented, TopBar } from '../components/ui'
 import { OrderCard } from '../components/OrderBits'
 import { PrintSheet } from '../components/PrintSheet'
-import { swatch } from '../lib/colors'
-import { packProgress } from '../lib/orders'
+import { ColorLines } from '../components/ColorLines'
+import { packProgress, setMade } from '../lib/orders'
 import { plural } from '../lib/format'
 import { Loading } from '../components/Guard'
 import { Thumb, useItemImage } from '../components/ItemThumb'
@@ -22,7 +22,8 @@ interface Group {
   size: string
   qty: number
   make: number
-  orders: { id: string; number: number; name: string; qty: number }[]
+  made: number
+  orders: { id: string; itemId: string; number: number; name: string; qty: number; made: boolean }[]
 }
 
 export default function PackingPage() {
@@ -53,16 +54,18 @@ export default function PackingPage() {
       for (const i of o.items) {
         if (i.packed) continue
         const key = i.variantId ?? `${i.title}|${i.color}|${i.size}`
-        const g = m.get(key) ?? { img: imageOf(i), key, title: i.title, color: i.color, size: i.size, qty: 0, make: 0, orders: [] }
+        const g = m.get(key) ?? { img: imageOf(i), key, title: i.title, color: i.color, size: i.size, qty: 0, make: 0, made: 0, orders: [] }
         g.qty += i.qty
-        g.orders.push({ id: o.id, number: o.number, name: o.customer.name, qty: i.qty })
+        if (i.made) g.made += i.qty
+        g.orders.push({ id: o.id, itemId: i.id, number: o.number, name: o.customer.name, qty: i.qty, made: !!i.made })
         m.set(key, g)
       }
     for (const g of m.values()) {
       const s = stock.get(g.key)
       if (s == null) continue
-      // zaliha je već umanjena za porudžbine, pa minus znači koliko komada fali
-      g.make = settings.deductStock ? Math.min(g.qty, Math.max(0, -s)) : Math.max(0, g.qty - s)
+      // zaliha je već umanjena za porudžbine, pa minus znači koliko komada fali (manje ono što je već napravljeno)
+      const short = settings.deductStock ? Math.min(g.qty, Math.max(0, -s)) : Math.max(0, g.qty - s)
+      g.make = Math.max(0, short - g.made)
     }
     return [...m.values()].sort((a, b) => a.title.localeCompare(b.title, 'sr') || a.color.localeCompare(b.color, 'sr') || a.size.localeCompare(b.size, 'sr'))
   }, [toPack, products, settings.deductStock])
@@ -70,6 +73,11 @@ export default function PackingPage() {
   if (!orders) return <Loading />
   const totalPcs = groups.reduce((s, g) => s + g.qty, 0)
   const totalMake = groups.reduce((s, g) => s + g.make, 0)
+  const totalMade = groups.reduce((s, g) => s + g.made, 0)
+  const markMade = (refs: Group['orders'], made: boolean) => {
+    navigator.vibrate?.(15)
+    void setMade(refs.map((r) => ({ orderId: r.id, itemId: r.itemId })), made)
+  }
 
   return (
     <div className="page">
@@ -98,7 +106,8 @@ export default function PackingPage() {
           <span className="grow">Treba spakovati</span>
           {totalPcs > 0 && (
             <span style={{ textTransform: 'none', letterSpacing: 0 }}>
-              {totalPcs} kom{totalMake > 0 ? ` · napraviti ${totalMake}` : ''}
+              {totalPcs} kom{totalMade > 0 ? ` · napravljeno ${totalMade}` : ''}
+              {totalMake > 0 ? ` · napraviti ${totalMake}` : ''}
             </span>
           )}
         </div>
@@ -112,7 +121,7 @@ export default function PackingPage() {
         ) : (
           <div className="list">
             {groups.map((g) => (
-              <div key={g.key}>
+              <div key={g.key} className={`sum-item ${g.made === g.qty ? 'made' : ''}`}>
                 <button type="button" className="sum-row" style={{ width: '100%', background: 'none', border: 0, textAlign: 'left' }} onClick={() => setOpen(open === g.key ? null : g.key)}>
                   <Thumb src={g.img} size={56} />
                   <span className="main">
@@ -120,25 +129,42 @@ export default function PackingPage() {
                       {g.title}
                     </span>
                     <span className="opts">
-                      {swatch(g.color) && <span className="dot" style={{ background: swatch(g.color)! }} />}
-                      {[g.color, g.size].filter(Boolean).join(' · ') || '—'}
-                      <span className="muted">
-                        · {g.orders.length} {plural(g.orders.length, 'porudžbina', 'porudžbine', 'porudžbina')}
-                      </span>
+                      <ColorLines color={g.color} size={g.size} />
+                    </span>
+                    <span className="small muted" style={{ display: 'block' }}>
+                      {g.orders.length} {plural(g.orders.length, 'porudžbina', 'porudžbine', 'porudžbina')}
                     </span>
                     {g.make > 0 && <span className="make">Napraviti: {g.make}</span>}
                   </span>
                   <span className="qty">×{g.qty}</span>
                 </button>
+                <div className="made-wrap">
+                  <button type="button" className="made-btn" onClick={() => markMade(g.orders, g.made < g.qty)} aria-pressed={g.made === g.qty}>
+                    {g.made === g.qty ? (
+                      <>
+                        <Icon name="check" /> Napravljeno
+                      </>
+                    ) : g.made > 0 ? (
+                      `Napravljeno ${g.made} od ${g.qty} · označi sve`
+                    ) : (
+                      'Označi kao napravljeno'
+                    )}
+                  </button>
+                </div>
                 {open === g.key && (
                   <div style={{ padding: '0 14px 12px' }}>
                     {g.orders.map((o) => (
-                      <Link key={o.id + o.qty} to={`/porudzbina/${o.id}`} className="list-row" style={{ minHeight: 44, padding: '6px 0' }}>
-                        <span className="main">
-                          #{o.number} · {o.name}
-                        </span>
-                        <strong>×{o.qty}</strong>
-                      </Link>
+                      <div key={o.itemId} className="made-order">
+                        <Link to={`/porudzbina/${o.id}`} className="list-row" style={{ minHeight: 44, padding: '6px 0' }}>
+                          <span className="main">
+                            #{o.number} · {o.name}
+                          </span>
+                          <strong>×{o.qty}</strong>
+                        </Link>
+                        <button type="button" className="made-btn mini" onClick={() => markMade([o], !o.made)} aria-pressed={o.made}>
+                          {o.made ? '✓ Napravljeno' : 'Napravljeno?'}
+                        </button>
+                      </div>
                     ))}
                   </div>
                 )}

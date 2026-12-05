@@ -124,6 +124,8 @@ export interface OrderItem {
   qty: number
   price: number
   packed: boolean
+  /** komad je napravljen (odštampan), a još nije spakovan — žuta oznaka */
+  made?: boolean
 }
 
 export interface Customer {

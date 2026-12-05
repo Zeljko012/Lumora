@@ -3,7 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, DEFAULT_SETTINGS } from '../db'
 import { Icon } from '../components/Icon'
-import { ColorDot, TopBar, useUi } from '../components/ui'
+import { TopBar, useUi } from '../components/ui'
+import { ColorLines } from '../components/ColorLines'
 import { StatusBadge, packTone } from '../components/OrderBits'
 import { ReturnSheet, StatusPicker } from '../components/StatusSheets'
 import { Scanner } from '../components/Scanner'
@@ -19,6 +20,7 @@ import {
   PAYER_LABEL,
   PAYMENT_LABEL,
   payerOf,
+  setMade,
   statusLabel,
   togglePacked,
   unpaidOverdue,
@@ -102,6 +104,11 @@ export default function OrderDetailPage() {
     navigator.vibrate?.(15)
     const r = await togglePacked(order.id, itemId)
     if (r && r.from !== r.to) toast(r.to === 'spakovano' ? 'Sve spakovano ✓' : 'Vraćeno na „Nova“')
+  }
+
+  const toggleMade = async (itemId: string, made: boolean) => {
+    navigator.vibrate?.(15)
+    await setMade([{ orderId: order.id, itemId }], made)
   }
 
   const remove = async () => {
@@ -207,7 +214,9 @@ export default function OrderDetailPage() {
         {tone && (
           <div className={`pack-head ${tone}`}>
             <Icon name={prog.all ? 'check' : 'box'} />
-            <span>{prog.all ? 'Sve je spakovano' : `Spakovano ${prog.done} od ${prog.total}`}</span>
+            <span>
+              {prog.all ? 'Sve je spakovano' : prog.allMade ? 'Sve je napravljeno, ostalo je pakovanje' : `Spakovano ${prog.done} od ${prog.total}${prog.made ? ` · napravljeno ${prog.made}` : ''}`}
+            </span>
             <span className="progress">
               <i style={{ width: `${prog.total ? (prog.done / prog.total) * 100 : 0}%` }} />
             </span>
@@ -215,24 +224,34 @@ export default function OrderDetailPage() {
         )}
         <div className="check-list">
           {order.items.map((i) => (
-            <button key={i.id} type="button" className={`check-row ${i.packed ? 'on' : ''}`} onClick={() => toggle(i.id)} aria-pressed={i.packed}>
-              <span className="box">
-                <Icon name="check" />
-              </span>
-              <Thumb src={imageOf(i)} size={56} />
-              <span className="main">
-                <span className="name" style={{ display: 'block' }}>
-                  {i.title}
+            <div key={i.id} className={`check-item ${i.packed ? 'on' : i.made ? 'made' : ''}`}>
+              <button type="button" className="check-row" onClick={() => toggle(i.id)} aria-pressed={i.packed}>
+                <span className="box">
+                  <Icon name="check" />
                 </span>
-                <span className="opts" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <span className="chip" style={{ minHeight: 0, padding: 0, border: 0, background: 'none' }}>
-                    <ColorDot color={i.color} />
+                <Thumb src={imageOf(i)} size={56} />
+                <span className="main">
+                  <span className="name" style={{ display: 'block' }}>
+                    {i.title}
                   </span>
-                  {[i.color, i.size].filter(Boolean).join(' · ') || '—'}
+                  <span className="opts">
+                    <ColorLines color={i.color} size={i.size} />
+                  </span>
                 </span>
-              </span>
-              <span className="qty">×{i.qty}</span>
-            </button>
+                <span className="qty">×{i.qty}</span>
+              </button>
+              {!i.packed && (
+                <button type="button" className="made-btn" onClick={() => toggleMade(i.id, !i.made)} aria-pressed={!!i.made}>
+                  {i.made ? (
+                    <>
+                      <Icon name="check" /> Napravljeno
+                    </>
+                  ) : (
+                    'Označi kao napravljeno'
+                  )}
+                </button>
+              )}
+            </div>
           ))}
         </div>
       </div>

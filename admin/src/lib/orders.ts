@@ -194,9 +194,27 @@ export async function togglePacked(orderId: string, itemId: string): Promise<{ f
   })
 }
 
+/** Označava stavke kao napravljene (ili poništava). Status porudžbine se ne menja. */
+export async function setMade(refs: { orderId: string; itemId: string }[], made: boolean) {
+  await db.transaction('rw', db.orders, async () => {
+    for (const orderId of new Set(refs.map((r) => r.orderId))) {
+      const order = await db.orders.get(orderId)
+      if (!order) continue
+      const ids = new Set(refs.filter((r) => r.orderId === orderId).map((r) => r.itemId))
+      const items = order.items.map((i) => (ids.has(i.id) ? { ...i, made } : i))
+      await db.orders.put({ ...order, items, updatedAt: Date.now() })
+    }
+  })
+}
+
 export function packProgress(o: Pick<Order, 'items'>) {
   const done = o.items.filter((i) => i.packed).length
-  return { done, total: o.items.length, all: o.items.length > 0 && done === o.items.length }
+  const all = o.items.length > 0 && done === o.items.length
+  /** napravljeno a još nespakovano */
+  const made = o.items.filter((i) => i.made && !i.packed).length
+  /** sve je bar napravljeno, ostalo je samo pakovanje */
+  const allMade = !all && made > 0 && done + made === o.items.length
+  return { done, total: o.items.length, all, made, allMade }
 }
 
 /** Kada je pošiljka poslata (poslednji prelaz u "poslato"). */

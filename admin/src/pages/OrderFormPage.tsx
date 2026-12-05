@@ -3,7 +3,8 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, DEFAULT_SETTINGS, getSettings, uid } from '../db'
 import { Icon } from '../components/Icon'
-import { ColorDot, Field, NumberField, Segmented, Stepper, Switch, TopBar, useUi } from '../components/ui'
+import { Field, NumberField, Segmented, Stepper, Switch, TopBar, useUi } from '../components/ui'
+import { ColorLines } from '../components/ColorLines'
 import { ProductPicker } from '../components/ProductPicker'
 import { codAmount, findCustomer, findDuplicates, itemsTotal, reserveOrderNumber, normalizePhone, orderTotal, saveOrder, SOURCES } from '../lib/orders'
 import { dateShort, money, plural } from '../lib/format'
@@ -215,12 +216,11 @@ export default function OrderFormPage() {
         <div className="card" style={errors.items ? { borderColor: '#e6c04d', background: 'var(--amber-bg)' } : undefined}>
           {order.items.map((i) => (
             <div className="item-row" key={i.id}>
-              <span className="chip" style={{ minHeight: 0, padding: 0, border: 0, background: 'none' }}>
-                <ColorDot color={i.color} />
-              </span>
               <div>
                 <div className="name">{i.title}</div>
-                <div className="opts">{[i.color, i.size].filter(Boolean).join(' · ') || '—'}</div>
+                <div className="opts">
+                  <ColorLines color={i.color} size={i.size} />
+                </div>
               </div>
               <div className="controls">
                 <Stepper value={i.qty} onChange={(qty) => setItem(i.id, { qty })} />
@@ -349,7 +349,7 @@ export default function OrderFormPage() {
           onPick={(item) => {
             // isti proizvod iste boje/veličine → samo povećaj količinu
             const same = order.items.find((i) => i.title === item.title && i.color === item.color && i.size === item.size && i.price === item.price && i.variantId === item.variantId)
-            set({ items: same ? order.items.map((i) => (i === same ? { ...i, qty: i.qty + item.qty } : i)) : [...order.items, item] })
+            set({ items: same ? order.items.map((i) => (i === same ? { ...i, qty: i.qty + item.qty, made: false } : i)) : [...order.items, item] })
             setErrors((e) => ({ ...e, items: false }))
             setPicker(false)
           }}
