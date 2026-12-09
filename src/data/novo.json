@@ -2,6 +2,57 @@
   "_uputstvo": "NOVO U PONUDI. Svaki novi proizvod se dodaje na VRH ove liste (najnoviji prvi). Iskačući prozor (3 sekunde po ulasku na sajt, prikazuje najnoviji proizvod) i stranica /novo/ se ažuriraju sami. Za probu prozora dodaj ?novo=1 na adresu sajta. 'addedAt' je datum dodavanja. Slike idu u public/images/products/<slug>/1.webp (+ 1-lg.webp). Posle izmene pokreni: node scripts/sync-novo.mjs",
   "products": [
     {
+      "slug": "namrgodeni-patuljak",
+      "name": "Namrgođeni Patuljak",
+      "category": "figure",
+      "price": 1800,
+      "compareAt": null,
+      "lead": "Duhovita novogodišnja figura namrgođenog patuljka sa pletenom kapom i džemperom: za komodu, policu ili uz jelku.",
+      "forWhom": "Poklon za Novu godinu i Božić, za one koji vole praznični humor.",
+      "dimension": "",
+      "colors": [
+        "white",
+        "beige",
+        "gray",
+        "black",
+        "pink",
+        "green",
+        "red"
+      ],
+      "collection": "novogodisnja-ponuda",
+      "images": [
+        {
+          "src": "/images/products/namrgodeni-patuljak/1.webp",
+          "alt": "Namrgođeni Patuljak, novogodišnja figura sa pletenom kapom i džemperom, 3D štampana dekoracija, Lumora"
+        }
+      ],
+      "seoTitle": "Namrgođeni Patuljak – Novogodišnja Figura | Lumora",
+      "seoDescription": "Namrgođeni Patuljak: duhovita novogodišnja figura sa pletenom kapom i džemperom, 3D štampana. 7 boja, 1.800 RSD, pouzeće, dostava po Srbiji.",
+      "featured": false,
+      "bestseller": false,
+      "priceNote": "Napomena: cena važi za jednu figuru, u izabranoj boji.",
+      "sourceHandle": "namrgodeni-patuljak",
+      "addedAt": "2026-12-09",
+      "showInNovo": true,
+      "copy": {
+        "title": "Namrgođeni Patuljak – duhovita novogodišnja figura",
+        "body": [
+          "Namrgođeni Patuljak je novogodišnja figura sa karakterom: namrštene obrve, čupava brada, pletena kapa sa pomponom i džemper od sitnih izbočina. Stoji sa rukama na kukovima i unosi malo humora u praznični ugao.",
+          "Stavi ga na komodu, policu, sto ili pored jelke. Boju biraš među 7: u beloj ili bež izgleda smireno i skandinavski, a u crvenoj ili maslinasto zelenoj je pravi praznični akcenat. Dobar je poklon za Novu godinu i Božić. Štampa se po porudžbini, a pred praznike izrada traje 5–7 radnih dana, pa poruči na vreme."
+        ],
+        "faq": [
+          {
+            "q": "Gde najbolje stoji Namrgođeni Patuljak?",
+            "a": "Na komodi, polici, stolu ili pored jelke. Zbog izražajnog lica dobro deluje i sam, bez dodatnih ukrasa."
+          },
+          {
+            "q": "Za koga je dobar poklon?",
+            "a": "Za one koji vole humor i dekoraciju sa karakterom: za kolege, prijatelje i novogodišnju razmenu poklona."
+          }
+        ]
+      }
+    },
+    {
       "slug": "mali-deda-mraz-trio",
       "name": "Mali Deda Mraz Trio",
       "category": "figure",

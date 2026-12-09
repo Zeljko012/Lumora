@@ -1,5 +1,5 @@
 {
- "version": 66680721,
+ "version": 164887271,
  "products": [
   {
    "slug": "arch-vaza",
@@ -2397,6 +2397,43 @@
      "sameLabel": "ceo set"
     }
    ]
+  },
+  {
+   "slug": "namrgodeni-patuljak",
+   "name": "Namrgođeni Patuljak",
+   "category": "figure",
+   "price": 1800,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    },
+    {
+     "key": "beige",
+     "label": "bež"
+    },
+    {
+     "key": "gray",
+     "label": "siva"
+    },
+    {
+     "key": "black",
+     "label": "crna"
+    },
+    {
+     "key": "pink",
+     "label": "roze"
+    },
+    {
+     "key": "green",
+     "label": "maslinasto zelena"
+    },
+    {
+     "key": "red",
+     "label": "crvena"
+    }
+   ],
+   "image": "images/products/namrgodeni-patuljak/1.webp"
   }
  ]
 }
