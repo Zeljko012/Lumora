@@ -1,0 +1,406 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FaqBlock from "../../components/FaqBlock.astro";
+import Threshold from "../../components/Threshold.astro";
+import { SITE } from "../../data/site";
+import { PRODUCTS, SHOP_PRODUCTS, isModlice, bestsellers } from "../../data/products";
+import { MODLICE_THEMES, MODLICE_THEME_OF } from "../../data/modlice";
+import { money } from "../../lib/format";
+import { withBase } from "../../lib/url";
+
+const items = PRODUCTS.filter(isModlice);
+const minP = Math.min(...items.map((p) => p.price));
+const themeCount = Object.fromEntries(
+  Object.keys(MODLICE_THEMES).map((k) => [k, items.filter((p) => MODLICE_THEME_OF[p.slug] === k).length]),
+);
+const hero = ["farma-set-modlica", "velika-bozicna-kolekcija-modlica", "pokemon-set-modlica"]
+  .map((s) => items.find((p) => p.slug === s))
+  .filter((p): p is NonNullable<typeof p> => !!p);
+const decor = (bestsellers().filter((p) => !isModlice(p)).length ? bestsellers() : SHOP_PRODUCTS).filter((p) => !isModlice(p)).slice(0, 4);
+
+const itemListLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Modlice za kolače — Lumora",
+  numberOfItems: items.length,
+  itemListElement: items.map((p, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    url: new URL(`/proizvod/${p.slug}`, SITE.url).href,
+    name: p.name,
+  })),
+};
+
+const faqs = [
+  { q: "Od čega su modlice i da li je materijal biorazgradiv?", a: "Štampaju se od PLA (polilaktid) plastike, dobijene od obnovljivih sirovina poput kukuruznog skroba ili šećerne trske. PLA je biorazgradiv u industrijskim uslovima kompostiranja. Lagan je i čvrst, ali ne podnosi toplotu." },
+  { q: "Kako se održavaju modlice?", a: "Peru se ručno, isključivo mlakom vodom, uz malo blagog deterdženta. Nikako se ne stavljaju u mašinu za sudove, ne prokuvavaju se i ne ostavljaju blizu toplote, jer PLA već na oko 55–60 °C omekšava." },
+  { q: "Da li mogu da biram boju?", a: "Ne, sve modlice dolaze u beloj boji." },
+  { q: "Koliko se čeka na modlice?", a: `Modlice se štampaju po porudžbini, izrada i slanje traju ${SITE.deliveryTime}, a pred praznike ${SITE.deliveryTimeBusy}. Plaćanje je pouzećem.` },
+  { q: "Mogu li da poručim modlice zajedno sa dekoracijom?", a: "Da, korpa je zajednička. Kad poručiš preko pragu za besplatnu dostavu, dostava je besplatna bez obzira na to iz kog odeljka su proizvodi." },
+];
+---
+
+<Base
+  title="Modlice za kolače – bele 3D štampane modlice"
+  description={`${items.length} belih 3D štampanih modlica (sekača) za testo, plastelin i keramičku glinu: crtani junaci, Božić, cveće, farma. Od ${money(minP)}, pouzeće, dostava po Srbiji.`}
+  jsonLd={[itemListLd]}
+  section="modlice"
+>
+  <div class="container">
+    <Breadcrumbs items={[{ label: "Modlice" }]} />
+
+    <section class="mhero">
+      <div class="mhero__copy">
+        <p class="eyebrow">Lumora Modlice · štampano u Srbiji</p>
+        <h1>Modlice za kolače koje deca pamte</h1>
+        <p class="mhero__lead">
+          Bele 3D štampane modlice za testo, plastelin i keramičku glinu: omiljeni junaci, praznični motivi i cveće.
+          Svaki set se štampa po porudžbini.
+        </p>
+        <div class="mhero__cta">
+          <a href="#svi" class="btn btn--lg">Pogledaj {items.length} modlica</a>
+          <a href={withBase("/")} class="btn btn--ghost btn--lg">Dekoracija za dom</a>
+        </div>
+        <p class="mhero__note">Besplatna dostava preko <Threshold /> · izrada {SITE.deliveryTime}</p>
+      </div>
+      <div class="mhero__art" aria-hidden="true">
+        {hero.map((p, i) => <img src={withBase(p.images[0].src)} alt="" class={`mhero__img mhero__img--${i}`} width="300" height="375" loading={i === 0 ? "eager" : "lazy"} />)}
+      </div>
+    </section>
+
+    <ul class="musp">
+      <li><b>Bela boja</b><span>svi modeli, bez izbora boje</span></li>
+      <li><b>PLA plastika</b><span>lagana, čvrsta, biorazgradiva u industrijskom kompostu</span></li>
+      <li><b>Ručno pranje</b><span>isključivo mlakom vodom</span></li>
+      <li><b>Po porudžbini</b><span>štampa u Srbiji, {SITE.deliveryTime}</span></li>
+    </ul>
+
+    <section class="section" aria-labelledby="kolekcije">
+      <div class="section-head"><h2 id="kolekcije">Kolekcije</h2></div>
+      <div class="mcols">
+        <a class="mcol mcol--on" href="#svi">
+          <span class="mcol__tag">Dostupno</span>
+          <h3>Sekači za kolače</h3>
+          <p>{items.length} modlica: crtani junaci, Božić, cveće, farma i osnovni oblici.</p>
+          <span class="mcol__go">Pogledaj →</span>
+        </a>
+        <div class="mcol mcol--soon" id="uskoro">
+          <span class="mcol__tag">Uskoro</span>
+          <h3>Rođendani i veselja</h3>
+          <p>Modlice, ukrasi i dodaci za rođendane i proslave.</p>
+        </div>
+        <div class="mcol mcol--soon">
+          <span class="mcol__tag">Uskoro</span>
+          <h3>Oprema za cvećare</h3>
+          <p>Praktični dodaci za cvećare i aranžere.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="svi" aria-labelledby="sve-modlice">
+      <div class="section-head"><h2 id="sve-modlice">Sve modlice</h2></div>
+      <nav class="mchips" aria-label="Filter po temi" data-filters>
+        <button type="button" data-filter="svi" aria-pressed="true">Sve ({items.length})</button>
+        {Object.entries(MODLICE_THEMES).map(([k, label]) => <button type="button" data-filter={k} aria-pressed="false">{label} ({themeCount[k]})</button>)}
+      </nav>
+      <div class="product-grid" data-grid>
+        {
+          items.map((p, i) => (
+            <div class="mitem" data-theme={MODLICE_THEME_OF[p.slug]}>
+              <ProductCard product={p} eager={i < 4} />
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section mpair" aria-labelledby="uz-modlice">
+      <div class="section-head">
+        <h2 id="uz-modlice">Uz modlice: dekoracija za dom</h2>
+        <a href={withBase("/prodavnica")}>Sve dekoracije →</a>
+      </div>
+      <p class="mpair__lead">Korpa je zajednička. Dodaj uz modlice komad za dom i lakše stižeš do besplatne dostave (<Threshold />).</p>
+      <div class="product-grid">
+        {decor.map((p) => <ProductCard product={p} />)}
+      </div>
+    </section>
+
+    <section class="section mcare" aria-labelledby="nega">
+      <h2 id="nega">Materijal i nega</h2>
+      <div class="mcare__grid">
+        <div>
+          <h3>PLA plastika</h3>
+          <ul>
+            <li>PLA (polilaktid) se pravi od obnovljivih sirovina, kao što su kukuruzni skrob ili šećerna trska.</li>
+            <li>Biorazgradiv je u industrijskim uslovima kompostiranja, ne razgrađuje se brzo u običnom otpadu.</li>
+            <li>Lagan je i čvrst, ali krut: pri jačem udaru može da pukne.</li>
+            <li>Ne podnosi toplotu: već na oko 55–60 °C omekšava i deformiše se.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Pranje i čuvanje</h3>
+          <ul>
+            <li><b>Peru se isključivo mlakom vodom</b>, ručno, uz malo blagog deterdženta i mekanu četkicu.</li>
+            <li><b>Nikako u mašinu za sudove.</b></li>
+            <li>Ne prokuvavati, ne stavljati u rernu ni mikrotalasnu, ne ostavljati na suncu i uz radijator.</li>
+            <li>Posle pranja odmah osušiti i čuvati na suvom.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <FaqBlock faqs={faqs} />
+    </section>
+
+    <p class="mrights">Sva prava na originalne dizajne zadržavaju njihovi kreatori.</p>
+  </div>
+</Base>
+
+<style>
+  .mhero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+    padding-block: 1rem 2.5rem;
+  }
+  .mhero h1 {
+    font-size: var(--step-4);
+    line-height: 1.05;
+    margin: 0.6rem 0 1rem;
+  }
+  .mhero__lead {
+    font-size: var(--step-1);
+    color: var(--ink-soft);
+    max-width: 34rem;
+  }
+  .mhero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1.5rem;
+  }
+  .mhero__note {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .mhero__art {
+    position: relative;
+    min-height: clamp(280px, 38vw, 440px);
+  }
+  .mhero__img {
+    position: absolute;
+    width: 52%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border: 6px solid var(--surface);
+  }
+  .mhero__img--0 {
+    left: 0;
+    top: 6%;
+    transform: rotate(-4deg);
+    z-index: 2;
+  }
+  .mhero__img--1 {
+    right: 0;
+    top: 0;
+    transform: rotate(3deg);
+  }
+  .mhero__img--2 {
+    right: 10%;
+    bottom: 0;
+    transform: rotate(-1.5deg);
+    width: 44%;
+    z-index: 3;
+  }
+
+  .musp {
+    list-style: none;
+    margin: 0 0 2.5rem;
+    padding: 1rem 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    border-block: 1px solid var(--line);
+  }
+  .musp li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .musp b {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.05rem;
+  }
+  .musp span {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  .mcols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .mcol {
+    padding: 1.4rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .mcol h3 {
+    font-size: var(--step-2);
+    margin: 0;
+  }
+  .mcol p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+  }
+  .mcol__tag {
+    align-self: flex-start;
+    font: 600 0.66rem/1 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.55rem;
+    border-radius: 999px;
+    background: var(--surface-tint);
+    color: var(--ink-soft);
+  }
+  .mcol--on {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+  .mcol--on p {
+    color: inherit;
+    opacity: 0.9;
+  }
+  .mcol--on .mcol__tag {
+    background: var(--accent-ink);
+    color: var(--accent);
+  }
+  .mcol__go {
+    margin-top: auto;
+    padding-top: 0.6rem;
+    font-weight: 600;
+  }
+  .mcol--soon {
+    border-style: dashed;
+    opacity: 0.85;
+  }
+
+  .mchips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.4rem;
+  }
+  .mchips button {
+    font: 500 0.85rem var(--font-body);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .mchips button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .mchips button[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .mitem[hidden] {
+    display: none;
+  }
+
+  .mpair__lead {
+    color: var(--ink-soft);
+    margin: -0.4rem 0 1.2rem;
+  }
+
+  .mcare {
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+  .mcare__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 1rem;
+  }
+  .mcare h3 {
+    font-size: var(--step-1);
+    margin: 0 0 0.5rem;
+  }
+  .mcare ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.95rem;
+  }
+  .mrights {
+    margin: 2rem 0 0.5rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 860px) {
+    .mhero {
+      grid-template-columns: 1fr;
+    }
+    .mhero__art {
+      min-height: 300px;
+    }
+    .musp {
+      grid-template-columns: 1fr 1fr;
+    }
+    .mcols,
+    .mcare__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const itemsEl = document.querySelectorAll<HTMLElement>(".mitem");
+  function apply(key: string) {
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === key)));
+    itemsEl.forEach((el) => (el.hidden = key !== "svi" && el.dataset.theme !== key));
+  }
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      apply(b.dataset.filter!);
+      history.replaceState(null, "", b.dataset.filter === "svi" ? "#svi" : `#${b.dataset.filter}`);
+    }),
+  );
+  function fromHash() {
+    const h = location.hash.slice(1);
+    if (h && [...buttons].some((b) => b.dataset.filter === h)) {
+      apply(h);
+      document.getElementById("svi")?.scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+</script>

@@ -1,0 +1,36 @@
+/* Odeljak „Modlice“: isti sajt, drugi karakter — toplija podloga (testo, brašno) i terakota akcenat. */
+:root[data-section="modlice"] {
+  --ground: #f4ead8;
+  --surface: #fbf4e6;
+  --surface-2: #f1e5cf;
+  --surface-tint: #ead9bb;
+  --line: #e0cfae;
+  --line-strong: #cdb88f;
+  --accent: #a8532b;
+  --accent-strong: #8c4222;
+  --accent-ink: #fff7ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-section="modlice"]:not([data-theme="light"]) {
+    --ground: #231a14;
+    --surface: #2d2119;
+    --surface-2: #33261c;
+    --surface-tint: #3a2b20;
+    --line: #473628;
+    --line-strong: #58442f;
+    --accent: #e0956a;
+    --accent-strong: #eba983;
+    --accent-ink: #1f1510;
+  }
+}
+:root[data-section="modlice"][data-theme="dark"] {
+  --ground: #231a14;
+  --surface: #2d2119;
+  --surface-2: #33261c;
+  --surface-tint: #3a2b20;
+  --line: #473628;
+  --line-strong: #58442f;
+  --accent: #e0956a;
+  --accent-strong: #eba983;
+  --accent-ink: #1f1510;
+}

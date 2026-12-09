@@ -1,13 +1,22 @@
 ---
-import { NAV, SITE } from "../data/site";
+import { NAV, MODLICE_NAV, SITE, type SiteSection } from "../data/site";
 import { money } from "../lib/format";
 import { SALE } from "../lib/sale";
 import { withBase, isCurrentPath } from "../lib/url";
 
+const { section = "dekoracija" } = Astro.props as { section?: SiteSection };
+const isModlice = section === "modlice";
+const items = isModlice ? MODLICE_NAV : NAV;
 const path = Astro.url.pathname;
-const isActive = (href: string) => isCurrentPath(path, href);
+const isActive = (href: string) => !href.includes("#") && isCurrentPath(path, href);
 ---
 
+<div class="sections" aria-label="Odeljci sajta">
+  <div class="container sections__in">
+    <a href={withBase("/")} class:list={["sections__tab", { "is-on": !isModlice }]} aria-current={!isModlice ? "true" : undefined}>Dekoracija za dom</a>
+    <a href={withBase("/modlice")} class:list={["sections__tab", { "is-on": isModlice }]} aria-current={isModlice ? "true" : undefined}>Modlice za kolače</a>
+  </div>
+</div>
 <div class="shipbar off-sale">
   <div class="container">
     Besplatna dostava za porudžbine preko {money(SITE.freeShippingThreshold)} · izrada i slanje za {SITE.deliveryTime}
@@ -24,11 +33,11 @@ const isActive = (href: string) => isCurrentPath(path, href);
 
 <header class="site-header" data-header>
   <div class="container header-inner">
-    <a href={withBase("/")} class="brand" aria-label={`${SITE.name} — početna`}>{SITE.name}</a>
+    <a href={withBase(isModlice ? "/modlice" : "/")} class="brand" aria-label={`${SITE.name}${isModlice ? " Modlice" : ""} — početna`}>{SITE.name}{isModlice && <span class="brand__sub">Modlice</span>}</a>
 
     <nav class="nav" aria-label="Glavni meni">
       {
-        NAV.map((item) => (
+        items.map((item) => (
           <a href={withBase(item.href)} aria-current={isActive(item.href) ? "page" : undefined}>
             {item.label}
           </a>
@@ -74,17 +83,60 @@ const isActive = (href: string) => isCurrentPath(path, href);
 
   <nav id="mobile-nav" class="mobile-nav" data-mobile-nav hidden aria-label="Meni">
     {
-      NAV.map((item) => (
+      items.map((item) => (
         <a href={withBase(item.href)} aria-current={isActive(item.href) ? "page" : undefined}>
           {item.label}
         </a>
       ))
     }
-    <a href={withBase("/prodavnica")} class="mobile-nav__all">Svi proizvodi →</a>
+    {
+      isModlice ? (
+        <a href={withBase("/")} class="mobile-nav__all">← Dekoracija za dom</a>
+      ) : (
+        <a href={withBase("/prodavnica")} class="mobile-nav__all">Svi proizvodi →</a>
+      )
+    }
   </nav>
 </header>
 
 <style>
+  .sections {
+    background: var(--ink);
+    color: var(--ground);
+    font-size: 0.78rem;
+  }
+  .sections__in {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .sections__tab {
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    opacity: 0.7;
+    border-bottom: 2px solid transparent;
+  }
+  .sections__tab:hover {
+    opacity: 1;
+  }
+  .sections__tab.is-on {
+    opacity: 1;
+    font-weight: 600;
+    border-bottom-color: var(--accent);
+  }
+  .brand__sub {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font: 600 0.62rem/1.5 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    vertical-align: middle;
+    transform: translateY(-2px);
+  }
   .shipbar {
     background: var(--accent);
     color: var(--accent-ink);

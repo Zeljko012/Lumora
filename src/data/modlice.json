@@ -1,0 +1,1662 @@
+{
+ "_uputstvo": "MODLICE (sekači za kolače). Generisano skriptom scripts/gen-modlice.mjs; tekstove možeš direktno menjati ovde. 'theme' je tema za filter na /modlice/, 'author' je autor originalnog dizajna (prikazuje se pri dnu stranice proizvoda). Posle izmene pokreni: node scripts/sync-novo.mjs",
+ "themes": {
+  "crtani": "Crtani junaci i igre",
+  "bozic": "Božić i praznici",
+  "cvece": "Cveće i proleće",
+  "farma": "Farma i životinje",
+  "oblici": "Osnovni oblici"
+ },
+ "products": [
+  {
+   "slug": "mickey-mouse-set-modlica",
+   "name": "Mickey Mouse set modlica",
+   "category": "modlice",
+   "price": 1700,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: likovi i detalji iz omiljenog crtaća. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za dečje rođendane i žurke u stilu Mickeyja. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 4 modlice",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "crtani",
+   "pieces": 4,
+   "author": "Cookie Cutter Rodriguez",
+   "images": [
+    {
+     "src": "/images/products/mickey-mouse-set-modlica/1.webp",
+     "alt": "Mickey Mouse set modlica, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/mickey-mouse-set-modlica/2.webp",
+     "alt": "Mickey Mouse set modlica na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Mickey Mouse set modlica – modlice za kolače | Lumora",
+   "seoDescription": "Mickey Mouse set modlica: set od 4 modlice, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 1.700 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Mickey Mouse set modlica – bele modlice za kolače",
+    "body": [
+     "Mickey Mouse set modlica čini likovi i detalji iz omiljenog crtaća. Kad dete vidi svog omiljenog lika na tanjiru, pečenje postaje deo rođendana: testo se izreže u oblik, a detalji se dopune glazurom ili bojom po želji. Odlično za kolače koje deca rado ukrašavaju sama. Namenjen je za dečje rođendane i žurke u stilu Mickeyja.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "masna-modlica-sa-pecatom",
+   "name": "Mašna modlica sa pečatom",
+   "category": "modlice",
+   "price": 700,
+   "compareAt": null,
+   "lead": "Modlica za kolače: mašna od oko 8 cm, sa pečatom za utiskivanje. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za krštenja, bebi žurke, devojačke večeri i poklon-kolačiće. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "1 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "oblici",
+   "pieces": 1,
+   "author": "thesugarcookiehouse",
+   "images": [
+    {
+     "src": "/images/products/masna-modlica-sa-pecatom/1.webp",
+     "alt": "Mašna modlica sa pečatom, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/masna-modlica-sa-pecatom/2.webp",
+     "alt": "Mašna modlica sa pečatom na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Mašna modlica sa pečatom – modlice za kolače | Lumora",
+   "seoDescription": "Mašna modlica sa pečatom: 1 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 700 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Mašna modlica sa pečatom – bele modlice za kolače",
+    "body": [
+     "Mašna modlica sa pečatom čini mašna od oko 8 cm, sa pečatom za utiskivanje. Osnovni oblici su modlice za svaki dan: rade sa testom za kekse i kolače, ali i sa plastelinom i keramičkom glinom, pa dobro idu i u radionicu s decom. Namenjen je za krštenja, bebi žurke, devojačke večeri i poklon-kolačiće.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "mini-cvetici-set-modlica",
+   "name": "Mini cvetići set modlica",
+   "category": "modlice",
+   "price": 1800,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: 15 sitnih cvetnih oblika. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za mini kolačiće, ukrašavanje torte i proletnje poklon-kutije. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 15 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "cvece",
+   "pieces": 15,
+   "author": "turtle57",
+   "images": [
+    {
+     "src": "/images/products/mini-cvetici-set-modlica/1.webp",
+     "alt": "Mini cvetići set modlica, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/mini-cvetici-set-modlica/2.webp",
+     "alt": "Mini cvetići set modlica na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Mini cvetići set modlica – modlice za kolače | Lumora",
+   "seoDescription": "Mini cvetići set modlica: set od 15 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 1.800 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Mini cvetići set modlica – bele modlice za kolače",
+    "body": [
+     "Mini cvetići set modlica čini 15 sitnih cvetnih oblika. Cvetni oblici dobro stoje na kolačićima za proleće, krštenja, venčanja i rođendane. Mogu da se ukrase tankom glazurom ili ostave jednostavni, jer oblik sam nosi izgled. Namenjen je za mini kolačiće, ukrašavanje torte i proletnje poklon-kutije.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "set-okruglih-modlica",
+   "name": "Set okruglih modlica",
+   "category": "modlice",
+   "price": 900,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: pet krugova u veličinama od oko 5 do 10 cm. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za svakodnevno pečenje, kolače, kekse i oblikovanje testa po meri. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 5 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "oblici",
+   "pieces": 5,
+   "author": "3DEngineering",
+   "images": [
+    {
+     "src": "/images/products/set-okruglih-modlica/1.webp",
+     "alt": "Set okruglih modlica, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/set-okruglih-modlica/2.webp",
+     "alt": "Set okruglih modlica na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Set okruglih modlica – modlice za kolače | Lumora",
+   "seoDescription": "Set okruglih modlica: set od 5 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 900 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Set okruglih modlica – bele modlice za kolače",
+    "body": [
+     "Set okruglih modlica čini pet krugova u veličinama od oko 5 do 10 cm. Osnovni oblici su modlice za svaki dan: rade sa testom za kekse i kolače, ali i sa plastelinom i keramičkom glinom, pa dobro idu i u radionicu s decom. Namenjen je za svakodnevno pečenje, kolače, kekse i oblikovanje testa po meri.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "veliki-bozicni-set-modlica",
+   "name": "Veliki božićni set modlica",
+   "category": "modlice",
+   "price": 2900,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: osam božićnih motiva. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za praznično pečenje, medenjake i poklon-kutije za Božić i Novu godinu. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 8 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "bozic",
+   "pieces": 8,
+   "author": "SkampyCraft",
+   "images": [
+    {
+     "src": "/images/products/veliki-bozicni-set-modlica/1.webp",
+     "alt": "Veliki božićni set modlica, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/veliki-bozicni-set-modlica/2.webp",
+     "alt": "Veliki božićni set modlica na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Veliki božićni set modlica – modlice za kolače | Lumora",
+   "seoDescription": "Veliki božićni set modlica: set od 8 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 2.900 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Veliki božićni set modlica – bele modlice za kolače",
+    "body": [
+     "Veliki božićni set modlica čini osam božićnih motiva. Praznično pečenje dobija jasan oblik: testo se izreže modlicom, ispeče i ukrasi, a gotovi kolačići se slažu u kutije za poklon. Ista modlica može da se koristi svake godine. Namenjen je za praznično pečenje, medenjake i poklon-kutije za Božić i Novu godinu.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "pokemon-set-modlica",
+   "name": "Pokémon set modlica",
+   "category": "modlice",
+   "price": 2100,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: likovi iz Pokémon sveta, sekači sa pečatom. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za dečje rođendane i ljubitelje Pokémona. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 5 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "crtani",
+   "pieces": 5,
+   "author": "Bean Eating Cookies",
+   "images": [
+    {
+     "src": "/images/products/pokemon-set-modlica/1.webp",
+     "alt": "Pokémon set modlica, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/pokemon-set-modlica/2.webp",
+     "alt": "Pokémon set modlica na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Pokémon set modlica – modlice za kolače | Lumora",
+   "seoDescription": "Pokémon set modlica: set od 5 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 2.100 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Pokémon set modlica – bele modlice za kolače",
+    "body": [
+     "Pokémon set modlica čini likovi iz Pokémon sveta, sekači sa pečatom. Kad dete vidi svog omiljenog lika na tanjiru, pečenje postaje deo rođendana: testo se izreže u oblik, a detalji se dopune glazurom ili bojom po želji. Odlično za kolače koje deca rado ukrašavaju sama. Namenjen je za dečje rođendane i ljubitelje Pokémona.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "bluey-set-modlica",
+   "name": "Bluey set modlica",
+   "category": "modlice",
+   "price": 2200,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: tri Bluey motiva, svaki sa sekačem i pečatom. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za rođendane male dece koja obožavaju Bluey. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 3 dizajna (sekač i pečat za svaki)",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "crtani",
+   "pieces": 3,
+   "author": "Bean Eating Cookies",
+   "images": [
+    {
+     "src": "/images/products/bluey-set-modlica/1.webp",
+     "alt": "Bluey set modlica, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/bluey-set-modlica/2.webp",
+     "alt": "Bluey set modlica na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Bluey set modlica – modlice za kolače | Lumora",
+   "seoDescription": "Bluey set modlica: set od 3 dizajna (sekač i pečat za svaki), bele 3D štampane modlice za testo, plastelin i keramičku glinu. 2.200 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Bluey set modlica – bele modlice za kolače",
+    "body": [
+     "Bluey set modlica čini tri Bluey motiva, svaki sa sekačem i pečatom. Kad dete vidi svog omiljenog lika na tanjiru, pečenje postaje deo rođendana: testo se izreže u oblik, a detalji se dopune glazurom ili bojom po želji. Odlično za kolače koje deca rado ukrašavaju sama. Namenjen je za rođendane male dece koja obožavaju Bluey.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "farma-set-modlica",
+   "name": "Farma set modlica",
+   "category": "modlice",
+   "price": 2700,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: životinje sa farme, štala i ograda. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za dečje rođendane na temu farme i pečenje sa najmlađima. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 12 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "farma",
+   "pieces": 12,
+   "author": "Cookie Cutter Rodriguez",
+   "images": [
+    {
+     "src": "/images/products/farma-set-modlica/1.webp",
+     "alt": "Farma set modlica, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/farma-set-modlica/2.webp",
+     "alt": "Farma set modlica na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Farma set modlica – modlice za kolače | Lumora",
+   "seoDescription": "Farma set modlica: set od 12 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 2.700 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Farma set modlica – bele modlice za kolače",
+    "body": [
+     "Farma set modlica čini životinje sa farme, štala i ograda. Životinje i motivi sa farme su siguran izbor za dečje rođendane i zajedničko pečenje: oblici su jasni i lako se prepoznaju, pa i najmlađi znaju šta prave. Namenjen je za dečje rođendane na temu farme i pečenje sa najmlađima.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "harry-potter-set-modlica",
+   "name": "Harry Potter set modlica",
+   "category": "modlice",
+   "price": 1900,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: motivi iz čarobnog sveta Harry Pottera. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za rođendane, tematske žurke i ljubitelje serijala. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 4 modlice",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "crtani",
+   "pieces": 4,
+   "author": "3DTrece",
+   "images": [
+    {
+     "src": "/images/products/harry-potter-set-modlica/1.webp",
+     "alt": "Harry Potter set modlica, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/harry-potter-set-modlica/2.webp",
+     "alt": "Harry Potter set modlica na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Harry Potter set modlica – modlice za kolače | Lumora",
+   "seoDescription": "Harry Potter set modlica: set od 4 modlice, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 1.900 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Harry Potter set modlica – bele modlice za kolače",
+    "body": [
+     "Harry Potter set modlica čini motivi iz čarobnog sveta Harry Pottera. Kad dete vidi svog omiljenog lika na tanjiru, pečenje postaje deo rođendana: testo se izreže u oblik, a detalji se dopune glazurom ili bojom po želji. Odlično za kolače koje deca rado ukrašavaju sama. Namenjen je za rođendane, tematske žurke i ljubitelje serijala.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "spongebob-set-modlica",
+   "name": "SpongeBob set modlica",
+   "category": "modlice",
+   "price": 2100,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: likovi iz crtaća SpongeBob SquarePants. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za dečje rođendane i veselu kuhinju. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 5 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "crtani",
+   "pieces": 5,
+   "author": "Merilno3D",
+   "images": [
+    {
+     "src": "/images/products/spongebob-set-modlica/1.webp",
+     "alt": "SpongeBob set modlica, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/spongebob-set-modlica/2.webp",
+     "alt": "SpongeBob set modlica na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "SpongeBob set modlica – modlice za kolače | Lumora",
+   "seoDescription": "SpongeBob set modlica: set od 5 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 2.100 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "SpongeBob set modlica – bele modlice za kolače",
+    "body": [
+     "SpongeBob set modlica čini likovi iz crtaća SpongeBob SquarePants. Kad dete vidi svog omiljenog lika na tanjiru, pečenje postaje deo rođendana: testo se izreže u oblik, a detalji se dopune glazurom ili bojom po želji. Odlično za kolače koje deca rado ukrašavaju sama. Namenjen je za dečje rođendane i veselu kuhinju.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "zivotinje-sa-farme-set-modlica",
+   "name": "Životinje sa farme set modlica",
+   "category": "modlice",
+   "price": 2600,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: sedam životinja sa farme. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za dečje rođendane, igru sa plastelinom i keramičkom glinom. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 7 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "farma",
+   "pieces": 7,
+   "author": "3DOmli",
+   "images": [
+    {
+     "src": "/images/products/zivotinje-sa-farme-set-modlica/1.webp",
+     "alt": "Životinje sa farme set modlica, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/zivotinje-sa-farme-set-modlica/2.webp",
+     "alt": "Životinje sa farme set modlica na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Životinje sa farme set modlica – modlice za kolače | Lumora",
+   "seoDescription": "Životinje sa farme set modlica: set od 7 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 2.600 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Životinje sa farme set modlica – bele modlice za kolače",
+    "body": [
+     "Životinje sa farme set modlica čini sedam životinja sa farme. Životinje i motivi sa farme su siguran izbor za dečje rođendane i zajedničko pečenje: oblici su jasni i lako se prepoznaju, pa i najmlađi znaju šta prave. Namenjen je za dečje rođendane, igru sa plastelinom i keramičkom glinom.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "cvece-set-modlica-sa-pecatom",
+   "name": "Cveće set modlica sa pečatom",
+   "category": "modlice",
+   "price": 1800,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: četiri cveta, svaki sa sekačem i pečatom. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za proleće, Dan žena, bebi žurke i rođendane. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 4 cveta (sekač i pečat za svaki)",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "cvece",
+   "pieces": 4,
+   "author": "LCStudio",
+   "images": [
+    {
+     "src": "/images/products/cvece-set-modlica-sa-pecatom/1.webp",
+     "alt": "Cveće set modlica sa pečatom, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/cvece-set-modlica-sa-pecatom/2.webp",
+     "alt": "Cveće set modlica sa pečatom na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Cveće set modlica sa pečatom – modlice za kolače | Lumora",
+   "seoDescription": "Cveće set modlica sa pečatom: set od 4 cveta (sekač i pečat za svaki), bele 3D štampane modlice za testo, plastelin i keramičku glinu. 1.800 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Cveće set modlica sa pečatom – bele modlice za kolače",
+    "body": [
+     "Cveće set modlica sa pečatom čini četiri cveta, svaki sa sekačem i pečatom. Cvetni oblici dobro stoje na kolačićima za proleće, krštenja, venčanja i rođendane. Mogu da se ukrase tankom glazurom ili ostave jednostavni, jer oblik sam nosi izgled. Namenjen je za proleće, Dan žena, bebi žurke i rođendane.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "pikachu-set-modlica",
+   "name": "Pikachu set modlica",
+   "category": "modlice",
+   "price": 1500,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: Pikachu i još tri Pokémon lika. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za male ljubitelje Pokémona i dečje rođendane. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 4 modlice",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "crtani",
+   "pieces": 4,
+   "author": "Godlike Designs",
+   "images": [
+    {
+     "src": "/images/products/pikachu-set-modlica/1.webp",
+     "alt": "Pikachu set modlica, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/pikachu-set-modlica/2.webp",
+     "alt": "Pikachu set modlica na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Pikachu set modlica – modlice za kolače | Lumora",
+   "seoDescription": "Pikachu set modlica: set od 4 modlice, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 1.500 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Pikachu set modlica – bele modlice za kolače",
+    "body": [
+     "Pikachu set modlica čini Pikachu i još tri Pokémon lika. Kad dete vidi svog omiljenog lika na tanjiru, pečenje postaje deo rođendana: testo se izreže u oblik, a detalji se dopune glazurom ili bojom po želji. Odlično za kolače koje deca rado ukrašavaju sama. Namenjen je za male ljubitelje Pokémona i dečje rođendane.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "cvetne-modlice-sa-pecatom",
+   "name": "Cvetne modlice sa pečatom",
+   "category": "modlice",
+   "price": 3200,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: dvanaest cvetnih dizajna, svaki sa sekačem i pečatom. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za proleće, venčanja, krštenja i ukrašavanje torti. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 12 cvetnih dizajna (sekač i pečat za svaki)",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "cvece",
+   "pieces": 12,
+   "author": "Indibles",
+   "images": [
+    {
+     "src": "/images/products/cvetne-modlice-sa-pecatom/1.webp",
+     "alt": "Cvetne modlice sa pečatom, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/cvetne-modlice-sa-pecatom/2.webp",
+     "alt": "Cvetne modlice sa pečatom na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Cvetne modlice sa pečatom – modlice za kolače | Lumora",
+   "seoDescription": "Cvetne modlice sa pečatom: set od 12 cvetnih dizajna (sekač i pečat za svaki), bele 3D štampane modlice za testo, plastelin i keramičku glinu. 3.200 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Cvetne modlice sa pečatom – bele modlice za kolače",
+    "body": [
+     "Cvetne modlice sa pečatom čini dvanaest cvetnih dizajna, svaki sa sekačem i pečatom. Cvetni oblici dobro stoje na kolačićima za proleće, krštenja, venčanja i rođendane. Mogu da se ukrase tankom glazurom ili ostave jednostavni, jer oblik sam nosi izgled. Namenjen je za proleće, venčanja, krštenja i ukrašavanje torti.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "spider-man-set-modlica",
+   "name": "Spider-Man set modlica",
+   "category": "modlice",
+   "price": 1800,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: Spider-Man motivi, sekači sa pečatom. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za rođendane malih superheroja. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 5 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "crtani",
+   "pieces": 5,
+   "author": "Cookie Cutter Rodriguez",
+   "images": [
+    {
+     "src": "/images/products/spider-man-set-modlica/1.webp",
+     "alt": "Spider-Man set modlica, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/spider-man-set-modlica/2.webp",
+     "alt": "Spider-Man set modlica na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Spider-Man set modlica – modlice za kolače | Lumora",
+   "seoDescription": "Spider-Man set modlica: set od 5 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 1.800 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Spider-Man set modlica – bele modlice za kolače",
+    "body": [
+     "Spider-Man set modlica čini Spider-Man motivi, sekači sa pečatom. Kad dete vidi svog omiljenog lika na tanjiru, pečenje postaje deo rođendana: testo se izreže u oblik, a detalji se dopune glazurom ili bojom po želji. Odlično za kolače koje deca rado ukrašavaju sama. Namenjen je za rođendane malih superheroja.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "paw-patrol-set-modlica",
+   "name": "Paw Patrol set modlica",
+   "category": "modlice",
+   "price": 3100,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: sedam motiva iz crtaća Paw Patrol. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za rođendane dece koja vole psiće spasioce. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 7 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "crtani",
+   "pieces": 7,
+   "author": "Merilno3D",
+   "images": [
+    {
+     "src": "/images/products/paw-patrol-set-modlica/1.webp",
+     "alt": "Paw Patrol set modlica, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/paw-patrol-set-modlica/2.webp",
+     "alt": "Paw Patrol set modlica na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Paw Patrol set modlica – modlice za kolače | Lumora",
+   "seoDescription": "Paw Patrol set modlica: set od 7 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 3.100 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Paw Patrol set modlica – bele modlice za kolače",
+    "body": [
+     "Paw Patrol set modlica čini sedam motiva iz crtaća Paw Patrol. Kad dete vidi svog omiljenog lika na tanjiru, pečenje postaje deo rođendana: testo se izreže u oblik, a detalji se dopune glazurom ili bojom po želji. Odlično za kolače koje deca rado ukrašavaju sama. Namenjen je za rođendane dece koja vole psiće spasioce.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "bozicne-modlice-set",
+   "name": "Božićne modlice set",
+   "category": "modlice",
+   "price": 1900,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: pet božićnih motiva sa pečatima. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za praznično pečenje sa decom. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 5 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "bozic",
+   "pieces": 5,
+   "author": "Bean Eating Cookies",
+   "images": [
+    {
+     "src": "/images/products/bozicne-modlice-set/1.webp",
+     "alt": "Božićne modlice set, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/bozicne-modlice-set/2.webp",
+     "alt": "Božićne modlice set na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Božićne modlice set – modlice za kolače | Lumora",
+   "seoDescription": "Božićne modlice set: set od 5 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 1.900 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Božićne modlice set – bele modlice za kolače",
+    "body": [
+     "Božićne modlice set čini pet božićnih motiva sa pečatima. Praznično pečenje dobija jasan oblik: testo se izreže modlicom, ispeče i ukrasi, a gotovi kolačići se slažu u kutije za poklon. Ista modlica može da se koristi svake godine. Namenjen je za praznično pečenje sa decom.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "bozicna-modlica-sa-pecatom",
+   "name": "Božićna modlica sa pečatom",
+   "category": "modlice",
+   "price": 600,
+   "compareAt": null,
+   "lead": "Modlica za kolače: jedan božićni motiv sa sekačem i pečatom. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za poklon-kolačiće i prve pokušaje sa modlicama. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "1 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "bozic",
+   "pieces": 1,
+   "author": "Cookie Cutter Rodriguez",
+   "images": [
+    {
+     "src": "/images/products/bozicna-modlica-sa-pecatom/1.webp",
+     "alt": "Božićna modlica sa pečatom, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/bozicna-modlica-sa-pecatom/2.webp",
+     "alt": "Božićna modlica sa pečatom na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Božićna modlica sa pečatom – modlice za kolače | Lumora",
+   "seoDescription": "Božićna modlica sa pečatom: 1 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 600 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Božićna modlica sa pečatom – bele modlice za kolače",
+    "body": [
+     "Božićna modlica sa pečatom čini jedan božićni motiv sa sekačem i pečatom. Praznično pečenje dobija jasan oblik: testo se izreže modlicom, ispeče i ukrasi, a gotovi kolačići se slažu u kutije za poklon. Ista modlica može da se koristi svake godine. Namenjen je za poklon-kolačiće i prve pokušaje sa modlicama.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "bozicna-kolekcija-modlica-i-pecata",
+   "name": "Božićna kolekcija modlica i pečata",
+   "category": "modlice",
+   "price": 2100,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: pet božićnih motiva sa pečatima. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za praznične keksiće i poklone za komšije i kolege. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 5 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "bozic",
+   "pieces": 5,
+   "author": "Gomes Family",
+   "images": [
+    {
+     "src": "/images/products/bozicna-kolekcija-modlica-i-pecata/1.webp",
+     "alt": "Božićna kolekcija modlica i pečata, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/bozicna-kolekcija-modlica-i-pecata/2.webp",
+     "alt": "Božićna kolekcija modlica i pečata na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Božićna kolekcija modlica i pečata – modlice za kolače | Lumora",
+   "seoDescription": "Božićna kolekcija modlica i pečata: set od 5 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 2.100 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Božićna kolekcija modlica i pečata – bele modlice za kolače",
+    "body": [
+     "Božićna kolekcija modlica i pečata čini pet božićnih motiva sa pečatima. Praznično pečenje dobija jasan oblik: testo se izreže modlicom, ispeče i ukrasi, a gotovi kolačići se slažu u kutije za poklon. Ista modlica može da se koristi svake godine. Namenjen je za praznične keksiće i poklone za komšije i kolege.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "bozicni-set-modlica-navidad",
+   "name": "Božićni set modlica Navidad",
+   "category": "modlice",
+   "price": 2600,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: osam božićnih motiva. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za novogodišnje pečenje, medenjake i poklon-kutije. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 8 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "bozic",
+   "pieces": 8,
+   "author": "R3Maker3D",
+   "images": [
+    {
+     "src": "/images/products/bozicni-set-modlica-navidad/1.webp",
+     "alt": "Božićni set modlica Navidad, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/bozicni-set-modlica-navidad/2.webp",
+     "alt": "Božićni set modlica Navidad na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Božićni set modlica Navidad – modlice za kolače | Lumora",
+   "seoDescription": "Božićni set modlica Navidad: set od 8 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 2.600 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Božićni set modlica Navidad – bele modlice za kolače",
+    "body": [
+     "Božićni set modlica Navidad čini osam božićnih motiva. Praznično pečenje dobija jasan oblik: testo se izreže modlicom, ispeče i ukrasi, a gotovi kolačići se slažu u kutije za poklon. Ista modlica može da se koristi svake godine. Namenjen je za novogodišnje pečenje, medenjake i poklon-kutije.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "harry-potter-mega-set-modlica",
+   "name": "Harry Potter mega set modlica",
+   "category": "modlice",
+   "price": 3500,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: deset motiva iz sveta Harry Pottera. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za rođendane, tematske žurke i prave fanove. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 10 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "crtani",
+   "pieces": 10,
+   "author": "Aristokrates",
+   "images": [
+    {
+     "src": "/images/products/harry-potter-mega-set-modlica/1.webp",
+     "alt": "Harry Potter mega set modlica, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/harry-potter-mega-set-modlica/2.webp",
+     "alt": "Harry Potter mega set modlica na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Harry Potter mega set modlica – modlice za kolače | Lumora",
+   "seoDescription": "Harry Potter mega set modlica: set od 10 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 3.500 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Harry Potter mega set modlica – bele modlice za kolače",
+    "body": [
+     "Harry Potter mega set modlica čini deset motiva iz sveta Harry Pottera. Kad dete vidi svog omiljenog lika na tanjiru, pečenje postaje deo rođendana: testo se izreže u oblik, a detalji se dopune glazurom ili bojom po želji. Odlično za kolače koje deca rado ukrašavaju sama. Namenjen je za rođendane, tematske žurke i prave fanove.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "velika-bozicna-kolekcija-modlica",
+   "name": "Velika božićna kolekcija modlica",
+   "category": "modlice",
+   "price": 3600,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: trinaest božićnih motiva sa pečatima. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za velika praznična pečenja i darivanje kutija sa kolačićima. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 13 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "bozic",
+   "pieces": 13,
+   "author": "KA",
+   "images": [
+    {
+     "src": "/images/products/velika-bozicna-kolekcija-modlica/1.webp",
+     "alt": "Velika božićna kolekcija modlica, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/velika-bozicna-kolekcija-modlica/2.webp",
+     "alt": "Velika božićna kolekcija modlica na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Velika božićna kolekcija modlica – modlice za kolače | Lumora",
+   "seoDescription": "Velika božićna kolekcija modlica: set od 13 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 3.600 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Velika božićna kolekcija modlica – bele modlice za kolače",
+    "body": [
+     "Velika božićna kolekcija modlica čini trinaest božićnih motiva sa pečatima. Praznično pečenje dobija jasan oblik: testo se izreže modlicom, ispeče i ukrasi, a gotovi kolačići se slažu u kutije za poklon. Ista modlica može da se koristi svake godine. Namenjen je za velika praznična pečenja i darivanje kutija sa kolačićima.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "super-mario-set-modlica",
+   "name": "Super Mario set modlica",
+   "category": "modlice",
+   "price": 1900,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: Mario i prijatelji iz igrice. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za rođendane gejmera i porodične žurke. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 5 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "crtani",
+   "pieces": 5,
+   "author": "gunnarbeddoes",
+   "images": [
+    {
+     "src": "/images/products/super-mario-set-modlica/1.webp",
+     "alt": "Super Mario set modlica, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/super-mario-set-modlica/2.webp",
+     "alt": "Super Mario set modlica na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Super Mario set modlica – modlice za kolače | Lumora",
+   "seoDescription": "Super Mario set modlica: set od 5 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 1.900 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Super Mario set modlica – bele modlice za kolače",
+    "body": [
+     "Super Mario set modlica čini Mario i prijatelji iz igrice. Kad dete vidi svog omiljenog lika na tanjiru, pečenje postaje deo rođendana: testo se izreže u oblik, a detalji se dopune glazurom ili bojom po želji. Odlično za kolače koje deca rado ukrašavaju sama. Namenjen je za rođendane gejmera i porodične žurke.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "bozicne-modlice-set-od-10",
+   "name": "Božićne modlice set od 10",
+   "category": "modlice",
+   "price": 2300,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: deset božićnih motiva. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za praznično pečenje za celu porodicu. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 10 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "bozic",
+   "pieces": 10,
+   "author": "AlexSvK",
+   "images": [
+    {
+     "src": "/images/products/bozicne-modlice-set-od-10/1.webp",
+     "alt": "Božićne modlice set od 10, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/bozicne-modlice-set-od-10/2.webp",
+     "alt": "Božićne modlice set od 10 na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Božićne modlice set od 10 – modlice za kolače | Lumora",
+   "seoDescription": "Božićne modlice set od 10: set od 10 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 2.300 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Božićne modlice set od 10 – bele modlice za kolače",
+    "body": [
+     "Božićne modlice set od 10 čini deset božićnih motiva. Praznično pečenje dobija jasan oblik: testo se izreže modlicom, ispeče i ukrasi, a gotovi kolačići se slažu u kutije za poklon. Ista modlica može da se koristi svake godine. Namenjen je za praznično pečenje za celu porodicu.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "huntrix-set-modlica",
+   "name": "Huntrix set modlica",
+   "category": "modlice",
+   "price": 1700,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: Huntrix motivi iz crtanog hita KPop Demon Hunters. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za rođendane i žurke ljubitelja K-popa. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 4 modlice",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "crtani",
+   "pieces": 4,
+   "author": "SparkStore",
+   "images": [
+    {
+     "src": "/images/products/huntrix-set-modlica/1.webp",
+     "alt": "Huntrix set modlica, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/huntrix-set-modlica/2.webp",
+     "alt": "Huntrix set modlica na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Huntrix set modlica – modlice za kolače | Lumora",
+   "seoDescription": "Huntrix set modlica: set od 4 modlice, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 1.700 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Huntrix set modlica – bele modlice za kolače",
+    "body": [
+     "Huntrix set modlica čini Huntrix motivi iz crtanog hita KPop Demon Hunters. Kad dete vidi svog omiljenog lika na tanjiru, pečenje postaje deo rođendana: testo se izreže u oblik, a detalji se dopune glazurom ili bojom po želji. Odlično za kolače koje deca rado ukrašavaju sama. Namenjen je za rođendane i žurke ljubitelja K-popa.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "merry-christmas-modlica-sa-pecatom",
+   "name": "Merry Christmas modlica sa pečatom",
+   "category": "modlice",
+   "price": 800,
+   "compareAt": null,
+   "lead": "Modlica za kolače: kolačić sa natpisom Merry Christmas, sekač i pečat. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za praznične poklone i čestitke koje se jedu. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "1 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "bozic",
+   "pieces": 1,
+   "author": "P2T",
+   "images": [
+    {
+     "src": "/images/products/merry-christmas-modlica-sa-pecatom/1.webp",
+     "alt": "Merry Christmas modlica sa pečatom, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/merry-christmas-modlica-sa-pecatom/2.webp",
+     "alt": "Merry Christmas modlica sa pečatom na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Merry Christmas modlica sa pečatom – modlice za kolače | Lumora",
+   "seoDescription": "Merry Christmas modlica sa pečatom: 1 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 800 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Merry Christmas modlica sa pečatom – bele modlice za kolače",
+    "body": [
+     "Merry Christmas modlica sa pečatom čini kolačić sa natpisom Merry Christmas, sekač i pečat. Praznično pečenje dobija jasan oblik: testo se izreže modlicom, ispeče i ukrasi, a gotovi kolačići se slažu u kutije za poklon. Ista modlica može da se koristi svake godine. Namenjen je za praznične poklone i čestitke koje se jedu.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "minecraft-set-modlica",
+   "name": "Minecraft set modlica",
+   "category": "modlice",
+   "price": 1500,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: motivi iz igre Minecraft. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za rođendane gejmera i tematske žurke. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 5 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "crtani",
+   "pieces": 5,
+   "author": "ValerioL",
+   "images": [
+    {
+     "src": "/images/products/minecraft-set-modlica/1.webp",
+     "alt": "Minecraft set modlica, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/minecraft-set-modlica/2.webp",
+     "alt": "Minecraft set modlica na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Minecraft set modlica – modlice za kolače | Lumora",
+   "seoDescription": "Minecraft set modlica: set od 5 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 1.500 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Minecraft set modlica – bele modlice za kolače",
+    "body": [
+     "Minecraft set modlica čini motivi iz igre Minecraft. Kad dete vidi svog omiljenog lika na tanjiru, pečenje postaje deo rođendana: testo se izreže u oblik, a detalji se dopune glazurom ili bojom po želji. Odlično za kolače koje deca rado ukrašavaju sama. Namenjen je za rođendane gejmera i tematske žurke.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "patuljak-modlica",
+   "name": "Patuljak modlica",
+   "category": "modlice",
+   "price": 600,
+   "compareAt": null,
+   "lead": "Modlica za kolače: veseli patuljak (gnome). Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za novogodišnje i zimske kolačiće. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "1 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "bozic",
+   "pieces": 1,
+   "author": "PRINTTOPIA",
+   "images": [
+    {
+     "src": "/images/products/patuljak-modlica/1.webp",
+     "alt": "Patuljak modlica, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/patuljak-modlica/2.webp",
+     "alt": "Patuljak modlica na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Patuljak modlica – modlice za kolače | Lumora",
+   "seoDescription": "Patuljak modlica: 1 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 600 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Patuljak modlica – bele modlice za kolače",
+    "body": [
+     "Patuljak modlica čini veseli patuljak (gnome). Praznično pečenje dobija jasan oblik: testo se izreže modlicom, ispeče i ukrasi, a gotovi kolačići se slažu u kutije za poklon. Ista modlica može da se koristi svake godine. Namenjen je za novogodišnje i zimske kolačiće.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "grinch-set-modlica",
+   "name": "Grinch set modlica",
+   "category": "modlice",
+   "price": 3000,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: osam motiva sa Grinčovim likovima. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za novogodišnje žurke i ljubitelje Grinča. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 8 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "bozic",
+   "pieces": 8,
+   "author": "little-bee",
+   "images": [
+    {
+     "src": "/images/products/grinch-set-modlica/1.webp",
+     "alt": "Grinch set modlica, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/grinch-set-modlica/2.webp",
+     "alt": "Grinch set modlica na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Grinch set modlica – modlice za kolače | Lumora",
+   "seoDescription": "Grinch set modlica: set od 8 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 3.000 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Grinch set modlica – bele modlice za kolače",
+    "body": [
+     "Grinch set modlica čini osam motiva sa Grinčovim likovima. Praznično pečenje dobija jasan oblik: testo se izreže modlicom, ispeče i ukrasi, a gotovi kolačići se slažu u kutije za poklon. Ista modlica može da se koristi svake godine. Namenjen je za novogodišnje žurke i ljubitelje Grinča.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "bulls-eye-set-modlica",
+   "name": "Bull's Eye set modlica",
+   "category": "modlice",
+   "price": 900,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: dva motiva Bull's Eye. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za dečje rođendane i ljubitelje crtaća. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 2 modlice",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "crtani",
+   "pieces": 2,
+   "author": "Sha-Tech",
+   "images": [
+    {
+     "src": "/images/products/bulls-eye-set-modlica/1.webp",
+     "alt": "Bull's Eye set modlica, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/bulls-eye-set-modlica/2.webp",
+     "alt": "Bull's Eye set modlica na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Bull's Eye set modlica – modlice za kolače | Lumora",
+   "seoDescription": "Bull's Eye set modlica: set od 2 modlice, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 900 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Bull's Eye set modlica – bele modlice za kolače",
+    "body": [
+     "Bull's Eye set modlica čini dva motiva Bull's Eye. Kad dete vidi svog omiljenog lika na tanjiru, pečenje postaje deo rođendana: testo se izreže u oblik, a detalji se dopune glazurom ili bojom po želji. Odlično za kolače koje deca rado ukrašavaju sama. Namenjen je za dečje rođendane i ljubitelje crtaća.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "pahuljica-modlica-sa-pecatom",
+   "name": "Pahuljica modlica sa pečatom",
+   "category": "modlice",
+   "price": 800,
+   "compareAt": null,
+   "lead": "Modlica za kolače: pahuljica sa sekačem i pečatom. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za zimske kolačiće i ukrašavanje novogodišnjih poklona. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "1 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "bozic",
+   "pieces": 1,
+   "author": "evax design",
+   "images": [
+    {
+     "src": "/images/products/pahuljica-modlica-sa-pecatom/1.webp",
+     "alt": "Pahuljica modlica sa pečatom, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/pahuljica-modlica-sa-pecatom/2.webp",
+     "alt": "Pahuljica modlica sa pečatom na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Pahuljica modlica sa pečatom – modlice za kolače | Lumora",
+   "seoDescription": "Pahuljica modlica sa pečatom: 1 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 800 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Pahuljica modlica sa pečatom – bele modlice za kolače",
+    "body": [
+     "Pahuljica modlica sa pečatom čini pahuljica sa sekačem i pečatom. Praznično pečenje dobija jasan oblik: testo se izreže modlicom, ispeče i ukrasi, a gotovi kolačići se slažu u kutije za poklon. Ista modlica može da se koristi svake godine. Namenjen je za zimske kolačiće i ukrašavanje novogodišnjih poklona.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "tradicionalne-bozicne-modlice",
+   "name": "Tradicionalne božićne modlice",
+   "category": "modlice",
+   "price": 2400,
+   "compareAt": null,
+   "lead": "Set modlica za kolače: sedam tradicionalnih božićnih motiva. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za klasično božićno pečenje i medenjake. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "Set od 7 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "bozic",
+   "pieces": 7,
+   "author": "The_echoscapes",
+   "images": [
+    {
+     "src": "/images/products/tradicionalne-bozicne-modlice/1.webp",
+     "alt": "Tradicionalne božićne modlice, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/tradicionalne-bozicne-modlice/2.webp",
+     "alt": "Tradicionalne božićne modlice na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Tradicionalne božićne modlice – modlice za kolače | Lumora",
+   "seoDescription": "Tradicionalne božićne modlice: set od 7 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 2.400 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Tradicionalne božićne modlice – bele modlice za kolače",
+    "body": [
+     "Tradicionalne božićne modlice čini sedam tradicionalnih božićnih motiva. Praznično pečenje dobija jasan oblik: testo se izreže modlicom, ispeče i ukrasi, a gotovi kolačići se slažu u kutije za poklon. Ista modlica može da se koristi svake godine. Namenjen je za klasično božićno pečenje i medenjake.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "minecraft-modlica",
+   "name": "Minecraft modlica",
+   "category": "modlice",
+   "price": 700,
+   "compareAt": null,
+   "lead": "Modlica za kolače: jedan motiv iz igre Minecraft. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za mlade gejmere i tematske rođendane. Odličan poklon za one koji vole da peku i da se igraju sa testom, plastelinom i keramičkom glinom.",
+   "dimension": "1 modlica",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "crtani",
+   "pieces": 1,
+   "author": "Gaspertt16",
+   "images": [
+    {
+     "src": "/images/products/minecraft-modlica/1.webp",
+     "alt": "Minecraft modlica, bele 3D štampane modlice za kolače, Lumora"
+    },
+    {
+     "src": "/images/products/minecraft-modlica/2.webp",
+     "alt": "Minecraft modlica na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Minecraft modlica – modlice za kolače | Lumora",
+   "seoDescription": "Minecraft modlica: 1 modlica, bele 3D štampane modlice za testo, plastelin i keramičku glinu. 700 RSD, pouzeće, dostava po Srbiji.",
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-09",
+   "copy": {
+    "title": "Minecraft modlica – bele modlice za kolače",
+    "body": [
+     "Minecraft modlica čini jedan motiv iz igre Minecraft. Kad dete vidi svog omiljenog lika na tanjiru, pečenje postaje deo rođendana: testo se izreže u oblik, a detalji se dopune glazurom ili bojom po želji. Odlično za kolače koje deca rado ukrašavaju sama. Namenjen je za mlade gejmere i tematske rođendane.",
+     "Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
+    ],
+    "faq": [
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  }
+ ]
+}

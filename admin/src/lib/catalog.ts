@@ -22,6 +22,7 @@ export const CATEGORY_LABEL: Record<string, string> = {
   figure: 'Figure',
   svecnjaci: 'Svećnjaci',
   dom: 'Dom',
+  modlice: 'Modlice',
 }
 export const categoryLabel = (c?: string) => (c ? CATEGORY_LABEL[c] ?? c : 'Ostalo')
 

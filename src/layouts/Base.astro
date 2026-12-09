@@ -6,9 +6,11 @@ import Footer from "../components/Footer.astro";
 import CartDrawer from "../components/CartDrawer.astro";
 import ConsentBanner from "../components/ConsentBanner.astro";
 import NovoPopup from "../components/NovoPopup.astro";
-import { SITE } from "../data/site";
+import { SITE, type SiteSection } from "../data/site";
+import "../styles/modlice.css";
 import { SALE } from "../lib/sale";
 import SaleKit from "../components/SaleKit.astro";
+import CrossSell from "../components/CrossSell.astro";
 import { withBase } from "../lib/url";
 
 interface Props {
@@ -19,6 +21,8 @@ interface Props {
   noindex?: boolean;
   /** dodatni JSON-LD objekti */
   jsonLd?: object[];
+  /** odeljak sajta: dekoracija (podrazumevano) ili modlice. Ako nije zadat, određuje se po adresi (/modlice...) */
+  section?: SiteSection;
 }
 
 const {
@@ -28,7 +32,9 @@ const {
   type = "website",
   noindex = false,
   jsonLd = [],
+  section: sectionProp,
 } = Astro.props;
+const section: SiteSection = sectionProp ?? (/^\/modlice(\/|$)/.test(Astro.url.pathname) ? "modlice" : "dekoracija");
 
 const orgLd = {
   "@context": "https://schema.org",
@@ -66,7 +72,7 @@ const umamiId = import.meta.env.PUBLIC_UMAMI_ID as string | undefined;
 ---
 
 <!doctype html>
-<html lang="sr">
+<html lang="sr" data-section={section}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -129,7 +135,7 @@ const umamiId = import.meta.env.PUBLIC_UMAMI_ID as string | undefined;
   </head>
   <body>
     <a href="#main" class="skip-link">Preskoči na sadržaj</a>
-    <Header />
+    <Header section={section} />
     <main id="main">
       <slot />
     </main>
@@ -138,6 +144,7 @@ const umamiId = import.meta.env.PUBLIC_UMAMI_ID as string | undefined;
     <ConsentBanner />
     <NovoPopup />
     <SaleKit />
+    <CrossSell />
     <div class="toast-wrap" data-toast-wrap aria-live="polite"></div>
 
     <script>

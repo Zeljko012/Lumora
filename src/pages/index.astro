@@ -11,7 +11,7 @@ import {
 } from "../data/products";
 import { money } from "../lib/format";
 import { GIFT_PAGES, THEME_PAGES } from "../data/seo";
-import { PRODUCTS } from "../data/products";
+import { SHOP_PRODUCTS as PRODUCTS, PRODUCTS as PRODUCTS_ALL } from "../data/products";
 import { withBase } from "../lib/url";
 import Price from "../components/Price.astro";
 import { SALE } from "../lib/sale";
@@ -35,6 +35,8 @@ const websiteLd = {
   inLanguage: "sr-RS",
 };
 import Threshold from "../components/Threshold.astro";
+const modliceCount = PRODUCTS_ALL.filter((p) => p.category === "modlice").length;
+const modliceMin = Math.min(...PRODUCTS_ALL.filter((p) => p.category === "modlice").map((p) => p.price));
 ---
 
 <Base
@@ -150,6 +152,24 @@ import Threshold from "../components/Threshold.astro";
         <div><b>≈ 12 h</b><span>štampe po komadu</span></div>
         <div><b>PLA</b><span>plastika biljnog porekla</span></div>
         <div><b>7 boja</b><span>ista forma, tvoj izbor tona</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container mteaser" aria-labelledby="modlice-h">
+    <div class="mteaser__in">
+      <div class="mteaser__imgs" aria-hidden="true">
+        <img src={withBase("/images/products/farma-set-modlica/1.webp")} alt="" width="240" height="300" loading="lazy" />
+        <img src={withBase("/images/products/velika-bozicna-kolekcija-modlica/1.webp")} alt="" width="240" height="300" loading="lazy" />
+      </div>
+      <div class="mteaser__copy">
+        <span class="eyebrow">Novi odeljak</span>
+        <h2 id="modlice-h">Lumora Modlice za kolače</h2>
+        <p>
+          {modliceCount} belih 3D štampanih modlica za testo, plastelin i keramičku glinu: crtani junaci, Božić, cveće i farma.
+          Od {money(modliceMin)}, ista korpa i ista dostava.
+        </p>
+        <a href={withBase("/modlice")} class="btn">Pogledaj modlice →</a>
       </div>
     </div>
   </section>
@@ -526,3 +546,55 @@ import Threshold from "../components/Threshold.astro";
     }
   });
 </script>
+
+<style>
+  .mteaser__in {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(1.2rem, 4vw, 3rem);
+    align-items: center;
+    padding: clamp(1.2rem, 3vw, 2rem);
+    border-radius: var(--radius-lg);
+    background: #f1e2c8;
+    color: #2a2420;
+  }
+  .mteaser__imgs {
+    display: flex;
+    gap: 0.8rem;
+  }
+  .mteaser__imgs img {
+    width: clamp(110px, 16vw, 190px);
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+  }
+  .mteaser__imgs img:nth-child(2) {
+    transform: translateY(14px) rotate(2deg);
+  }
+  .mteaser__imgs img:nth-child(1) {
+    transform: rotate(-2deg);
+  }
+  .mteaser__copy h2 {
+    font-size: var(--step-3);
+    margin: 0.3rem 0 0.6rem;
+  }
+  .mteaser__copy p {
+    max-width: 32rem;
+    margin: 0 0 1rem;
+    color: #5b4a3d;
+  }
+  .mteaser .eyebrow {
+    color: #8c4222;
+  }
+  .mteaser .btn {
+    background: #a8532b;
+    color: #fff7ea;
+    border-color: #a8532b;
+  }
+  @media (max-width: 700px) {
+    .mteaser__in {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -10,6 +10,7 @@ import {
   getProduct,
   relatedProducts,
   CATEGORY_META,
+  isModlice,
 } from "../../data/products";
 import { PRODUCT_COPY, CATEGORY_FAQ, CATEGORY_USE } from "../../data/product-copy";
 import { money, discountPct } from "../../lib/format";
@@ -24,6 +25,7 @@ const p = getProduct(slug);
 if (!p) return Astro.redirect(withBase("/404"));
 
 const cat = CATEGORY_META[p.category];
+const modl = isModlice(p);
 const off = discountPct(p.price, p.compareAt);
 const swatches = PRODUCT_COLORS.filter((c) => p.colors.includes(c.key));
 const related = relatedProducts(p, 4);
@@ -39,10 +41,12 @@ const faqs = [
     q: "Koliko traje izrada i dostava?",
     a: `Komad se štampa po porudžbini, izrada i slanje obično traju ${SITE.deliveryTime}, a pred praznike ${SITE.deliveryTimeBusy}. Dostava kurirskom službom po celoj Srbiji, plaćanje pouzećem.`,
   },
-  {
-    q: "Mogu li da izaberem boju?",
-    a: `Da, komad je dostupan u ${swatches.length} boja: ${swatches.map((c) => c.label.toLowerCase()).join(", ")}. Boju birate pri poručivanju.`,
-  },
+  modl
+    ? { q: "Mogu li da poručim modlice zajedno sa dekoracijom?", a: "Da, korpa je zajednička za ceo sajt, pa se besplatna dostava računa na ukupan iznos porudžbine." }
+    : {
+        q: "Mogu li da izaberem boju?",
+        a: `Da, komad je dostupan u ${swatches.length} boja: ${swatches.map((c) => c.label.toLowerCase()).join(", ")}. Boju birate pri poručivanju.`,
+      },
 ];
 const faqLd = {
   "@context": "https://schema.org",
@@ -117,14 +121,19 @@ const gallery = p.images.map((im) => ({
   image={p.images[0]?.src}
   type="product"
   jsonLd={[productLd, faqLd]}
+  section={modl ? "modlice" : "dekoracija"}
 >
   <div class="container">
     <Breadcrumbs
-      items={[
-        { label: "Prodavnica", href: "/prodavnica" },
-        { label: cat.title, href: `/kategorija/${p.category}` },
-        { label: p.name },
-      ]}
+      items={
+        modl
+          ? [{ label: "Modlice", href: "/modlice" }, { label: p.name }]
+          : [
+              { label: "Prodavnica", href: "/prodavnica" },
+              { label: cat.title, href: `/kategorija/${p.category}` },
+              { label: p.name },
+            ]
+      }
     />
 
     <div class="pdp">
@@ -240,8 +249,8 @@ const gallery = p.images.map((im) => ({
               </fieldset>
             )
           }
-          <fieldset class="colors">
-            <legend><span data-color-legend>Boja</span>: <b data-color-name>{swatches[0]?.label}</b></legend>
+          <fieldset class:list={["colors", { "colors--fixed": modl }]}>
+            <legend><span data-color-legend>Boja</span>: <b data-color-name>{swatches[0]?.label}</b>{modl && <span class="colors__fixed"> (svi modeli modlica su beli)</span>}</legend>
             <div class="colors__grid">
               {
                 swatches.map((c, i) => (
@@ -298,7 +307,7 @@ const gallery = p.images.map((im) => ({
           <li class="on-sale">Besplatna dostava preko <s>{money(SITE.freeShippingThreshold)}</s> <b>{money(SALE.freeShipping)}</b> dok traje akcija</li>
           <li>Izrada u Srbiji, {SITE.deliveryTime}</li>
           <li>{SITE.paymentNote}</li>
-          <li>Materijal: PLA, plastika biljnog porekla</li>
+          {modl ? <li>Peru se isključivo mlakom vodom, ne u mašini za sudove</li> : <li>Materijal: PLA, plastika biljnog porekla</li>}
         </ul>
 
         <div class="acc">
@@ -306,12 +315,33 @@ const gallery = p.images.map((im) => ({
             <summary>Detalji</summary>
             <ul class="specs">
               {specs.map((s) => <li>{s}</li>)}
-              <li>Materijal: PLA (polimlečna kiselina), plastika biljnog porekla</li>
+              {
+                modl ? (
+                  <>
+                    <li>Boja: bela (svi modeli modlica dolaze u beloj boji)</li>
+                    <li>Materijal: PLA (polilaktid), plastika od obnovljivih sirovina, biorazgradiva u industrijskim uslovima kompostiranja</li>
+                    <li>Lagana i čvrsta, ali ne podnosi toplotu: već na oko 55–60 °C omekšava</li>
+                  </>
+                ) : (
+                  <li>Materijal: PLA (polimlečna kiselina), plastika biljnog porekla</li>
+                )
+              }
               <li>Izrada: precizna 3D štampa, po porudžbini</li>
               <li>{CATEGORY_USE[p.category]}</li>
               {p.category === "svecnjaci" && <li>U pakovanju: LED svećica i baterije</li>}
             </ul>
           </details>
+          {
+            modl && (
+              <details open>
+                <summary>Pranje i nega</summary>
+                <p>
+                  <b>Modlice se peru isključivo mlakom vodom</b>, ručno, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše.
+                  <b>Nikako ih ne stavljati u mašinu za sudove</b>, ne prokuvavati i ne držati blizu toplote (rerna, radijator, sunce u automobilu).
+                </p>
+              </details>
+            )
+          }
           <details>
             <summary>Za koga je</summary>
             <p>{p.forWhom}</p>
@@ -334,20 +364,39 @@ const gallery = p.images.map((im) => ({
         <h2>O komadu</h2>
         <p>{p.lead}</p>
         {copy ? copy.body.map((t) => <p>{t}</p>) : null}
-        <p>
-          Lumora {p.name} nastaje preciznom 3D štampom, sloj po sloj, tek kad poručite, u boji
-          koju izaberete.
-        </p>
+        {
+          modl ? (
+            <p>
+              Lumora {p.name} nastaje preciznom 3D štampom, sloj po sloj, tek kad poručite, uvek u beloj boji.
+            </p>
+          ) : (
+            <p>
+              Lumora {p.name} nastaje preciznom 3D štampom, sloj po sloj, tek kad poručite, u boji
+              koju izaberete.
+            </p>
+          )
+        }
         {p.priceNote && <p class="pnote">{p.priceNote}</p>}
       </div>
       <div class="desc__col">
         <h2>Zašto Lumora</h2>
-        <ul class="why">
-          <li>Precizna 3D izrada — tekstura i forma kakvu ne nalazite u klasičnim prodavnicama</li>
-          <li>PLA materijal — plastika biljnog porekla, lagana i čvrsta</li>
-          <li>Domaća proizvodnja — svaki komad nastaje u Srbiji</li>
-          <li>Dostupno u 7 boja — bela, bež, siva, crna, roze, maslinasto zelena, crvena</li>
-        </ul>
+        {
+          modl ? (
+            <ul class="why">
+              <li>Precizna 3D izrada — oštre ivice i jasni detalji</li>
+              <li>PLA materijal — dobijen od obnovljivih sirovina, biorazgradiv u industrijskim uslovima kompostiranja, lagan i čvrst</li>
+              <li>Ne podnosi toplotu (omekšava na oko 55–60 °C) — zato se pere isključivo mlakom vodom, nikako u mašini za sudove</li>
+              <li>Domaća proizvodnja — svaki komad nastaje u Srbiji, uvek u beloj boji</li>
+            </ul>
+          ) : (
+            <ul class="why">
+              <li>Precizna 3D izrada — tekstura i forma kakvu ne nalazite u klasičnim prodavnicama</li>
+              <li>PLA materijal — plastika biljnog porekla, lagana i čvrsta</li>
+              <li>Domaća proizvodnja — svaki komad nastaje u Srbiji</li>
+              <li>Dostupno u 7 boja — bela, bež, siva, crna, roze, maslinasto zelena, crvena</li>
+            </ul>
+          )
+        }
       </div>
     </section>
 
@@ -368,16 +417,40 @@ const gallery = p.images.map((im) => ({
     <section class="section">
       <div class="section-head">
         <h2>Moglo bi da vam se svidi</h2>
-        <a href={withBase(`/kategorija/${p.category}`)}>Sve iz kategorije {cat.title} →</a>
+        {modl ? <a href={withBase("/modlice")}>Sve modlice →</a> : <a href={withBase(`/kategorija/${p.category}`)}>Sve iz kategorije {cat.title} →</a>}
       </div>
       <div class="product-grid">
         {related.map((r) => <ProductCard product={r} />)}
       </div>
     </section>
+
+    {
+      modl && p.author && (
+        <p class="rights">
+          Sva prava na originalni dizajn zadržavaju njegovi kreatori (autor: {p.author}, MakerWorld).
+        </p>
+      )
+    }
   </div>
 </Base>
 
 <style>
+  .colors--fixed .colors__grid {
+    display: none;
+  }
+  .colors__fixed {
+    font-weight: 400;
+    color: var(--ink-soft);
+    font-size: 0.85em;
+  }
+  .rights {
+    margin: 1.5rem 0 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
   .pdp {
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;

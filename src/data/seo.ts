@@ -45,6 +45,15 @@ export interface CategorySeo {
 }
 
 export const CATEGORY_SEO: Record<Category, CategorySeo> = {
+  modlice: {
+    title: "Modlice za kolače – bele 3D štampane",
+    h1: "Modlice za kolače",
+    description: "Bele 3D štampane modlice (sekači) za testo, plastelin i keramičku glinu. Štampano u Srbiji, pouzeće.",
+    sections: [],
+    faqs: [],
+    related: [],
+    keywords: ["modlice za kolače", "sekači za kolače", "modlice za kekse"],
+  },
   vaze: {
     title: "Vaze za suvo cveće i pampas travu – 3D štampane",
     h1: "Moderne vaze za suvo cveće i pampas travu",

@@ -9,7 +9,10 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const novo = JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/novo.json"), "utf8")).products;
+const novo = [
+  ...JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/novo.json"), "utf8")).products,
+  ...JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/modlice.json"), "utf8")).products,
+];
 const file = path.join(ROOT, "admin/src/data/catalog.json");
 const cat = JSON.parse(fs.readFileSync(file, "utf8"));
 

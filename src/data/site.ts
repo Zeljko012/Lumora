@@ -79,6 +79,18 @@ export const NAV = [
   { label: "Novogodišnja ponuda", href: "/novogodisnja-ponuda" },
   { label: "Setovi", href: "/setovi" },
   { label: "Pokloni", href: "/pokloni" },
+  { label: "Modlice", href: "/modlice" },
   { label: "O nama", href: "/o-nama" },
   { label: "Kontakt", href: "/kontakt" },
 ] as const;
+
+/** Meni odeljka Modlice (/modlice/). Sidra vode na filtere na istoj stranici. */
+export const MODLICE_NAV = [
+  { label: "Sve modlice", href: "/modlice/#svi" },
+  { label: "Crtani i igre", href: "/modlice/#crtani" },
+  { label: "Božić", href: "/modlice/#bozic" },
+  { label: "Cveće", href: "/modlice/#cvece" },
+  { label: "Uskoro", href: "/modlice/#uskoro" },
+] as const;
+
+export type SiteSection = "dekoracija" | "modlice";

@@ -1,5 +1,5 @@
 {
- "version": 43014006,
+ "version": 9148731,
  "products": [
   {
    "slug": "arch-vaza",
@@ -2434,6 +2434,435 @@
     }
    ],
    "image": "images/products/grinch-figura/1.webp"
+  },
+  {
+   "slug": "mickey-mouse-set-modlica",
+   "name": "Mickey Mouse set modlica",
+   "category": "modlice",
+   "price": 1700,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/mickey-mouse-set-modlica/1.webp"
+  },
+  {
+   "slug": "masna-modlica-sa-pecatom",
+   "name": "Mašna modlica sa pečatom",
+   "category": "modlice",
+   "price": 700,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/masna-modlica-sa-pecatom/1.webp"
+  },
+  {
+   "slug": "mini-cvetici-set-modlica",
+   "name": "Mini cvetići set modlica",
+   "category": "modlice",
+   "price": 1800,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/mini-cvetici-set-modlica/1.webp"
+  },
+  {
+   "slug": "set-okruglih-modlica",
+   "name": "Set okruglih modlica",
+   "category": "modlice",
+   "price": 900,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/set-okruglih-modlica/1.webp"
+  },
+  {
+   "slug": "veliki-bozicni-set-modlica",
+   "name": "Veliki božićni set modlica",
+   "category": "modlice",
+   "price": 2900,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/veliki-bozicni-set-modlica/1.webp"
+  },
+  {
+   "slug": "pokemon-set-modlica",
+   "name": "Pokémon set modlica",
+   "category": "modlice",
+   "price": 2100,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/pokemon-set-modlica/1.webp"
+  },
+  {
+   "slug": "bluey-set-modlica",
+   "name": "Bluey set modlica",
+   "category": "modlice",
+   "price": 2200,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/bluey-set-modlica/1.webp"
+  },
+  {
+   "slug": "farma-set-modlica",
+   "name": "Farma set modlica",
+   "category": "modlice",
+   "price": 2700,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/farma-set-modlica/1.webp"
+  },
+  {
+   "slug": "harry-potter-set-modlica",
+   "name": "Harry Potter set modlica",
+   "category": "modlice",
+   "price": 1900,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/harry-potter-set-modlica/1.webp"
+  },
+  {
+   "slug": "spongebob-set-modlica",
+   "name": "SpongeBob set modlica",
+   "category": "modlice",
+   "price": 2100,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/spongebob-set-modlica/1.webp"
+  },
+  {
+   "slug": "zivotinje-sa-farme-set-modlica",
+   "name": "Životinje sa farme set modlica",
+   "category": "modlice",
+   "price": 2600,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/zivotinje-sa-farme-set-modlica/1.webp"
+  },
+  {
+   "slug": "cvece-set-modlica-sa-pecatom",
+   "name": "Cveće set modlica sa pečatom",
+   "category": "modlice",
+   "price": 1800,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/cvece-set-modlica-sa-pecatom/1.webp"
+  },
+  {
+   "slug": "pikachu-set-modlica",
+   "name": "Pikachu set modlica",
+   "category": "modlice",
+   "price": 1500,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/pikachu-set-modlica/1.webp"
+  },
+  {
+   "slug": "cvetne-modlice-sa-pecatom",
+   "name": "Cvetne modlice sa pečatom",
+   "category": "modlice",
+   "price": 3200,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/cvetne-modlice-sa-pecatom/1.webp"
+  },
+  {
+   "slug": "spider-man-set-modlica",
+   "name": "Spider-Man set modlica",
+   "category": "modlice",
+   "price": 1800,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/spider-man-set-modlica/1.webp"
+  },
+  {
+   "slug": "paw-patrol-set-modlica",
+   "name": "Paw Patrol set modlica",
+   "category": "modlice",
+   "price": 3100,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/paw-patrol-set-modlica/1.webp"
+  },
+  {
+   "slug": "bozicne-modlice-set",
+   "name": "Božićne modlice set",
+   "category": "modlice",
+   "price": 1900,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/bozicne-modlice-set/1.webp"
+  },
+  {
+   "slug": "bozicna-modlica-sa-pecatom",
+   "name": "Božićna modlica sa pečatom",
+   "category": "modlice",
+   "price": 600,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/bozicna-modlica-sa-pecatom/1.webp"
+  },
+  {
+   "slug": "bozicna-kolekcija-modlica-i-pecata",
+   "name": "Božićna kolekcija modlica i pečata",
+   "category": "modlice",
+   "price": 2100,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/bozicna-kolekcija-modlica-i-pecata/1.webp"
+  },
+  {
+   "slug": "bozicni-set-modlica-navidad",
+   "name": "Božićni set modlica Navidad",
+   "category": "modlice",
+   "price": 2600,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/bozicni-set-modlica-navidad/1.webp"
+  },
+  {
+   "slug": "harry-potter-mega-set-modlica",
+   "name": "Harry Potter mega set modlica",
+   "category": "modlice",
+   "price": 3500,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/harry-potter-mega-set-modlica/1.webp"
+  },
+  {
+   "slug": "velika-bozicna-kolekcija-modlica",
+   "name": "Velika božićna kolekcija modlica",
+   "category": "modlice",
+   "price": 3600,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/velika-bozicna-kolekcija-modlica/1.webp"
+  },
+  {
+   "slug": "super-mario-set-modlica",
+   "name": "Super Mario set modlica",
+   "category": "modlice",
+   "price": 1900,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/super-mario-set-modlica/1.webp"
+  },
+  {
+   "slug": "bozicne-modlice-set-od-10",
+   "name": "Božićne modlice set od 10",
+   "category": "modlice",
+   "price": 2300,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/bozicne-modlice-set-od-10/1.webp"
+  },
+  {
+   "slug": "huntrix-set-modlica",
+   "name": "Huntrix set modlica",
+   "category": "modlice",
+   "price": 1700,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/huntrix-set-modlica/1.webp"
+  },
+  {
+   "slug": "merry-christmas-modlica-sa-pecatom",
+   "name": "Merry Christmas modlica sa pečatom",
+   "category": "modlice",
+   "price": 800,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/merry-christmas-modlica-sa-pecatom/1.webp"
+  },
+  {
+   "slug": "minecraft-set-modlica",
+   "name": "Minecraft set modlica",
+   "category": "modlice",
+   "price": 1500,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/minecraft-set-modlica/1.webp"
+  },
+  {
+   "slug": "patuljak-modlica",
+   "name": "Patuljak modlica",
+   "category": "modlice",
+   "price": 600,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/patuljak-modlica/1.webp"
+  },
+  {
+   "slug": "grinch-set-modlica",
+   "name": "Grinch set modlica",
+   "category": "modlice",
+   "price": 3000,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/grinch-set-modlica/1.webp"
+  },
+  {
+   "slug": "bulls-eye-set-modlica",
+   "name": "Bull's Eye set modlica",
+   "category": "modlice",
+   "price": 900,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/bulls-eye-set-modlica/1.webp"
+  },
+  {
+   "slug": "pahuljica-modlica-sa-pecatom",
+   "name": "Pahuljica modlica sa pečatom",
+   "category": "modlice",
+   "price": 800,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/pahuljica-modlica-sa-pecatom/1.webp"
+  },
+  {
+   "slug": "tradicionalne-bozicne-modlice",
+   "name": "Tradicionalne božićne modlice",
+   "category": "modlice",
+   "price": 2400,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/tradicionalne-bozicne-modlice/1.webp"
+  },
+  {
+   "slug": "minecraft-modlica",
+   "name": "Minecraft modlica",
+   "category": "modlice",
+   "price": 700,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/minecraft-modlica/1.webp"
   }
  ]
 }

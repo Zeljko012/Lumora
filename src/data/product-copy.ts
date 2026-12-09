@@ -4,6 +4,7 @@
 
 import type { Category } from "./products";
 import { NOVO_COPY } from "./novo";
+import { MODLICE_COPY } from "./modlice";
 
 export interface ProductCopy {
   /** naslov u rezultatima pretrage (bez "| Lumora") */
@@ -281,7 +282,7 @@ const BASE_COPY: Record<string, ProductCopy> = {
 };
 
 /** Ručno pisani tekstovi + novi proizvodi iz novo.json. */
-export const PRODUCT_COPY: Record<string, ProductCopy> = { ...BASE_COPY, ...NOVO_COPY };
+export const PRODUCT_COPY: Record<string, ProductCopy> = { ...BASE_COPY, ...NOVO_COPY, ...MODLICE_COPY };
 
 /** Pitanja koja važe za celu kategoriju (dodaju se uz pitanje specifično za proizvod). */
 export const CATEGORY_FAQ: Record<Category, { q: string; a: string }> = {
@@ -301,6 +302,10 @@ export const CATEGORY_FAQ: Record<Category, { q: string; a: string }> = {
     q: "Kako da održavam dekoraciju?",
     a: "Brišite je suvom ili blago vlažnom mekom krpom. Izbegavajte jaku toplotu i direktno sunce. Više u vodiču za održavanje.",
   },
+  modlice: {
+    q: "Od čega su modlice i da li je materijal biorazgradiv?",
+    a: "Štampaju se od PLA (polilaktid) plastike, dobijene od obnovljivih sirovina poput kukuruznog skroba ili šećerne trske. PLA je biorazgradiv u industrijskim uslovima kompostiranja (ne razgrađuje se brzo u običnom otpadu). Lagan je i čvrst, ali ne podnosi toplotu: već na oko 55–60 °C omekšava. Zato se modlice peru isključivo mlakom vodom i nikako ne stavljaju u mašinu za sudove.",
+  },
 };
 
 /** Kratak opis namene za listu detalja (umesto jedne iste rečenice za sve proizvode). */
@@ -309,4 +314,5 @@ export const CATEGORY_USE: Record<Category, string> = {
   figure: "Namena: dekorativna figura za policu, komodu ili radni sto",
   svecnjaci: "Namena: dekorativni svećnjak — uz njega dobijate LED svećicu i baterije; ne koristiti sa otvorenim plamenom",
   dom: "Namena: dekorativni detalj za dom, sto, policu ili ulaz",
+  modlice: "Namena: oblikovanje testa, plastelina i keramičke gline — ručno pranje mlakom vodom",
 };

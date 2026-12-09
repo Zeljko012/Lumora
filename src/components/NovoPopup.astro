@@ -272,7 +272,7 @@ const maxSave = Math.max(0, ...sets.map((x) => (x.compareAt ?? x.price) - x.pric
       /* bez sessionStorage-a prikaži bar jednom po stranici */
     }
     // ne smeta pri porudžbini, na stranici istog proizvoda ni ako je već viđen u ovoj poseti
-    const skip = /\/(kasa|korpa|hvala)(\/|$)/.test(path) || (!saleOn && /\/setovi(\/|$)|\/proizvod\/set-/.test(path));
+    const skip = document.documentElement.dataset.section === "modlice" || /\/(kasa|korpa|hvala)(\/|$)/.test(path) || (!saleOn && /\/setovi(\/|$)|\/proizvod\/set-/.test(path));
     if (force || (!skip && seen !== key)) {
       const close = () => {
         pop.hidden = true;
