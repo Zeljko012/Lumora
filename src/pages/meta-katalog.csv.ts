@@ -33,7 +33,8 @@ export const GET: APIRoute = () => {
     "product_type",
     "custom_label_0",
   ];
-  const rows = PRODUCTS.map((p) => {
+  // modlice sa zaštićenim likovima (noAds) ne idu u katalog, pa ni u reklame
+  const rows = PRODUCTS.filter((p) => !p.noAds).map((p) => {
     const copy = PRODUCT_COPY[p.slug];
     const img = (n: number) => `${SITE.url}/images/meta/${p.slug}-${n}.jpg`;
     const extra = [2, 3].filter((n) => p.images.length >= n).map(img).join(",");

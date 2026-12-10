@@ -58,6 +58,8 @@ export interface Product {
   collection?: string;
   /** autor originalnog dizajna (modlice): prikazuje se pri dnu stranice, svi dizajni su vlasništvo autora */
   author?: string;
+  /** true = zaštićen lik: nikad u reklamama (izbačen iz Meta kataloga i iz događaja piksela) */
+  noAds?: boolean;
   /** Originalni Shopify handle — samo za referencu */
   /** delovi seta (stranica "Setovi"): šta dobijaš i koliko bi koštalo pojedinačno */
   setItems?: { slug: string; name: string; price: number; note?: string }[];

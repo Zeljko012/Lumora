@@ -2,6 +2,10 @@
 // i nikad za vlasnika (prijavljen u aplikaciju u istom pregledaču), na probnim adresama ili uz ?notrack.
 // Identifikator proizvoda u događajima je `slug` (isti kao sku u šemi) — u Meta katalogu mora biti isti ID.
 import { SITE } from "../data/site";
+import noAdsList from "../data/no-ads.json";
+
+// proizvodi sa zaštićenim likovima (noAds) se nikad ne javljaju Meta-i kao proizvodi, da ih ne uči za reklame
+const NO_ADS = new Set<string>(noAdsList);
 
 type Fbq = ((...args: unknown[]) => void) & {
   callMethod?: (...args: unknown[]) => void;
@@ -103,9 +107,34 @@ function flush(): void {
   }
 }
 
+/**
+ * Skida noAds proizvode iz content_ids / contents. Ako je događaj bio samo o takvim proizvodima
+ * (ViewContent, AddToCart), ne šalje se uopšte; kupovina i kasa se šalju bez tih proizvoda (vrednost ostaje).
+ */
+function stripNoAds(event: string, params?: Record<string, unknown>): Record<string, unknown> | null | undefined {
+  const ids = params?.content_ids;
+  if (!Array.isArray(ids) || !ids.some((id) => NO_ADS.has(String(id)))) return params;
+  const rest = ids.filter((id) => !NO_ADS.has(String(id)));
+  const contents = Array.isArray(params!.contents)
+    ? (params!.contents as { id?: unknown }[]).filter((c) => !NO_ADS.has(String(c?.id)))
+    : undefined;
+  if (!rest.length && (event === "ViewContent" || event === "AddToCart")) return null;
+  const out: Record<string, unknown> = { ...params, content_ids: rest };
+  if (contents) out.contents = contents;
+  if (!rest.length) {
+    delete out.content_ids;
+    delete out.contents;
+    delete out.content_type;
+    delete out.content_name;
+  }
+  return out;
+}
+
 /** Šalje događaj Meta-i ako je posetilac dozvolio; ako se još nije izjasnio, čeka odgovor. */
-export function px(event: string, params?: Record<string, unknown>, opts?: Record<string, unknown>): void {
+export function px(event: string, params0?: Record<string, unknown>, opts?: Record<string, unknown>): void {
   if (typeof window === "undefined" || measuringBlocked()) return;
+  const params = stripNoAds(event, params0);
+  if (params === null) return;
   const c = getConsent();
   if (c === "denied") return;
   if (c === "granted") {

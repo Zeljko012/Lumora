@@ -183,6 +183,8 @@ for (const [n, slug, name0, theme, pcs, price, what, who, opt = {}] of SPEC) {
     keywords: [...kw, ...COMMON_KW],
     featured: false,
     bestseller: false,
+    // zaštićeni likovi: ostaju na sajtu, ali nikad u reklamama (Meta katalog, piksel)
+    ...(theme === "crtani" || slug === "grinch-set-modlica" ? { noAds: true } : {}),
     addedAt: "2026-12-09",
     copy: {
       title: seoTitle,
@@ -255,6 +257,12 @@ fs.writeFileSync(
     null,
     1,
   ),
+  "utf8",
+);
+// mala lista za Meta piksel u pregledaču (da ne učitava ceo modlice.json)
+fs.writeFileSync(
+  path.join(ROOT, "src/data/no-ads.json"),
+  JSON.stringify(products.filter((p) => p.noAds).map((p) => p.slug), null, 1) + "\n",
   "utf8",
 );
 console.log(`✓ modlice.json: ${products.length} proizvoda`);
