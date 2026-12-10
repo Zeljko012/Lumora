@@ -274,7 +274,15 @@ fs.writeFileSync(
 // mala lista za Meta piksel u pregledaču (da ne učitava ceo modlice.json)
 fs.writeFileSync(
   path.join(ROOT, "src/data/no-ads.json"),
-  JSON.stringify(products.filter((p) => p.noAds).map((p) => p.slug), null, 1) + "\n",
+  JSON.stringify(
+    [
+      ...products.filter((p) => p.noAds).map((p) => p.slug),
+      // i ostali proizvodi sa oznakom noAds (npr. Grinch figura u novo.json)
+      ...JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/novo.json"), "utf8")).products.filter((p) => p.noAds).map((p) => p.slug),
+    ],
+    null,
+    1,
+  ) + "\n",
   "utf8",
 );
 console.log(`✓ modlice.json: ${products.length} proizvoda`);
