@@ -24,22 +24,24 @@ const needsColors = (p.options?.[0]?.pieces ?? 1) > 1;
 ---
 
 <article class="pc">
-  <a class="pc__media" href={href}>
-    {off && (p.setItems ? <span class="pill pill--sale pc__badge off-sale">Uštedi {money(p.compareAt! - p.price)}</span> : <span class="pill pill--sale pc__badge">−{off}%</span>)}
-    <span class="pill pill--sale pc__badge on-sale">−{SALE.percent}%</span>
-    <img
-      src={imgSrc}
-      alt={img?.alt ?? p.name}
-      width="600"
-      height="750"
-      loading={eager ? "eager" : "lazy"}
-      fetchpriority={eager ? "high" : "auto"}
-      decoding="async"
-    />
+  <div class="pc__frame">
+    <a class="pc__media" href={href}>
+      {off && (p.setItems ? <span class="pill pill--sale pc__badge off-sale">Uštedi {money(p.compareAt! - p.price)}</span> : <span class="pill pill--sale pc__badge">−{off}%</span>)}
+      <span class="pill pill--sale pc__badge on-sale">−{SALE.percent}%</span>
+      <img
+        src={imgSrc}
+        alt={img?.alt ?? p.name}
+        width="600"
+        height="750"
+        loading={eager ? "eager" : "lazy"}
+        fetchpriority={eager ? "high" : "auto"}
+        decoding="async"
+      />
+      {needsColors && <span class="pc__add pc__add--pick">Izaberi boje</span>}
+    </a>
+    {/* dugme je van linka: preko slike, a bez dugmeta unutar <a> */}
     {
-      needsColors ? (
-        <span class="pc__add pc__add--pick">Izaberi boje</span>
-      ) : (
+      !needsColors && (
         <button
           type="button"
           class="pc__add"
@@ -56,7 +58,7 @@ const needsColors = (p.options?.[0]?.pieces ?? 1) > 1;
         </button>
       )
     }
-  </a>
+  </div>
 
   <div class="pc__body">
     <div class="pc__swatches" aria-hidden="true">
@@ -80,6 +82,9 @@ const needsColors = (p.options?.[0]?.pieces ?? 1) > 1;
     display: flex;
     flex-direction: column;
   }
+  .pc__frame {
+    position: relative;
+  }
   .pc__media {
     position: relative;
     display: block;
@@ -95,7 +100,7 @@ const needsColors = (p.options?.[0]?.pieces ?? 1) > 1;
     object-fit: cover;
     transition: transform 0.4s ease;
   }
-  .pc__media:hover img {
+  .pc__frame:hover img {
     transform: scale(1.04);
   }
   .pc__badge {
@@ -123,8 +128,8 @@ const needsColors = (p.options?.[0]?.pieces ?? 1) > 1;
       transform 0.18s ease,
       background-color 0.18s ease;
   }
-  .pc__media:hover .pc__add,
-  .pc__media:focus-within .pc__add {
+  .pc__frame:hover .pc__add,
+  .pc__frame:focus-within .pc__add {
     opacity: 1;
     transform: translateY(0);
   }
@@ -132,12 +137,12 @@ const needsColors = (p.options?.[0]?.pieces ?? 1) > 1;
     background: var(--accent);
     color: var(--accent-ink);
   }
+  /* dodir: dugme je stalno vidljivo na dnu slike */
   @media (hover: none) {
     .pc__add {
       opacity: 1;
       transform: none;
-      position: static;
-      margin-top: 0.5rem;
+      min-height: 44px;
       background: var(--surface);
       border: 1px solid var(--line-strong);
     }

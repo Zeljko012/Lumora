@@ -44,7 +44,7 @@ import { withBase } from "../lib/url";
       <span>Međuzbir</span>
       <span class="price" data-cart-subtotal></span>
     </div>
-    <p class="cd-note">Dostava se plaća kuriru pri preuzimanju. {SITE.paymentNote}</p>
+    <p class="cd-note"><span data-cart-ship-note>Dostava se plaća kuriru pri preuzimanju.</span> {SITE.paymentNote}</p>
     <a href={withBase("/kasa")} class="btn btn--block btn--lg">Nastavi na porudžbinu</a>
     <a href={withBase("/korpa")} class="cd-viewcart">Prikaži celu korpu</a>
   </footer>
@@ -298,6 +298,7 @@ import { withBase } from "../lib/url";
   const shipWrap = document.querySelector<HTMLElement>("[data-cart-ship]")!;
   const shipFill = document.querySelector<HTMLElement>("[data-cart-ship-fill]")!;
   const shipText = document.querySelector<HTMLElement>("[data-cart-ship-text]")!;
+  const shipNote = document.querySelector<HTMLElement>("[data-cart-ship-note]");
 
   let lastFocus: HTMLElement | null = null;
 
@@ -388,6 +389,9 @@ import { withBase } from "../lib/url";
       left === 0
         ? "Ostvarili ste besplatnu dostavu 🎉"
         : `Još ${amount(left)} ${SITE.currency} do besplatne dostave`;
+    if (shipNote)
+      shipNote.textContent =
+        left === 0 ? "Dostava je besplatna." : "Dostava se plaća kuriru pri preuzimanju.";
 
     updateBadges();
   }
