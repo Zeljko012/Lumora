@@ -96,6 +96,32 @@ const SEO = {
 };
 const COMMON_KW = ["modlice za kolače", "modlice za kekse", "sekači za kolače", "modle za kolače"];
 
+/**
+ * SLAVSKE MODLICE (15 komada, 10. 12. 2026). Slike: C:\Users\Zeljko\Desktop\Lumora\Lumora slavski sekaci\Slavski model N\Slika - pozadina.*
+ * Cene i fraze: Perplexity istraživanje srpskog tržišta (KupujemProdajem: pojedinačne modle 200–350 RSD, pečati 250–850, modla+pečat 500–1.200;
+ * preporuka: mali motiv 350–450, krst/golub 450–600, pločica "Srećna slava" 700–900). Ne pisati "100% bezbedno za hranu" bez sertifikata.
+ * [n, slug, naziv, cena, "šta je", naslov (do 51 znak), ključne reči...]
+ */
+const SRC_SLAVA = process.env.MODLICE_SRC_SLAVA || "C:/Users/Zeljko/Desktop/Lumora/Lumora slavski sekaci";
+const SLAVA = [
+  [1, "pravoslavni-krst-modla-za-slavski-kolac", "Pravoslavni krst I – modla za slavski kolač", 550, "pravoslavni krst sa tri prečke, osnovni ukras slavskog kolača", "Krst modla za slavski kolač sa pečatom", "krst modla za slavski kolač", "pravoslavni krst za slavski kolač", "pečat za slavski kolač krst"],
+  [2, "pravoslavni-krst-2-modla-za-slavski-kolac", "Pravoslavni krst II – modla za slavski kolač", 550, "druga varijanta pravoslavnog krsta sa tri prečke", "Krst sa tri prečke modla za slavski kolač", "krst sa tri prečke modla", "pravoslavni krst za slavski kolač", "slavski sekač krst"],
+  [3, "golub-modla-za-slavski-kolac", "Golub sa grančicom – modla za slavski kolač", 550, "golub sa grančicom, simbol mira", "Golub modla za slavski kolač sa pečatom", "golub modla za slavski kolač", "golub za slavski kolač", "slavski sekač golub"],
+  [4, "burence-modla-za-slavski-kolac", "Burence – modla za slavski kolač", 450, "burence, motiv za ukrašavanje slavskog kolača", "Burence modla za slavski kolač sa pečatom", "burence modla za slavski kolač", "bure za slavski kolač", "slavski sekač burence"],
+  [5, "klas-modla-za-slavski-kolac", "Klas – modla za slavski kolač", 450, "klas, motiv za ukrašavanje slavskog kolača", "Klas modla za slavski kolač sa pečatom", "klas modla za slavski kolač", "klas za slavski kolač", "slavski sekač klas"],
+  [6, "snop-psenice-modla-za-slavski-kolac", "Snop pšenice – modla za slavski kolač", 550, "snop pšenice, simbol žita i berićeta", "Snop pšenice modla za slavski kolač i žito", "snop pšenice modla za slavski kolač", "modla za slavsko žito", "slavski sekač pšenica"],
+  [7, "zir-modla-za-slavski-kolac", "Žir – modla za slavski kolač", 450, "žir, hrastov motiv za ukrašavanje kolača", "Žir modla za slavski kolač sa pečatom", "žir modla za slavski kolač", "hrastov žir za kolač", "slavski sekač žir"],
+  [8, "krst-sa-pupoljcima-modla-za-slavski-kolac", "Krst sa pupoljcima – modla za slavski kolač", 550, "krst sa pupoljcima na krajevima", "Krst sa pupoljcima modla za slavski kolač", "krst sa pupoljcima modla", "krst za slavski kolač", "pečat za slavski kolač krst"],
+  [9, "pletenica-bordura-modla-za-slavski-kolac", "Pletenica (bordura) – modla za slavski kolač", 450, "pletena traka za ivicu i ukras oko kolača", "Pletenica bordura za slavski kolač – modla", "pletenica bordura za slavski kolač", "pletena traka za kolač", "slavski sekač pletenica"],
+  [10, "plocica-srecna-slava-pecat-za-slavski-kolac", "Pločica „Srećna slava“ – pečat za slavski kolač", 800, "pravougaona pločica sa natpisom „Срећна слава“ ćirilicom", "Pečat „Srećna slava“ za slavski kolač", "pečat srećna slava za slavski kolač", "pečat za slavski kolač", "srećna slava pločica"],
+  [11, "otvorena-knjiga-sa-krstom-modla-za-slavski-kolac", "Otvorena knjiga sa krstom – modla za slavski kolač", 700, "otvorena knjiga sa krstom", "Knjiga sa krstom modla za slavski kolač", "knjiga sa krstom modla za slavski kolač", "otvorena knjiga za slavski kolač", "slavski sekač knjiga"],
+  [12, "list-modla-za-slavski-kolac", "List – modla za slavski kolač", 450, "list za ukrašavanje uz grožđe i klas", "List modla za slavski kolač sa pečatom", "list modla za slavski kolač", "list za slavski kolač", "slavski sekač list"],
+  [13, "psenicni-klas-modla-za-slavski-kolac", "Pšenični klas – modla za slavski kolač", 450, "pšenični klas, simbol žita i berićeta", "Pšenični klas modla za slavski kolač", "pšenični klas modla za slavski kolač", "modla za slavsko žito", "slavski sekač pšenični klas"],
+  [14, "hrastov-list-modla-za-slavski-kolac", "Hrastov list – modla za slavski kolač", 450, "hrastov list, motiv za ukrašavanje kolača", "Hrastov list modla za slavski kolač", "hrastov list modla za slavski kolač", "hrastov list za kolač", "slavski sekač hrastov list"],
+  [15, "grozdje-modla-za-slavski-kolac", "Grožđe – modla za slavski kolač", 550, "grozd grožđa, motiv za ukrašavanje slavskog kolača", "Grožđe modla za slavski kolač sa pečatom", "grožđe modla za slavski kolač", "grozd za slavski kolač", "slavski sekač grožđe"],
+];
+const SLAVA_KW = ["modle za slavski kolač", "pečat za slavski kolač", "slavski sekači", "poklon za slavu", "poklon za prvu slavu"];
+
 const THEME_USE = {
   crtani: "Kad dete vidi svog omiljenog lika na tanjiru, pečenje postaje deo rođendana: testo se izreže u oblik, a detalji se dopune glazurom ili bojom po želji. Odlično za kolače koje deca rado ukrašavaju sama.",
   bozic: "Praznično pečenje dobija jasan oblik: testo se izreže modlicom, ispeče i ukrasi, a gotovi kolačići se slažu u kutije za poklon. Ista modlica može da se koristi svake godine.",
@@ -103,7 +129,7 @@ const THEME_USE = {
   farma: "Životinje i motivi sa farme su siguran izbor za dečje rođendane i zajedničko pečenje: oblici su jasni i lako se prepoznaju, pa i najmlađi znaju šta prave.",
   oblici: "Osnovni oblici su modlice za svaki dan: rade sa testom za kekse i kolače, ali i sa plastelinom i keramičkom glinom, pa dobro idu i u radionicu s decom.",
 };
-const THEME_LABEL = { crtani: "Crtani junaci i igre", bozic: "Božić i praznici", cvece: "Cveće i proleće", farma: "Farma i životinje", oblici: "Osnovni oblici" };
+const THEME_LABEL = { crtani: "Crtani junaci i igre", bozic: "Božić i praznici", cvece: "Cveće i proleće", farma: "Farma i životinje", oblici: "Osnovni oblici", slava: "Slava i pravoslavni motivi" };
 
 export const CARE_SHORT = "Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove.";
 
@@ -173,6 +199,50 @@ for (const [n, slug, name0, theme, pcs, price, what, who, opt = {}] of SPEC) {
   });
 }
 
+for (const [n, slug, name, price, what, seoTitle, ...kw] of SLAVA) {
+  if (seoTitle.length > 51) throw new Error(`slava ${n}: naslov ima ${seoTitle.length} znakova`);
+  const desc = `${kw[0].charAt(0).toUpperCase() + kw[0].slice(1)}: sekač sa pečatom, bela 3D štampana modla. ${price.toLocaleString("sr-RS")} RSD, pouzeće, dostava po Srbiji.`;
+  if (desc.length > 158) throw new Error("opis predug: " + desc);
+  products.push({
+    slug,
+    name,
+    category: "modlice",
+    price,
+    compareAt: null,
+    lead: `Sekač sa pečatom za slavski kolač i slavsku trpezu: ${what}. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.`,
+    forWhom: "Za slavski kolač, ukrase od testa i kolačiće za slavsku trpezu. Lep poklon za prvu slavu mladog para ili za domaćicu koja sama ukrašava kolač.",
+    dimension: "1 modlica sa pečatom",
+    colors: COLORS,
+    collection: "modlice",
+    theme: "slava",
+    pieces: 1,
+    author: "",
+    images: [
+      { src: `/images/products/${slug}/1.webp`, alt: `${kw[0]} – ${name}, bela 3D štampana modla, Lumora` },
+      { src: `/images/products/${slug}/2.webp`, alt: `${name} na drvenom stolu sa brašnom, pogled odozgo` },
+    ],
+    seoTitle: `${seoTitle} | Lumora`,
+    seoDescription: desc,
+    keywords: [...kw, ...SLAVA_KW],
+    featured: false,
+    bestseller: false,
+    addedAt: "2026-12-10",
+    copy: {
+      title: seoTitle,
+      body: [
+        `${name.split(" – ")[0]} je ${what}. Sekačem se iz testa izreže oblik, pečatom se utisnu detalji, a gotov ukras ide na slavski kolač ili se peče kao kolačić za slavsku trpezu.`,
+        `Modla se štampa po porudžbini od PLA plastike, uvek u beloj boji, pa se na površini vide fine linije štampe. ${CARE_SHORT} Traži se i kao pečat za slavski kolač, slavski sekač ili kalup za slavski kolač.`,
+      ],
+      faq: [
+        { q: "Kako se koristi za slavski kolač?", a: "Testo se razvalja, sekač se utisne i izvadi oblik, pa se pečatom utisnu detalji. Ukras se stavlja na kolač pre pečenja ili se peče zasebno. Pre upotrebe sekač i pečat lagano pobrašniti da se testo ne lepi." },
+        { q: "Kako se peru modlice?", a: "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše." },
+        { q: "Mogu li da izaberem boju modlice?", a: "Ne, sve Lumora modlice se rade u beloj boji." },
+      ],
+    },
+    sourceHandle: "",
+  });
+}
+
 fs.writeFileSync(
   path.join(ROOT, "src/data/modlice.json"),
   JSON.stringify(
@@ -194,6 +264,25 @@ if (!SKIP_IMAGES) {
     const f = fs.readdirSync(dir).find((x) => x.startsWith("Slika - pozadina") && /\.(jpe?g|png|webp)$/i.test(x));
     if (!f) {
       console.warn(`! Model ${n}: nema slike`);
+      continue;
+    }
+    const out = path.join(ROOT, "public/images/products", slug);
+    fs.mkdirSync(out, { recursive: true });
+    const input = path.join(dir, f);
+    const meta = await sharp(input).metadata();
+    const cropW = Math.round(meta.height * 0.8);
+    const left = Math.round((meta.width - cropW) / 2);
+    const crop = () => sharp(input).extract({ left, top: 0, width: cropW, height: meta.height });
+    await crop().resize(800, 1000).webp({ quality: 68 }).toFile(path.join(out, "1.webp"));
+    await crop().resize(1100, 1375).webp({ quality: 66 }).toFile(path.join(out, "1-lg.webp"));
+    await sharp(input).resize(1000, 750).webp({ quality: 66 }).toFile(path.join(out, "2.webp"));
+    await sharp(input).resize(1600, 1200).webp({ quality: 62 }).toFile(path.join(out, "2-lg.webp"));
+  }
+  for (const [n, slug] of SLAVA) {
+    const dir = path.join(SRC_SLAVA, `Slavski model ${n}`);
+    const f = fs.readdirSync(dir).find((x) => x.startsWith("Slika - pozadina") && /\.(jpe?g|png|webp)$/i.test(x));
+    if (!f) {
+      console.warn(`! Slavski model ${n}: nema slike`);
       continue;
     }
     const out = path.join(ROOT, "public/images/products", slug);

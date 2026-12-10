@@ -5,7 +5,8 @@
   "bozic": "Božić i praznici",
   "cvece": "Cveće i proleće",
   "farma": "Farma i životinje",
-  "oblici": "Osnovni oblici"
+  "oblici": "Osnovni oblici",
+  "slava": "Slava i pravoslavni motivi"
  },
  "products": [
   {
@@ -1951,6 +1952,966 @@
      },
      {
       "q": "Mogu li da izaberem boju modlica?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "pravoslavni-krst-modla-za-slavski-kolac",
+   "name": "Pravoslavni krst I – modla za slavski kolač",
+   "category": "modlice",
+   "price": 550,
+   "compareAt": null,
+   "lead": "Sekač sa pečatom za slavski kolač i slavsku trpezu: pravoslavni krst sa tri prečke, osnovni ukras slavskog kolača. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za slavski kolač, ukrase od testa i kolačiće za slavsku trpezu. Lep poklon za prvu slavu mladog para ili za domaćicu koja sama ukrašava kolač.",
+   "dimension": "1 modlica sa pečatom",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "slava",
+   "pieces": 1,
+   "author": "",
+   "images": [
+    {
+     "src": "/images/products/pravoslavni-krst-modla-za-slavski-kolac/1.webp",
+     "alt": "krst modla za slavski kolač – Pravoslavni krst I – modla za slavski kolač, bela 3D štampana modla, Lumora"
+    },
+    {
+     "src": "/images/products/pravoslavni-krst-modla-za-slavski-kolac/2.webp",
+     "alt": "Pravoslavni krst I – modla za slavski kolač na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Krst modla za slavski kolač sa pečatom | Lumora",
+   "seoDescription": "Krst modla za slavski kolač: sekač sa pečatom, bela 3D štampana modla. 550 RSD, pouzeće, dostava po Srbiji.",
+   "keywords": [
+    "krst modla za slavski kolač",
+    "pravoslavni krst za slavski kolač",
+    "pečat za slavski kolač krst",
+    "modle za slavski kolač",
+    "pečat za slavski kolač",
+    "slavski sekači",
+    "poklon za slavu",
+    "poklon za prvu slavu"
+   ],
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-10",
+   "copy": {
+    "title": "Krst modla za slavski kolač sa pečatom",
+    "body": [
+     "Pravoslavni krst I je pravoslavni krst sa tri prečke, osnovni ukras slavskog kolača. Sekačem se iz testa izreže oblik, pečatom se utisnu detalji, a gotov ukras ide na slavski kolač ili se peče kao kolačić za slavsku trpezu.",
+     "Modla se štampa po porudžbini od PLA plastike, uvek u beloj boji, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove. Traži se i kao pečat za slavski kolač, slavski sekač ili kalup za slavski kolač."
+    ],
+    "faq": [
+     {
+      "q": "Kako se koristi za slavski kolač?",
+      "a": "Testo se razvalja, sekač se utisne i izvadi oblik, pa se pečatom utisnu detalji. Ukras se stavlja na kolač pre pečenja ili se peče zasebno. Pre upotrebe sekač i pečat lagano pobrašniti da se testo ne lepi."
+     },
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlice?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "pravoslavni-krst-2-modla-za-slavski-kolac",
+   "name": "Pravoslavni krst II – modla za slavski kolač",
+   "category": "modlice",
+   "price": 550,
+   "compareAt": null,
+   "lead": "Sekač sa pečatom za slavski kolač i slavsku trpezu: druga varijanta pravoslavnog krsta sa tri prečke. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za slavski kolač, ukrase od testa i kolačiće za slavsku trpezu. Lep poklon za prvu slavu mladog para ili za domaćicu koja sama ukrašava kolač.",
+   "dimension": "1 modlica sa pečatom",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "slava",
+   "pieces": 1,
+   "author": "",
+   "images": [
+    {
+     "src": "/images/products/pravoslavni-krst-2-modla-za-slavski-kolac/1.webp",
+     "alt": "krst sa tri prečke modla – Pravoslavni krst II – modla za slavski kolač, bela 3D štampana modla, Lumora"
+    },
+    {
+     "src": "/images/products/pravoslavni-krst-2-modla-za-slavski-kolac/2.webp",
+     "alt": "Pravoslavni krst II – modla za slavski kolač na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Krst sa tri prečke modla za slavski kolač | Lumora",
+   "seoDescription": "Krst sa tri prečke modla: sekač sa pečatom, bela 3D štampana modla. 550 RSD, pouzeće, dostava po Srbiji.",
+   "keywords": [
+    "krst sa tri prečke modla",
+    "pravoslavni krst za slavski kolač",
+    "slavski sekač krst",
+    "modle za slavski kolač",
+    "pečat za slavski kolač",
+    "slavski sekači",
+    "poklon za slavu",
+    "poklon za prvu slavu"
+   ],
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-10",
+   "copy": {
+    "title": "Krst sa tri prečke modla za slavski kolač",
+    "body": [
+     "Pravoslavni krst II je druga varijanta pravoslavnog krsta sa tri prečke. Sekačem se iz testa izreže oblik, pečatom se utisnu detalji, a gotov ukras ide na slavski kolač ili se peče kao kolačić za slavsku trpezu.",
+     "Modla se štampa po porudžbini od PLA plastike, uvek u beloj boji, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove. Traži se i kao pečat za slavski kolač, slavski sekač ili kalup za slavski kolač."
+    ],
+    "faq": [
+     {
+      "q": "Kako se koristi za slavski kolač?",
+      "a": "Testo se razvalja, sekač se utisne i izvadi oblik, pa se pečatom utisnu detalji. Ukras se stavlja na kolač pre pečenja ili se peče zasebno. Pre upotrebe sekač i pečat lagano pobrašniti da se testo ne lepi."
+     },
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlice?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "golub-modla-za-slavski-kolac",
+   "name": "Golub sa grančicom – modla za slavski kolač",
+   "category": "modlice",
+   "price": 550,
+   "compareAt": null,
+   "lead": "Sekač sa pečatom za slavski kolač i slavsku trpezu: golub sa grančicom, simbol mira. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za slavski kolač, ukrase od testa i kolačiće za slavsku trpezu. Lep poklon za prvu slavu mladog para ili za domaćicu koja sama ukrašava kolač.",
+   "dimension": "1 modlica sa pečatom",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "slava",
+   "pieces": 1,
+   "author": "",
+   "images": [
+    {
+     "src": "/images/products/golub-modla-za-slavski-kolac/1.webp",
+     "alt": "golub modla za slavski kolač – Golub sa grančicom – modla za slavski kolač, bela 3D štampana modla, Lumora"
+    },
+    {
+     "src": "/images/products/golub-modla-za-slavski-kolac/2.webp",
+     "alt": "Golub sa grančicom – modla za slavski kolač na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Golub modla za slavski kolač sa pečatom | Lumora",
+   "seoDescription": "Golub modla za slavski kolač: sekač sa pečatom, bela 3D štampana modla. 550 RSD, pouzeće, dostava po Srbiji.",
+   "keywords": [
+    "golub modla za slavski kolač",
+    "golub za slavski kolač",
+    "slavski sekač golub",
+    "modle za slavski kolač",
+    "pečat za slavski kolač",
+    "slavski sekači",
+    "poklon za slavu",
+    "poklon za prvu slavu"
+   ],
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-10",
+   "copy": {
+    "title": "Golub modla za slavski kolač sa pečatom",
+    "body": [
+     "Golub sa grančicom je golub sa grančicom, simbol mira. Sekačem se iz testa izreže oblik, pečatom se utisnu detalji, a gotov ukras ide na slavski kolač ili se peče kao kolačić za slavsku trpezu.",
+     "Modla se štampa po porudžbini od PLA plastike, uvek u beloj boji, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove. Traži se i kao pečat za slavski kolač, slavski sekač ili kalup za slavski kolač."
+    ],
+    "faq": [
+     {
+      "q": "Kako se koristi za slavski kolač?",
+      "a": "Testo se razvalja, sekač se utisne i izvadi oblik, pa se pečatom utisnu detalji. Ukras se stavlja na kolač pre pečenja ili se peče zasebno. Pre upotrebe sekač i pečat lagano pobrašniti da se testo ne lepi."
+     },
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlice?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "burence-modla-za-slavski-kolac",
+   "name": "Burence – modla za slavski kolač",
+   "category": "modlice",
+   "price": 450,
+   "compareAt": null,
+   "lead": "Sekač sa pečatom za slavski kolač i slavsku trpezu: burence, motiv za ukrašavanje slavskog kolača. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za slavski kolač, ukrase od testa i kolačiće za slavsku trpezu. Lep poklon za prvu slavu mladog para ili za domaćicu koja sama ukrašava kolač.",
+   "dimension": "1 modlica sa pečatom",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "slava",
+   "pieces": 1,
+   "author": "",
+   "images": [
+    {
+     "src": "/images/products/burence-modla-za-slavski-kolac/1.webp",
+     "alt": "burence modla za slavski kolač – Burence – modla za slavski kolač, bela 3D štampana modla, Lumora"
+    },
+    {
+     "src": "/images/products/burence-modla-za-slavski-kolac/2.webp",
+     "alt": "Burence – modla za slavski kolač na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Burence modla za slavski kolač sa pečatom | Lumora",
+   "seoDescription": "Burence modla za slavski kolač: sekač sa pečatom, bela 3D štampana modla. 450 RSD, pouzeće, dostava po Srbiji.",
+   "keywords": [
+    "burence modla za slavski kolač",
+    "bure za slavski kolač",
+    "slavski sekač burence",
+    "modle za slavski kolač",
+    "pečat za slavski kolač",
+    "slavski sekači",
+    "poklon za slavu",
+    "poklon za prvu slavu"
+   ],
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-10",
+   "copy": {
+    "title": "Burence modla za slavski kolač sa pečatom",
+    "body": [
+     "Burence je burence, motiv za ukrašavanje slavskog kolača. Sekačem se iz testa izreže oblik, pečatom se utisnu detalji, a gotov ukras ide na slavski kolač ili se peče kao kolačić za slavsku trpezu.",
+     "Modla se štampa po porudžbini od PLA plastike, uvek u beloj boji, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove. Traži se i kao pečat za slavski kolač, slavski sekač ili kalup za slavski kolač."
+    ],
+    "faq": [
+     {
+      "q": "Kako se koristi za slavski kolač?",
+      "a": "Testo se razvalja, sekač se utisne i izvadi oblik, pa se pečatom utisnu detalji. Ukras se stavlja na kolač pre pečenja ili se peče zasebno. Pre upotrebe sekač i pečat lagano pobrašniti da se testo ne lepi."
+     },
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlice?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "klas-modla-za-slavski-kolac",
+   "name": "Klas – modla za slavski kolač",
+   "category": "modlice",
+   "price": 450,
+   "compareAt": null,
+   "lead": "Sekač sa pečatom za slavski kolač i slavsku trpezu: klas, motiv za ukrašavanje slavskog kolača. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za slavski kolač, ukrase od testa i kolačiće za slavsku trpezu. Lep poklon za prvu slavu mladog para ili za domaćicu koja sama ukrašava kolač.",
+   "dimension": "1 modlica sa pečatom",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "slava",
+   "pieces": 1,
+   "author": "",
+   "images": [
+    {
+     "src": "/images/products/klas-modla-za-slavski-kolac/1.webp",
+     "alt": "klas modla za slavski kolač – Klas – modla za slavski kolač, bela 3D štampana modla, Lumora"
+    },
+    {
+     "src": "/images/products/klas-modla-za-slavski-kolac/2.webp",
+     "alt": "Klas – modla za slavski kolač na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Klas modla za slavski kolač sa pečatom | Lumora",
+   "seoDescription": "Klas modla za slavski kolač: sekač sa pečatom, bela 3D štampana modla. 450 RSD, pouzeće, dostava po Srbiji.",
+   "keywords": [
+    "klas modla za slavski kolač",
+    "klas za slavski kolač",
+    "slavski sekač klas",
+    "modle za slavski kolač",
+    "pečat za slavski kolač",
+    "slavski sekači",
+    "poklon za slavu",
+    "poklon za prvu slavu"
+   ],
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-10",
+   "copy": {
+    "title": "Klas modla za slavski kolač sa pečatom",
+    "body": [
+     "Klas je klas, motiv za ukrašavanje slavskog kolača. Sekačem se iz testa izreže oblik, pečatom se utisnu detalji, a gotov ukras ide na slavski kolač ili se peče kao kolačić za slavsku trpezu.",
+     "Modla se štampa po porudžbini od PLA plastike, uvek u beloj boji, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove. Traži se i kao pečat za slavski kolač, slavski sekač ili kalup za slavski kolač."
+    ],
+    "faq": [
+     {
+      "q": "Kako se koristi za slavski kolač?",
+      "a": "Testo se razvalja, sekač se utisne i izvadi oblik, pa se pečatom utisnu detalji. Ukras se stavlja na kolač pre pečenja ili se peče zasebno. Pre upotrebe sekač i pečat lagano pobrašniti da se testo ne lepi."
+     },
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlice?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "snop-psenice-modla-za-slavski-kolac",
+   "name": "Snop pšenice – modla za slavski kolač",
+   "category": "modlice",
+   "price": 550,
+   "compareAt": null,
+   "lead": "Sekač sa pečatom za slavski kolač i slavsku trpezu: snop pšenice, simbol žita i berićeta. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za slavski kolač, ukrase od testa i kolačiće za slavsku trpezu. Lep poklon za prvu slavu mladog para ili za domaćicu koja sama ukrašava kolač.",
+   "dimension": "1 modlica sa pečatom",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "slava",
+   "pieces": 1,
+   "author": "",
+   "images": [
+    {
+     "src": "/images/products/snop-psenice-modla-za-slavski-kolac/1.webp",
+     "alt": "snop pšenice modla za slavski kolač – Snop pšenice – modla za slavski kolač, bela 3D štampana modla, Lumora"
+    },
+    {
+     "src": "/images/products/snop-psenice-modla-za-slavski-kolac/2.webp",
+     "alt": "Snop pšenice – modla za slavski kolač na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Snop pšenice modla za slavski kolač i žito | Lumora",
+   "seoDescription": "Snop pšenice modla za slavski kolač: sekač sa pečatom, bela 3D štampana modla. 550 RSD, pouzeće, dostava po Srbiji.",
+   "keywords": [
+    "snop pšenice modla za slavski kolač",
+    "modla za slavsko žito",
+    "slavski sekač pšenica",
+    "modle za slavski kolač",
+    "pečat za slavski kolač",
+    "slavski sekači",
+    "poklon za slavu",
+    "poklon za prvu slavu"
+   ],
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-10",
+   "copy": {
+    "title": "Snop pšenice modla za slavski kolač i žito",
+    "body": [
+     "Snop pšenice je snop pšenice, simbol žita i berićeta. Sekačem se iz testa izreže oblik, pečatom se utisnu detalji, a gotov ukras ide na slavski kolač ili se peče kao kolačić za slavsku trpezu.",
+     "Modla se štampa po porudžbini od PLA plastike, uvek u beloj boji, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove. Traži se i kao pečat za slavski kolač, slavski sekač ili kalup za slavski kolač."
+    ],
+    "faq": [
+     {
+      "q": "Kako se koristi za slavski kolač?",
+      "a": "Testo se razvalja, sekač se utisne i izvadi oblik, pa se pečatom utisnu detalji. Ukras se stavlja na kolač pre pečenja ili se peče zasebno. Pre upotrebe sekač i pečat lagano pobrašniti da se testo ne lepi."
+     },
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlice?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "zir-modla-za-slavski-kolac",
+   "name": "Žir – modla za slavski kolač",
+   "category": "modlice",
+   "price": 450,
+   "compareAt": null,
+   "lead": "Sekač sa pečatom za slavski kolač i slavsku trpezu: žir, hrastov motiv za ukrašavanje kolača. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za slavski kolač, ukrase od testa i kolačiće za slavsku trpezu. Lep poklon za prvu slavu mladog para ili za domaćicu koja sama ukrašava kolač.",
+   "dimension": "1 modlica sa pečatom",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "slava",
+   "pieces": 1,
+   "author": "",
+   "images": [
+    {
+     "src": "/images/products/zir-modla-za-slavski-kolac/1.webp",
+     "alt": "žir modla za slavski kolač – Žir – modla za slavski kolač, bela 3D štampana modla, Lumora"
+    },
+    {
+     "src": "/images/products/zir-modla-za-slavski-kolac/2.webp",
+     "alt": "Žir – modla za slavski kolač na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Žir modla za slavski kolač sa pečatom | Lumora",
+   "seoDescription": "Žir modla za slavski kolač: sekač sa pečatom, bela 3D štampana modla. 450 RSD, pouzeće, dostava po Srbiji.",
+   "keywords": [
+    "žir modla za slavski kolač",
+    "hrastov žir za kolač",
+    "slavski sekač žir",
+    "modle za slavski kolač",
+    "pečat za slavski kolač",
+    "slavski sekači",
+    "poklon za slavu",
+    "poklon za prvu slavu"
+   ],
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-10",
+   "copy": {
+    "title": "Žir modla za slavski kolač sa pečatom",
+    "body": [
+     "Žir je žir, hrastov motiv za ukrašavanje kolača. Sekačem se iz testa izreže oblik, pečatom se utisnu detalji, a gotov ukras ide na slavski kolač ili se peče kao kolačić za slavsku trpezu.",
+     "Modla se štampa po porudžbini od PLA plastike, uvek u beloj boji, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove. Traži se i kao pečat za slavski kolač, slavski sekač ili kalup za slavski kolač."
+    ],
+    "faq": [
+     {
+      "q": "Kako se koristi za slavski kolač?",
+      "a": "Testo se razvalja, sekač se utisne i izvadi oblik, pa se pečatom utisnu detalji. Ukras se stavlja na kolač pre pečenja ili se peče zasebno. Pre upotrebe sekač i pečat lagano pobrašniti da se testo ne lepi."
+     },
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlice?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "krst-sa-pupoljcima-modla-za-slavski-kolac",
+   "name": "Krst sa pupoljcima – modla za slavski kolač",
+   "category": "modlice",
+   "price": 550,
+   "compareAt": null,
+   "lead": "Sekač sa pečatom za slavski kolač i slavsku trpezu: krst sa pupoljcima na krajevima. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za slavski kolač, ukrase od testa i kolačiće za slavsku trpezu. Lep poklon za prvu slavu mladog para ili za domaćicu koja sama ukrašava kolač.",
+   "dimension": "1 modlica sa pečatom",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "slava",
+   "pieces": 1,
+   "author": "",
+   "images": [
+    {
+     "src": "/images/products/krst-sa-pupoljcima-modla-za-slavski-kolac/1.webp",
+     "alt": "krst sa pupoljcima modla – Krst sa pupoljcima – modla za slavski kolač, bela 3D štampana modla, Lumora"
+    },
+    {
+     "src": "/images/products/krst-sa-pupoljcima-modla-za-slavski-kolac/2.webp",
+     "alt": "Krst sa pupoljcima – modla za slavski kolač na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Krst sa pupoljcima modla za slavski kolač | Lumora",
+   "seoDescription": "Krst sa pupoljcima modla: sekač sa pečatom, bela 3D štampana modla. 550 RSD, pouzeće, dostava po Srbiji.",
+   "keywords": [
+    "krst sa pupoljcima modla",
+    "krst za slavski kolač",
+    "pečat za slavski kolač krst",
+    "modle za slavski kolač",
+    "pečat za slavski kolač",
+    "slavski sekači",
+    "poklon za slavu",
+    "poklon za prvu slavu"
+   ],
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-10",
+   "copy": {
+    "title": "Krst sa pupoljcima modla za slavski kolač",
+    "body": [
+     "Krst sa pupoljcima je krst sa pupoljcima na krajevima. Sekačem se iz testa izreže oblik, pečatom se utisnu detalji, a gotov ukras ide na slavski kolač ili se peče kao kolačić za slavsku trpezu.",
+     "Modla se štampa po porudžbini od PLA plastike, uvek u beloj boji, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove. Traži se i kao pečat za slavski kolač, slavski sekač ili kalup za slavski kolač."
+    ],
+    "faq": [
+     {
+      "q": "Kako se koristi za slavski kolač?",
+      "a": "Testo se razvalja, sekač se utisne i izvadi oblik, pa se pečatom utisnu detalji. Ukras se stavlja na kolač pre pečenja ili se peče zasebno. Pre upotrebe sekač i pečat lagano pobrašniti da se testo ne lepi."
+     },
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlice?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "pletenica-bordura-modla-za-slavski-kolac",
+   "name": "Pletenica (bordura) – modla za slavski kolač",
+   "category": "modlice",
+   "price": 450,
+   "compareAt": null,
+   "lead": "Sekač sa pečatom za slavski kolač i slavsku trpezu: pletena traka za ivicu i ukras oko kolača. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za slavski kolač, ukrase od testa i kolačiće za slavsku trpezu. Lep poklon za prvu slavu mladog para ili za domaćicu koja sama ukrašava kolač.",
+   "dimension": "1 modlica sa pečatom",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "slava",
+   "pieces": 1,
+   "author": "",
+   "images": [
+    {
+     "src": "/images/products/pletenica-bordura-modla-za-slavski-kolac/1.webp",
+     "alt": "pletenica bordura za slavski kolač – Pletenica (bordura) – modla za slavski kolač, bela 3D štampana modla, Lumora"
+    },
+    {
+     "src": "/images/products/pletenica-bordura-modla-za-slavski-kolac/2.webp",
+     "alt": "Pletenica (bordura) – modla za slavski kolač na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Pletenica bordura za slavski kolač – modla | Lumora",
+   "seoDescription": "Pletenica bordura za slavski kolač: sekač sa pečatom, bela 3D štampana modla. 450 RSD, pouzeće, dostava po Srbiji.",
+   "keywords": [
+    "pletenica bordura za slavski kolač",
+    "pletena traka za kolač",
+    "slavski sekač pletenica",
+    "modle za slavski kolač",
+    "pečat za slavski kolač",
+    "slavski sekači",
+    "poklon za slavu",
+    "poklon za prvu slavu"
+   ],
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-10",
+   "copy": {
+    "title": "Pletenica bordura za slavski kolač – modla",
+    "body": [
+     "Pletenica (bordura) je pletena traka za ivicu i ukras oko kolača. Sekačem se iz testa izreže oblik, pečatom se utisnu detalji, a gotov ukras ide na slavski kolač ili se peče kao kolačić za slavsku trpezu.",
+     "Modla se štampa po porudžbini od PLA plastike, uvek u beloj boji, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove. Traži se i kao pečat za slavski kolač, slavski sekač ili kalup za slavski kolač."
+    ],
+    "faq": [
+     {
+      "q": "Kako se koristi za slavski kolač?",
+      "a": "Testo se razvalja, sekač se utisne i izvadi oblik, pa se pečatom utisnu detalji. Ukras se stavlja na kolač pre pečenja ili se peče zasebno. Pre upotrebe sekač i pečat lagano pobrašniti da se testo ne lepi."
+     },
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlice?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "plocica-srecna-slava-pecat-za-slavski-kolac",
+   "name": "Pločica „Srećna slava“ – pečat za slavski kolač",
+   "category": "modlice",
+   "price": 800,
+   "compareAt": null,
+   "lead": "Sekač sa pečatom za slavski kolač i slavsku trpezu: pravougaona pločica sa natpisom „Срећна слава“ ćirilicom. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za slavski kolač, ukrase od testa i kolačiće za slavsku trpezu. Lep poklon za prvu slavu mladog para ili za domaćicu koja sama ukrašava kolač.",
+   "dimension": "1 modlica sa pečatom",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "slava",
+   "pieces": 1,
+   "author": "",
+   "images": [
+    {
+     "src": "/images/products/plocica-srecna-slava-pecat-za-slavski-kolac/1.webp",
+     "alt": "pečat srećna slava za slavski kolač – Pločica „Srećna slava“ – pečat za slavski kolač, bela 3D štampana modla, Lumora"
+    },
+    {
+     "src": "/images/products/plocica-srecna-slava-pecat-za-slavski-kolac/2.webp",
+     "alt": "Pločica „Srećna slava“ – pečat za slavski kolač na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Pečat „Srećna slava“ za slavski kolač | Lumora",
+   "seoDescription": "Pečat srećna slava za slavski kolač: sekač sa pečatom, bela 3D štampana modla. 800 RSD, pouzeće, dostava po Srbiji.",
+   "keywords": [
+    "pečat srećna slava za slavski kolač",
+    "pečat za slavski kolač",
+    "srećna slava pločica",
+    "modle za slavski kolač",
+    "pečat za slavski kolač",
+    "slavski sekači",
+    "poklon za slavu",
+    "poklon za prvu slavu"
+   ],
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-10",
+   "copy": {
+    "title": "Pečat „Srećna slava“ za slavski kolač",
+    "body": [
+     "Pločica „Srećna slava“ je pravougaona pločica sa natpisom „Срећна слава“ ćirilicom. Sekačem se iz testa izreže oblik, pečatom se utisnu detalji, a gotov ukras ide na slavski kolač ili se peče kao kolačić za slavsku trpezu.",
+     "Modla se štampa po porudžbini od PLA plastike, uvek u beloj boji, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove. Traži se i kao pečat za slavski kolač, slavski sekač ili kalup za slavski kolač."
+    ],
+    "faq": [
+     {
+      "q": "Kako se koristi za slavski kolač?",
+      "a": "Testo se razvalja, sekač se utisne i izvadi oblik, pa se pečatom utisnu detalji. Ukras se stavlja na kolač pre pečenja ili se peče zasebno. Pre upotrebe sekač i pečat lagano pobrašniti da se testo ne lepi."
+     },
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlice?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "otvorena-knjiga-sa-krstom-modla-za-slavski-kolac",
+   "name": "Otvorena knjiga sa krstom – modla za slavski kolač",
+   "category": "modlice",
+   "price": 700,
+   "compareAt": null,
+   "lead": "Sekač sa pečatom za slavski kolač i slavsku trpezu: otvorena knjiga sa krstom. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za slavski kolač, ukrase od testa i kolačiće za slavsku trpezu. Lep poklon za prvu slavu mladog para ili za domaćicu koja sama ukrašava kolač.",
+   "dimension": "1 modlica sa pečatom",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "slava",
+   "pieces": 1,
+   "author": "",
+   "images": [
+    {
+     "src": "/images/products/otvorena-knjiga-sa-krstom-modla-za-slavski-kolac/1.webp",
+     "alt": "knjiga sa krstom modla za slavski kolač – Otvorena knjiga sa krstom – modla za slavski kolač, bela 3D štampana modla, Lumora"
+    },
+    {
+     "src": "/images/products/otvorena-knjiga-sa-krstom-modla-za-slavski-kolac/2.webp",
+     "alt": "Otvorena knjiga sa krstom – modla za slavski kolač na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Knjiga sa krstom modla za slavski kolač | Lumora",
+   "seoDescription": "Knjiga sa krstom modla za slavski kolač: sekač sa pečatom, bela 3D štampana modla. 700 RSD, pouzeće, dostava po Srbiji.",
+   "keywords": [
+    "knjiga sa krstom modla za slavski kolač",
+    "otvorena knjiga za slavski kolač",
+    "slavski sekač knjiga",
+    "modle za slavski kolač",
+    "pečat za slavski kolač",
+    "slavski sekači",
+    "poklon za slavu",
+    "poklon za prvu slavu"
+   ],
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-10",
+   "copy": {
+    "title": "Knjiga sa krstom modla za slavski kolač",
+    "body": [
+     "Otvorena knjiga sa krstom je otvorena knjiga sa krstom. Sekačem se iz testa izreže oblik, pečatom se utisnu detalji, a gotov ukras ide na slavski kolač ili se peče kao kolačić za slavsku trpezu.",
+     "Modla se štampa po porudžbini od PLA plastike, uvek u beloj boji, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove. Traži se i kao pečat za slavski kolač, slavski sekač ili kalup za slavski kolač."
+    ],
+    "faq": [
+     {
+      "q": "Kako se koristi za slavski kolač?",
+      "a": "Testo se razvalja, sekač se utisne i izvadi oblik, pa se pečatom utisnu detalji. Ukras se stavlja na kolač pre pečenja ili se peče zasebno. Pre upotrebe sekač i pečat lagano pobrašniti da se testo ne lepi."
+     },
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlice?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "list-modla-za-slavski-kolac",
+   "name": "List – modla za slavski kolač",
+   "category": "modlice",
+   "price": 450,
+   "compareAt": null,
+   "lead": "Sekač sa pečatom za slavski kolač i slavsku trpezu: list za ukrašavanje uz grožđe i klas. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za slavski kolač, ukrase od testa i kolačiće za slavsku trpezu. Lep poklon za prvu slavu mladog para ili za domaćicu koja sama ukrašava kolač.",
+   "dimension": "1 modlica sa pečatom",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "slava",
+   "pieces": 1,
+   "author": "",
+   "images": [
+    {
+     "src": "/images/products/list-modla-za-slavski-kolac/1.webp",
+     "alt": "list modla za slavski kolač – List – modla za slavski kolač, bela 3D štampana modla, Lumora"
+    },
+    {
+     "src": "/images/products/list-modla-za-slavski-kolac/2.webp",
+     "alt": "List – modla za slavski kolač na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "List modla za slavski kolač sa pečatom | Lumora",
+   "seoDescription": "List modla za slavski kolač: sekač sa pečatom, bela 3D štampana modla. 450 RSD, pouzeće, dostava po Srbiji.",
+   "keywords": [
+    "list modla za slavski kolač",
+    "list za slavski kolač",
+    "slavski sekač list",
+    "modle za slavski kolač",
+    "pečat za slavski kolač",
+    "slavski sekači",
+    "poklon za slavu",
+    "poklon za prvu slavu"
+   ],
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-10",
+   "copy": {
+    "title": "List modla za slavski kolač sa pečatom",
+    "body": [
+     "List je list za ukrašavanje uz grožđe i klas. Sekačem se iz testa izreže oblik, pečatom se utisnu detalji, a gotov ukras ide na slavski kolač ili se peče kao kolačić za slavsku trpezu.",
+     "Modla se štampa po porudžbini od PLA plastike, uvek u beloj boji, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove. Traži se i kao pečat za slavski kolač, slavski sekač ili kalup za slavski kolač."
+    ],
+    "faq": [
+     {
+      "q": "Kako se koristi za slavski kolač?",
+      "a": "Testo se razvalja, sekač se utisne i izvadi oblik, pa se pečatom utisnu detalji. Ukras se stavlja na kolač pre pečenja ili se peče zasebno. Pre upotrebe sekač i pečat lagano pobrašniti da se testo ne lepi."
+     },
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlice?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "psenicni-klas-modla-za-slavski-kolac",
+   "name": "Pšenični klas – modla za slavski kolač",
+   "category": "modlice",
+   "price": 450,
+   "compareAt": null,
+   "lead": "Sekač sa pečatom za slavski kolač i slavsku trpezu: pšenični klas, simbol žita i berićeta. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za slavski kolač, ukrase od testa i kolačiće za slavsku trpezu. Lep poklon za prvu slavu mladog para ili za domaćicu koja sama ukrašava kolač.",
+   "dimension": "1 modlica sa pečatom",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "slava",
+   "pieces": 1,
+   "author": "",
+   "images": [
+    {
+     "src": "/images/products/psenicni-klas-modla-za-slavski-kolac/1.webp",
+     "alt": "pšenični klas modla za slavski kolač – Pšenični klas – modla za slavski kolač, bela 3D štampana modla, Lumora"
+    },
+    {
+     "src": "/images/products/psenicni-klas-modla-za-slavski-kolac/2.webp",
+     "alt": "Pšenični klas – modla za slavski kolač na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Pšenični klas modla za slavski kolač | Lumora",
+   "seoDescription": "Pšenični klas modla za slavski kolač: sekač sa pečatom, bela 3D štampana modla. 450 RSD, pouzeće, dostava po Srbiji.",
+   "keywords": [
+    "pšenični klas modla za slavski kolač",
+    "modla za slavsko žito",
+    "slavski sekač pšenični klas",
+    "modle za slavski kolač",
+    "pečat za slavski kolač",
+    "slavski sekači",
+    "poklon za slavu",
+    "poklon za prvu slavu"
+   ],
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-10",
+   "copy": {
+    "title": "Pšenični klas modla za slavski kolač",
+    "body": [
+     "Pšenični klas je pšenični klas, simbol žita i berićeta. Sekačem se iz testa izreže oblik, pečatom se utisnu detalji, a gotov ukras ide na slavski kolač ili se peče kao kolačić za slavsku trpezu.",
+     "Modla se štampa po porudžbini od PLA plastike, uvek u beloj boji, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove. Traži se i kao pečat za slavski kolač, slavski sekač ili kalup za slavski kolač."
+    ],
+    "faq": [
+     {
+      "q": "Kako se koristi za slavski kolač?",
+      "a": "Testo se razvalja, sekač se utisne i izvadi oblik, pa se pečatom utisnu detalji. Ukras se stavlja na kolač pre pečenja ili se peče zasebno. Pre upotrebe sekač i pečat lagano pobrašniti da se testo ne lepi."
+     },
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlice?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "hrastov-list-modla-za-slavski-kolac",
+   "name": "Hrastov list – modla za slavski kolač",
+   "category": "modlice",
+   "price": 450,
+   "compareAt": null,
+   "lead": "Sekač sa pečatom za slavski kolač i slavsku trpezu: hrastov list, motiv za ukrašavanje kolača. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za slavski kolač, ukrase od testa i kolačiće za slavsku trpezu. Lep poklon za prvu slavu mladog para ili za domaćicu koja sama ukrašava kolač.",
+   "dimension": "1 modlica sa pečatom",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "slava",
+   "pieces": 1,
+   "author": "",
+   "images": [
+    {
+     "src": "/images/products/hrastov-list-modla-za-slavski-kolac/1.webp",
+     "alt": "hrastov list modla za slavski kolač – Hrastov list – modla za slavski kolač, bela 3D štampana modla, Lumora"
+    },
+    {
+     "src": "/images/products/hrastov-list-modla-za-slavski-kolac/2.webp",
+     "alt": "Hrastov list – modla za slavski kolač na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Hrastov list modla za slavski kolač | Lumora",
+   "seoDescription": "Hrastov list modla za slavski kolač: sekač sa pečatom, bela 3D štampana modla. 450 RSD, pouzeće, dostava po Srbiji.",
+   "keywords": [
+    "hrastov list modla za slavski kolač",
+    "hrastov list za kolač",
+    "slavski sekač hrastov list",
+    "modle za slavski kolač",
+    "pečat za slavski kolač",
+    "slavski sekači",
+    "poklon za slavu",
+    "poklon za prvu slavu"
+   ],
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-10",
+   "copy": {
+    "title": "Hrastov list modla za slavski kolač",
+    "body": [
+     "Hrastov list je hrastov list, motiv za ukrašavanje kolača. Sekačem se iz testa izreže oblik, pečatom se utisnu detalji, a gotov ukras ide na slavski kolač ili se peče kao kolačić za slavsku trpezu.",
+     "Modla se štampa po porudžbini od PLA plastike, uvek u beloj boji, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove. Traži se i kao pečat za slavski kolač, slavski sekač ili kalup za slavski kolač."
+    ],
+    "faq": [
+     {
+      "q": "Kako se koristi za slavski kolač?",
+      "a": "Testo se razvalja, sekač se utisne i izvadi oblik, pa se pečatom utisnu detalji. Ukras se stavlja na kolač pre pečenja ili se peče zasebno. Pre upotrebe sekač i pečat lagano pobrašniti da se testo ne lepi."
+     },
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlice?",
+      "a": "Ne, sve Lumora modlice se rade u beloj boji."
+     }
+    ]
+   },
+   "sourceHandle": ""
+  },
+  {
+   "slug": "grozdje-modla-za-slavski-kolac",
+   "name": "Grožđe – modla za slavski kolač",
+   "category": "modlice",
+   "price": 550,
+   "compareAt": null,
+   "lead": "Sekač sa pečatom za slavski kolač i slavsku trpezu: grozd grožđa, motiv za ukrašavanje slavskog kolača. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.",
+   "forWhom": "Za slavski kolač, ukrase od testa i kolačiće za slavsku trpezu. Lep poklon za prvu slavu mladog para ili za domaćicu koja sama ukrašava kolač.",
+   "dimension": "1 modlica sa pečatom",
+   "colors": [
+    "white"
+   ],
+   "collection": "modlice",
+   "theme": "slava",
+   "pieces": 1,
+   "author": "",
+   "images": [
+    {
+     "src": "/images/products/grozdje-modla-za-slavski-kolac/1.webp",
+     "alt": "grožđe modla za slavski kolač – Grožđe – modla za slavski kolač, bela 3D štampana modla, Lumora"
+    },
+    {
+     "src": "/images/products/grozdje-modla-za-slavski-kolac/2.webp",
+     "alt": "Grožđe – modla za slavski kolač na drvenom stolu sa brašnom, pogled odozgo"
+    }
+   ],
+   "seoTitle": "Grožđe modla za slavski kolač sa pečatom | Lumora",
+   "seoDescription": "Grožđe modla za slavski kolač: sekač sa pečatom, bela 3D štampana modla. 550 RSD, pouzeće, dostava po Srbiji.",
+   "keywords": [
+    "grožđe modla za slavski kolač",
+    "grozd za slavski kolač",
+    "slavski sekač grožđe",
+    "modle za slavski kolač",
+    "pečat za slavski kolač",
+    "slavski sekači",
+    "poklon za slavu",
+    "poklon za prvu slavu"
+   ],
+   "featured": false,
+   "bestseller": false,
+   "addedAt": "2026-12-10",
+   "copy": {
+    "title": "Grožđe modla za slavski kolač sa pečatom",
+    "body": [
+     "Grožđe je grozd grožđa, motiv za ukrašavanje slavskog kolača. Sekačem se iz testa izreže oblik, pečatom se utisnu detalji, a gotov ukras ide na slavski kolač ili se peče kao kolačić za slavsku trpezu.",
+     "Modla se štampa po porudžbini od PLA plastike, uvek u beloj boji, pa se na površini vide fine linije štampe. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove. Traži se i kao pečat za slavski kolač, slavski sekač ili kalup za slavski kolač."
+    ],
+    "faq": [
+     {
+      "q": "Kako se koristi za slavski kolač?",
+      "a": "Testo se razvalja, sekač se utisne i izvadi oblik, pa se pečatom utisnu detalji. Ukras se stavlja na kolač pre pečenja ili se peče zasebno. Pre upotrebe sekač i pečat lagano pobrašniti da se testo ne lepi."
+     },
+     {
+      "q": "Kako se peru modlice?",
+      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše."
+     },
+     {
+      "q": "Mogu li da izaberem boju modlice?",
       "a": "Ne, sve Lumora modlice se rade u beloj boji."
      }
     ]

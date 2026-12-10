@@ -90,6 +90,7 @@ export const MODLICE_NAV = [
   { label: "Crtani i igre", href: "/modlice/#crtani" },
   { label: "Božić", href: "/modlice/#bozic" },
   { label: "Cveće", href: "/modlice/#cvece" },
+  { label: "Slava", href: "/modlice/#slava" },
   { label: "Uskoro", href: "/modlice/#uskoro" },
 ] as const;
 

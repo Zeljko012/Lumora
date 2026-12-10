@@ -1,5 +1,5 @@
 {
- "version": 78065871,
+ "version": 204445578,
  "products": [
   {
    "slug": "arch-vaza",
@@ -2863,6 +2863,201 @@
     }
    ],
    "image": "images/products/minecraft-modlica/1.webp"
+  },
+  {
+   "slug": "pravoslavni-krst-modla-za-slavski-kolac",
+   "name": "Pravoslavni krst I – modla za slavski kolač",
+   "category": "modlice",
+   "price": 550,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/pravoslavni-krst-modla-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "pravoslavni-krst-2-modla-za-slavski-kolac",
+   "name": "Pravoslavni krst II – modla za slavski kolač",
+   "category": "modlice",
+   "price": 550,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/pravoslavni-krst-2-modla-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "golub-modla-za-slavski-kolac",
+   "name": "Golub sa grančicom – modla za slavski kolač",
+   "category": "modlice",
+   "price": 550,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/golub-modla-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "burence-modla-za-slavski-kolac",
+   "name": "Burence – modla za slavski kolač",
+   "category": "modlice",
+   "price": 450,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/burence-modla-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "klas-modla-za-slavski-kolac",
+   "name": "Klas – modla za slavski kolač",
+   "category": "modlice",
+   "price": 450,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/klas-modla-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "snop-psenice-modla-za-slavski-kolac",
+   "name": "Snop pšenice – modla za slavski kolač",
+   "category": "modlice",
+   "price": 550,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/snop-psenice-modla-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "zir-modla-za-slavski-kolac",
+   "name": "Žir – modla za slavski kolač",
+   "category": "modlice",
+   "price": 450,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/zir-modla-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "krst-sa-pupoljcima-modla-za-slavski-kolac",
+   "name": "Krst sa pupoljcima – modla za slavski kolač",
+   "category": "modlice",
+   "price": 550,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/krst-sa-pupoljcima-modla-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "pletenica-bordura-modla-za-slavski-kolac",
+   "name": "Pletenica (bordura) – modla za slavski kolač",
+   "category": "modlice",
+   "price": 450,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/pletenica-bordura-modla-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "plocica-srecna-slava-pecat-za-slavski-kolac",
+   "name": "Pločica „Srećna slava“ – pečat za slavski kolač",
+   "category": "modlice",
+   "price": 800,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/plocica-srecna-slava-pecat-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "otvorena-knjiga-sa-krstom-modla-za-slavski-kolac",
+   "name": "Otvorena knjiga sa krstom – modla za slavski kolač",
+   "category": "modlice",
+   "price": 700,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/otvorena-knjiga-sa-krstom-modla-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "list-modla-za-slavski-kolac",
+   "name": "List – modla za slavski kolač",
+   "category": "modlice",
+   "price": 450,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/list-modla-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "psenicni-klas-modla-za-slavski-kolac",
+   "name": "Pšenični klas – modla za slavski kolač",
+   "category": "modlice",
+   "price": 450,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/psenicni-klas-modla-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "hrastov-list-modla-za-slavski-kolac",
+   "name": "Hrastov list – modla za slavski kolač",
+   "category": "modlice",
+   "price": 450,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/hrastov-list-modla-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "grozdje-modla-za-slavski-kolac",
+   "name": "Grožđe – modla za slavski kolač",
+   "category": "modlice",
+   "price": 550,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/grozdje-modla-za-slavski-kolac/1.webp"
   }
  ]
 }

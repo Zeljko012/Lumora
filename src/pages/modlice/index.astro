@@ -45,7 +45,7 @@ const faqs = [
 
 <Base
   title="Modlice za kolače i kekse – bele 3D štampane"
-  description={`${items.length} belih 3D štampanih modlica za kolače i kekse: Miki Maus, Spajdermen, Pokemon, Božić, cveće, farma. Od ${money(minP)}, pouzeće, dostava po Srbiji.`}
+  description={`${items.length} belih 3D štampanih modlica za kolače i kekse: Miki Maus, Spajdermen, Pokemon, Božić, cveće, farma i slavske modle. Od ${money(minP)}, pouzeće, dostava po Srbiji.`}
   jsonLd={[itemListLd]}
   section="modlice"
 >
@@ -57,7 +57,7 @@ const faqs = [
         <p class="eyebrow">Lumora Modlice · štampano u Srbiji</p>
         <h1>Modlice za kolače koje deca pamte</h1>
         <p class="mhero__lead">
-          Bele 3D štampane modlice za testo, plastelin i keramičku glinu: omiljeni junaci, praznični motivi i cveće.
+          Bele 3D štampane modlice za testo, plastelin i keramičku glinu: omiljeni junaci, praznični motivi, cveće i modle za slavski kolač.
           Svaki set se štampa po porudžbini.
         </p>
         <div class="mhero__cta">
@@ -84,7 +84,13 @@ const faqs = [
         <a class="mcol mcol--on" href="#svi">
           <span class="mcol__tag">Dostupno</span>
           <h3>Sekači za kolače</h3>
-          <p>{items.length} modlica: crtani junaci, Božić, cveće, farma i osnovni oblici.</p>
+          <p>{items.length - themeCount.slava} modlica: crtani junaci, Božić, cveće, farma i osnovni oblici.</p>
+          <span class="mcol__go">Pogledaj →</span>
+        </a>
+        <a class="mcol mcol--on" href="#slava">
+          <span class="mcol__tag">Novo</span>
+          <h3>Slavski sekači</h3>
+          <p>{themeCount.slava} modli za slavski kolač: krst, golub, klas, grožđe i pečat „Srećna slava“.</p>
           <span class="mcol__go">Pogledaj →</span>
         </a>
         <div class="mcol mcol--soon" id="uskoro">
@@ -163,6 +169,10 @@ const faqs = [
         Za dečji rođendan izaberi <a href="#crtani">modlice sa likovima</a>: Miki Maus, Spajdermen, Pokemon, Sunđer Bob, Hari Poter,
         Patrolne šape, Minecraft i drugi. Za praznike su <a href="#bozic">božićne modlice za kekse</a> i novogodišnji motivi,
         a za proleće, krštenja i venčanja <a href="#cvece">modlice za cveće</a>. Isti oblici rade i sa plastelinom i keramičkom glinom.
+      </p>
+      <p>
+        Za slavu su tu <a href="#slava">modle za slavski kolač</a>: pravoslavni krst, golub sa grančicom, klas i snop pšenice, žir, hrastov list,
+        grožđe, burence, pletenica i pečat „Srećna slava“. Svaki je sekač sa pečatom za utiskivanje detalja u testo, pa je i lep poklon za prvu slavu mladog para.
       </p>
     </section>
 
@@ -261,7 +271,7 @@ const faqs = [
 
   .mcols {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
     gap: 1rem;
   }
   .mcol {
