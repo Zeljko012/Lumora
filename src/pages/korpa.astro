@@ -24,9 +24,17 @@ import { withBase } from "../lib/url";
           <span>Međuzbir</span>
           <span class="price" data-subtotal></span>
         </div>
+        <div class="summary__row summary__promo" data-promo-row style="display:none">
+          <span>2+1 na modlice</span>
+          <span class="price" data-promo-amount></span>
+        </div>
         <div class="summary__row summary__ship" data-ship-row>
           <span>Dostava</span>
           <span data-ship></span>
+        </div>
+        <div class="summary__row summary__total" data-total-row style="display:none">
+          <span>Ukupno</span>
+          <span class="price" data-total></span>
         </div>
         <p class="summary__hint" data-ship-hint></p>
         <a href={withBase("/kasa")} class="btn btn--block btn--lg">Nastavi na porudžbinu</a>
@@ -201,6 +209,13 @@ import { withBase } from "../lib/url";
     justify-content: space-between;
     font-size: 0.95rem;
   }
+  .summary__promo {
+    color: var(--accent);
+  }
+  .summary__total {
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
   .summary__hint {
     font-size: 0.8rem;
     color: var(--ink-soft);
@@ -232,7 +247,7 @@ import { withBase } from "../lib/url";
 </style>
 
 <script>
-  import { getCart, setQty, removeItem, cartSubtotal, onCartChange, type CartItem } from "../lib/cart";
+  import { getCart, setQty, removeItem, cartSubtotal, cartDiscount, onCartChange, type CartItem } from "../lib/cart";
   import { money, amount, lineHtml } from "../lib/format";
   import { shippingFor, shipLeftText } from "../lib/shipping";
   import { SITE } from "../data/site";
@@ -244,6 +259,10 @@ import { withBase } from "../lib/url";
   const tpl = document.querySelector<HTMLTemplateElement>("[data-row-tpl]")!;
   const subtotalEl = document.querySelector<HTMLElement>("[data-subtotal]")!;
   const shipEl = document.querySelector<HTMLElement>("[data-ship]")!;
+  const promoRow = document.querySelector<HTMLElement>("[data-promo-row]")!;
+  const promoAmt = document.querySelector<HTMLElement>("[data-promo-amount]")!;
+  const totalRow = document.querySelector<HTMLElement>("[data-total-row]")!;
+  const totalEl = document.querySelector<HTMLElement>("[data-total]")!;
   const shipHint = document.querySelector<HTMLElement>("[data-ship-hint]")!;
 
   function render(items: CartItem[]) {
@@ -271,6 +290,10 @@ import { withBase } from "../lib/url";
 
     const sub = cartSubtotal();
     subtotalEl.textContent = money(sub);
+    const disc = cartDiscount();
+    promoRow.style.display = totalRow.style.display = disc > 0 ? "flex" : "none";
+    promoAmt.textContent = `−${money(disc)}`;
+    totalEl.textContent = money(sub - disc);
     const ship = shippingFor(items);
     if (ship.free) {
       shipEl.textContent = "Besplatno";

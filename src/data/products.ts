@@ -58,6 +58,8 @@ export interface Product {
   collection?: string;
   /** autor originalnog dizajna (modlice): prikazuje se pri dnu stranice, svi dizajni su vlasništvo autora */
   author?: string;
+  /** do kada se proizvod prodaje (ISO sa zonom); posle toga ga sajt sam sakriva, a izlazi i iz Meta kataloga pri sledećem objavljivanju */
+  availableUntil?: string;
   /** true = zaštićen lik: nikad u reklamama (izbačen iz Meta kataloga i iz događaja piksela) */
   noAds?: boolean;
   /** Originalni Shopify handle — samo za referencu */

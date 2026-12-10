@@ -44,6 +44,14 @@ import { withBase } from "../lib/url";
       <span>Međuzbir</span>
       <span class="price" data-cart-subtotal></span>
     </div>
+    <div class="cd-subtotal cd-promo" data-cart-promo style="display:none">
+      <span>2+1 na modlice</span>
+      <span class="price" data-cart-promo-amount></span>
+    </div>
+    <div class="cd-subtotal cd-total" data-cart-total-row style="display:none">
+      <span>Ukupno</span>
+      <span class="price" data-cart-total></span>
+    </div>
     <p class="cd-note"><span data-cart-ship-note>Dostava se plaća kuriru pri preuzimanju.</span> {SITE.paymentNote}</p>
     <a href={withBase("/kasa")} class="btn btn--block btn--lg">Nastavi na porudžbinu</a>
     <a href={withBase("/korpa")} class="cd-viewcart">Prikaži celu korpu</a>
@@ -260,6 +268,13 @@ import { withBase } from "../lib/url";
     justify-content: space-between;
     font-size: 1.05rem;
   }
+  .cd-promo {
+    font-size: 0.95rem;
+    color: var(--accent);
+  }
+  .cd-total {
+    font-weight: 700;
+  }
   .cd-note {
     font-size: 0.76rem;
     color: var(--ink-soft);
@@ -280,6 +295,7 @@ import { withBase } from "../lib/url";
     removeItem,
     cartCount,
     cartSubtotal,
+    cartDiscount,
     onCartChange,
     type CartItem,
   } from "../lib/cart";
@@ -299,6 +315,10 @@ import { withBase } from "../lib/url";
   const shipFill = document.querySelector<HTMLElement>("[data-cart-ship-fill]")!;
   const shipText = document.querySelector<HTMLElement>("[data-cart-ship-text]")!;
   const shipNote = document.querySelector<HTMLElement>("[data-cart-ship-note]");
+  const promoRow = document.querySelector<HTMLElement>("[data-cart-promo]")!;
+  const promoAmt = document.querySelector<HTMLElement>("[data-cart-promo-amount]")!;
+  const totalRow = document.querySelector<HTMLElement>("[data-cart-total-row]")!;
+  const totalEl = document.querySelector<HTMLElement>("[data-cart-total]")!;
 
   let lastFocus: HTMLElement | null = null;
 
@@ -381,6 +401,10 @@ import { withBase } from "../lib/url";
 
     const sub = cartSubtotal();
     subtotalEl.textContent = money(sub);
+    const disc = cartDiscount();
+    promoRow.style.display = totalRow.style.display = disc > 0 ? "flex" : "none";
+    promoAmt.textContent = `−${money(disc)}`;
+    totalEl.textContent = money(sub - disc);
 
     const ship = shippingFor(items);
     shipFill.style.transform = `scaleX(${ship.pct})`;

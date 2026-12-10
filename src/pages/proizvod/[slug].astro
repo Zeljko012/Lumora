@@ -15,6 +15,7 @@ import {
 import { PRODUCT_COPY, CATEGORY_FAQ, CATEGORY_USE } from "../../data/product-copy";
 import { money, discountPct } from "../../lib/format";
 import { withBase } from "../../lib/url";
+import { PROMO, promoEligible } from "../../lib/promo";
 
 export function getStaticPaths() {
   return PRODUCTS.map((p) => ({ params: { slug: p.slug } }));
@@ -190,6 +191,14 @@ const gallery = p.images.map((im) => ({
           <span class="sale-note__t" data-sale-countdown></span>
         </p>
 
+        {
+          promoEligible(p.slug, p.price) && (
+            <p class="promo-note promo-only">
+              <b>2+1 na modlice:</b> na svake 3 modlice do 900 RSD, najjeftinija je besplatna ({PROMO.untilText}). Popust se vidi u korpi.
+            </p>
+          )
+        }
+
         <p class="info__lead">{p.lead}</p>
 
         {
@@ -214,6 +223,7 @@ const gallery = p.images.map((im) => ({
         <form
           class="buy"
           data-buy
+          data-until={p.availableUntil}
           data-slug={p.slug}
           data-name={p.name}
           data-price={p.price}
@@ -301,6 +311,13 @@ const gallery = p.images.map((im) => ({
           </div>
           <p class="buy__sale on-sale">⏳ {SALE.name} −{SALE.percent}%: akcija traje {SALE.untilText}. Poruči na vreme.</p>
         </form>
+        {
+          p.availableUntil && (
+            <p class="promo-note" data-expired={p.availableUntil} hidden>
+              Ovaj paket više nije u prodaji. <a href={withBase("/novogodisnja-ponuda")}>Pogledaj novogodišnju ponudu →</a>
+            </p>
+          )
+        }
 
         <ul class="usp">
           {modl ? (
@@ -816,6 +833,17 @@ const gallery = p.images.map((im) => ({
     margin: 0.6rem 0 0;
     font-size: 0.85rem;
     color: var(--ink-soft);
+  }
+  .promo-note {
+    margin: 0.2rem 0 0.9rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px dashed var(--accent);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  .promo-note b {
+    color: var(--accent);
   }
   .sale-note {
     margin: 0.2rem 0 0.9rem;

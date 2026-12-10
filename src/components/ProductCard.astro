@@ -4,6 +4,7 @@ import { PRODUCT_COLORS, colorLabel } from "../data/site";
 import { money, discountPct } from "../lib/format";
 import { withBase } from "../lib/url";
 import { SALE } from "../lib/sale";
+import { promoEligible } from "../lib/promo";
 import Price from "./Price.astro";
 
 interface Props {
@@ -20,14 +21,16 @@ const off = discountPct(p.price, p.compareAt);
 const defaultColor = p.colors[0] ?? "white";
 const swatches = PRODUCT_COLORS.filter((c) => p.colors.includes(c.key));
 // setovi i trojke: boja se bira za svaki komad na stranici proizvoda, pa nema brzog dodavanja
+const inPromo = promoEligible(p.slug, p.price);
 const needsColors = (p.options?.[0]?.pieces ?? 1) > 1;
 ---
 
-<article class="pc">
+<article class="pc" data-until={p.availableUntil}>
   <div class="pc__frame">
     <a class="pc__media" href={href}>
       {off && (p.setItems ? <span class="pill pill--sale pc__badge off-sale">Uštedi {money(p.compareAt! - p.price)}</span> : <span class="pill pill--sale pc__badge">−{off}%</span>)}
       <span class="pill pill--sale pc__badge on-sale">−{SALE.percent}%</span>
+      {inPromo && <span class="pill pill--sale pc__promo promo-only" title="Na svake 3 modlice do 900 RSD, najjeftinija je besplatna">2+1</span>}
       <img
         src={imgSrc}
         alt={img?.alt ?? p.name}
@@ -102,6 +105,12 @@ const needsColors = (p.options?.[0]?.pieces ?? 1) > 1;
   }
   .pc__frame:hover img {
     transform: scale(1.04);
+  }
+  .pc__promo {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    z-index: 2;
   }
   .pc__badge {
     position: absolute;

@@ -2,13 +2,13 @@
 // Dostava je besplatna ako važi bilo šta od ovoga:
 //  - ukupan iznos korpe ≥ 6.000 RSD (u akciji niži prag, v. sale.ts), ili
 //  - zbir samo modlica u korpi ≥ 3.000 RSD (SITE.freeShippingThresholdModlice).
+// Iznosi su posle popusta 2+1 (promo.ts), tj. ono što kupac stvarno plaća.
 import { SITE } from "../data/site";
-import slugs from "../data/modlice-slugs.json";
 import { freeThreshold } from "./sale";
+import { isModlica } from "./modliceSlugs";
+import { promoDiscount } from "./promo";
 
-const MODLICE = new Set<string>(slugs);
-
-export const isModlica = (slug: string): boolean => MODLICE.has(slug);
+export { isModlica };
 
 export interface ShipLine {
   slug: string;
@@ -38,6 +38,10 @@ export function shippingFor(lines: ShipLine[]): ShipStatus {
       hasMod = true;
     }
   }
+  // popust 2+1 se odnosi na modlice, pa se oduzima i od ukupnog zbira i od zbira modlica
+  const disc = promoDiscount(lines);
+  total -= disc;
+  mod -= disc;
   const thrAll = freeThreshold(SITE.freeShippingThreshold);
   const thrMod = SITE.freeShippingThresholdModlice;
   const leftAll = Math.max(0, thrAll - total);

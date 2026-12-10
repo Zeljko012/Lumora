@@ -34,7 +34,7 @@ export const GET: APIRoute = () => {
     "custom_label_0",
   ];
   // modlice sa zaštićenim likovima (noAds) ne idu u katalog, pa ni u reklame
-  const rows = PRODUCTS.filter((p) => !p.noAds).map((p) => {
+  const rows = PRODUCTS.filter((p) => !p.noAds && !(p.availableUntil && Date.parse(p.availableUntil) < Date.now())).map((p) => {
     const copy = PRODUCT_COPY[p.slug];
     const img = (n: number) => `${SITE.url}/images/meta/${p.slug}-${n}.jpg`;
     const extra = [2, 3].filter((n) => p.images.length >= n).map(img).join(",");

@@ -5,6 +5,7 @@
 
 <script>
   import { SALE } from "../lib/sale";
+  import { inPromoWindow } from "../lib/promo";
 
   const root = document.documentElement;
   const pad = (n: number) => String(n).padStart(2, "0");
@@ -26,6 +27,21 @@
       // korpa i cene se preračunavaju
       window.dispatchEvent(new CustomEvent("lumora:cart"));
     }
+    // akcija 2+1 na modlice: html[data-promo] (oznake "2+1" i popust u korpi)
+    const promo = inPromoWindow(now);
+    if ((root.dataset.promo === "on") !== promo) {
+      root.dataset.promo = promo ? "on" : "off";
+      window.dispatchEvent(new CustomEvent("lumora:cart"));
+    }
+    // proizvodi sa rokom (availableUntil): posle roka se kartica i dugme za kupovinu sakrivaju
+    document.querySelectorAll<HTMLElement>("[data-until]").forEach((el) => {
+      const over = now > Date.parse(el.dataset.until || "") ;
+      el.style.display = over ? "none" : "";
+    });
+    document.querySelectorAll<HTMLElement>("[data-expired]").forEach((el) => {
+      const over = now > Date.parse(el.dataset.expired || "");
+      el.hidden = !over;
+    });
     const left = Math.max(0, SALE.endsAt - now);
     const s = Math.floor(left / 1000);
     const d = Math.floor(s / 86400);

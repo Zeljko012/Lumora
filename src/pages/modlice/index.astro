@@ -11,6 +11,7 @@ import { money } from "../../lib/format";
 import { withBase } from "../../lib/url";
 
 const items = PRODUCTS.filter(isModlice);
+const pkg = PRODUCTS.find((p) => p.slug === "paket-bozicni-sto");
 const minP = Math.min(...items.map((p) => p.price));
 const themeCount = Object.fromEntries(
   Object.keys(MODLICE_THEMES).map((k) => [k, items.filter((p) => MODLICE_THEME_OF[p.slug] === k).length]),
@@ -66,6 +67,7 @@ const faqs = [
           <a href={withBase("/")} class="btn btn--ghost btn--lg">Dekoracija za dom</a>
         </div>
         <p class="mhero__note">Besplatna dostava za modlice od {money(SITE.freeShippingThresholdModlice)} · izrada {SITE.deliveryTime}</p>
+        <p class="mhero__promo promo-only"><b>2+1</b> na modlice do 900 RSD · do 20.12.</p>
       </div>
       <div class="mhero__art" aria-hidden="true">
         {hero.map((p, i) => <img src={withBase(p.images[0].src)} alt="" class={`mhero__img mhero__img--${i}`} width="300" height="375" loading={i === 0 ? "eager" : "lazy"} />)}
@@ -106,6 +108,18 @@ const faqs = [
         </div>
       </div>
     </section>
+
+    {
+      pkg && (
+        <section class="section mpkg" data-until={pkg.availableUntil} aria-labelledby="paket">
+          <div class="section-head"><h2 id="paket">Božićni paket: modlice i svećnjak</h2></div>
+          <p class="mpkg__lead">Božićne modlice set i svećnjak Irvas i Jelka sa LED svećicom za {money(pkg.price)} umesto {money(pkg.compareAt ?? pkg.price)}. Važi do 28.12.</p>
+          <div class="product-grid">
+            <ProductCard product={pkg} />
+          </div>
+        </section>
+      )
+    }
 
     <section class="section" id="svi" aria-labelledby="sve-modlice">
       <div class="section-head"><h2 id="sve-modlice">Sve modlice</h2></div>
@@ -208,6 +222,17 @@ const faqs = [
     flex-wrap: wrap;
     gap: 0.7rem;
     margin-top: 1.5rem;
+  }
+  .mpkg__lead {
+    margin: 0 0 1rem;
+    color: var(--ink-soft);
+  }
+  .mhero__promo {
+    margin: 0.5rem 0 0;
+    font-size: 0.92rem;
+  }
+  .mhero__promo b {
+    color: var(--accent);
   }
   .mhero__note {
     margin-top: 1rem;

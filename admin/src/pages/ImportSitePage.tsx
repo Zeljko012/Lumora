@@ -189,9 +189,15 @@ export default function ImportSitePage() {
                 <span>Dostava</span>
                 <span>{payload.shippingFree ? 'Besplatna (plaćaš ti)' : 'Plaća kupac kuriru'}</span>
               </div>
+              {payload.discount ? (
+                <div className="row">
+                  <span>Popust 2+1 na modlice</span>
+                  <span>−{money(payload.discount)}</span>
+                </div>
+              ) : null}
               <div className="row big">
                 <span>Otkupnina</span>
-                <span>{money(payload.subtotal)}</span>
+                <span>{money(payload.subtotal - (payload.discount ?? 0))}</span>
               </div>
             </div>
           </div>

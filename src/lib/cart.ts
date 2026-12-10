@@ -18,6 +18,7 @@ export interface CartItem {
 
 import { px } from "./pixel";
 import { effPrice } from "./sale";
+import { promoDiscount } from "./promo";
 
 export type CartInput = Omit<CartItem, "key" | "qty">;
 
@@ -88,6 +89,16 @@ export function cartCount(): number {
 
 export function cartSubtotal(): number {
   return view(read()).reduce((s, i) => s + i.price * i.qty, 0);
+}
+
+/** Popust 2+1 na modlice (0 kad akcija ne traje ili nema dovoljno modlica). */
+export function cartDiscount(): number {
+  return promoDiscount(view(read()));
+}
+
+/** Iznos koji kupac plaća: međuzbir minus popust. */
+export function cartTotal(): number {
+  return cartSubtotal() - cartDiscount();
 }
 
 export function addItem(input: CartInput, qty = 1): CartItem[] {

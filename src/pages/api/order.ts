@@ -6,6 +6,7 @@ import { SITE } from "../../data/site";
 import { PRODUCTS } from "../../data/products";
 import { SALE, inSaleWindow, salePrice } from "../../lib/sale";
 import { shippingFor } from "../../lib/shipping";
+import { PROMO, promoDiscount } from "../../lib/promo";
 import { checkField, CHECKOUT_FIELDS } from "../../lib/checkout";
 import { sbInsert, sbRpc, supabaseConfigured, upsertContact } from "../../lib/supabase";
 import { sendPush } from "../../lib/push";
@@ -36,7 +37,7 @@ interface OrderPayload {
   /** kupac je pristao na obaveštenja o akcijama i novim modelima */
   marketing?: boolean;
   items: OrderItem[];
-  totals: { subtotal: number; shippingFree: boolean; total: number };
+  totals: { subtotal: number; discount?: number; shippingFree: boolean; total: number };
   currency: string;
   pageUrl?: string;
   /** ID korpe u pregledaču: otkazuje zakazane podsetnike za napuštenu korpu */
@@ -111,7 +112,9 @@ function fixPrices(b: OrderPayload): void {
   const subtotal = b.items.reduce((s, i) => s + i.lineTotal, 0);
   // isto pravilo kao u pregledaču (src/lib/shipping.ts): ceo iznos ≥ prag, ili zbir modlica ≥ prag za modlice
   const shippingFree = shippingFor(b.items.map((i) => ({ slug: i.slug, price: i.price, qty: i.qty }))).free;
-  b.totals = { subtotal, shippingFree, total: subtotal };
+  // akcija 2+1 na modlice (src/lib/promo.ts): popust se uvek računa na serveru
+  const discount = promoDiscount(b.items.map((i) => ({ slug: i.slug, price: i.price, qty: i.qty })));
+  b.totals = { subtotal, ...(discount > 0 ? { discount } : {}), shippingFree, total: subtotal - discount };
 }
 
 const BORDER = "#e3dccb";
@@ -146,6 +149,7 @@ function totalsBlock(t: OrderPayload["totals"]): string {
   };
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin-top:8px">
       ${row("Međuzbir", money(t.subtotal))}
+      ${t.discount ? row(PROMO.label, "−" + money(t.discount)) : ""}
       ${row("Dostava", t.shippingFree ? "Besplatno" : "Po ceni kurirske službe")}
       ${row("Ukupno", money(t.total), true)}
     </table>`;
@@ -170,6 +174,7 @@ function buildSitePayload(id: string, body: OrderPayload, number: number | null)
     },
     items: body.items.map((i) => ({ slug: i.slug, name: i.name, color: i.color, qty: i.qty, price: i.price })),
     subtotal: body.totals.subtotal,
+    ...(body.totals.discount ? { discount: body.totals.discount } : {}),
     shippingFree: !!body.totals.shippingFree,
     total: body.totals.total,
     marketing: body.marketing === true,
@@ -338,7 +343,7 @@ export const POST: APIRoute = async ({ request }) => {
     body.items
       .map((i) => `- ${i.name} / ${i.color} x${i.qty} = ${money(i.lineTotal)}`)
       .join("\n") +
-    `\n\nMeđuzbir: ${money(body.totals.subtotal)}\nDostava: ${
+    `\n\nMeđuzbir: ${money(body.totals.subtotal)}\n${body.totals.discount ? `${PROMO.label}: −${money(body.totals.discount)}\n` : ""}Dostava: ${
       body.totals.shippingFree ? "Besplatno" : "Po ceni kurirske službe"
     }\nUkupno: ${money(body.totals.total)}\n\n` +
     `${c.firstName} ${c.lastName}\n${c.address}\n${c.zip} ${c.city}\nTel: ${c.phone}\nEmail: ${c.email}\n` +
@@ -359,6 +364,7 @@ export const POST: APIRoute = async ({ request }) => {
   const customerText =
     `Hvala na porudžbini, ${c.firstName}!\n\nBroj porudžbine: ${label}\n\n` +
     body.items.map((i) => `- ${i.name} / ${i.color} x${i.qty} = ${money(i.lineTotal)}`).join("\n") +
+    (body.totals.discount ? `\n\n${PROMO.label}: −${money(body.totals.discount)}` : "") +
     `\n\nUkupno: ${money(body.totals.total)}\nPlaćanje: pouzećem\nDostava: ${SITE.deliveryTime}\n\nLumora`;
 
   try {

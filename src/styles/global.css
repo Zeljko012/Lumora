@@ -427,6 +427,11 @@ p {
   }
 }
 
+/* ---------- akcija 2+1 na modlice: prekidač je html[data-promo="on"], v. src/lib/promo.ts i SaleKit ---------- */
+html:not([data-promo="on"]) .promo-only {
+  display: none !important;
+}
+
 /* ---------- akcija (Crni petak): prekidač je html[data-sale="on"], v. src/lib/sale.ts i SaleKit ---------- */
 html:not([data-sale="on"]) .on-sale {
   display: none !important;

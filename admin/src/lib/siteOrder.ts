@@ -81,7 +81,7 @@ export async function importSiteOrder(p: SiteOrderPayload): Promise<Order> {
     shippingPayer: p.shippingFree ? 'posiljalac' : 'primalac',
     shippingPrice: courier?.price ?? 0,
     paymentMethod: 'pouzece',
-    discount: 0,
+    discount: p.discount ?? 0,
     status: 'nova',
     statusHistory: [{ status: 'nova', at: createdAt }],
     tracking: '',

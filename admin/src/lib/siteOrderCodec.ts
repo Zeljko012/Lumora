@@ -23,6 +23,8 @@ export interface SiteOrderPayload {
   }
   items: { slug: string; name: string; color: string; qty: number; price: number }[]
   subtotal: number
+  /** popust u dinarima (akcija 2+1 na modlice), ako je bilo */
+  discount?: number
   /** besplatna dostava (preko praga) — tada poštarinu plaća pošiljalac */
   shippingFree: boolean
   total: number
