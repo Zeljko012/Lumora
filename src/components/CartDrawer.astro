@@ -283,9 +283,9 @@ import { withBase } from "../lib/url";
     onCartChange,
     type CartItem,
   } from "../lib/cart";
-  import { money, toFreeShipping, amount, lineHtml } from "../lib/format";
+  import { money, amount, lineHtml } from "../lib/format";
   import { SITE } from "../data/site";
-  import { freeThreshold } from "../lib/sale";
+  import { shippingFor, shipLeftText } from "../lib/shipping";
   import { withBase } from "../lib/url";
 
   const drawer = document.querySelector<HTMLElement>("[data-cart-drawer]")!;
@@ -382,16 +382,13 @@ import { withBase } from "../lib/url";
     const sub = cartSubtotal();
     subtotalEl.textContent = money(sub);
 
-    const left = toFreeShipping(sub);
-    const pct = Math.min(1, sub / freeThreshold(SITE.freeShippingThreshold));
-    shipFill.style.transform = `scaleX(${pct})`;
-    shipText.textContent =
-      left === 0
-        ? "Ostvarili ste besplatnu dostavu 🎉"
-        : `Još ${amount(left)} ${SITE.currency} do besplatne dostave`;
+    const ship = shippingFor(items);
+    shipFill.style.transform = `scaleX(${ship.pct})`;
+    shipText.textContent = ship.free
+      ? "Ostvarili ste besplatnu dostavu 🎉"
+      : shipLeftText(ship, amount, SITE.currency);
     if (shipNote)
-      shipNote.textContent =
-        left === 0 ? "Dostava je besplatna." : "Dostava se plaća kuriru pri preuzimanju.";
+      shipNote.textContent = ship.free ? "Dostava je besplatna." : "Dostava se plaća kuriru pri preuzimanju.";
 
     updateBadges();
   }

@@ -26,7 +26,8 @@ const links = { m: withBase("/modlice"), d: withBase("/prodavnica") };
 
 <script>
   import { getCart, cartSubtotal, addItem, onCartChange } from "../lib/cart";
-  import { toFreeShipping, amount, money } from "../lib/format";
+  import { amount, money } from "../lib/format";
+  import { shippingFor } from "../lib/shipping";
   import { effPrice } from "../lib/sale";
   import { SITE } from "../data/site";
 
@@ -44,15 +45,17 @@ const links = { m: withBase("/modlice"), d: withBase("/prodavnica") };
   function fill(el: HTMLElement) {
     if (!data) return;
     const items = getCart();
-    const left = toFreeShipping(cartSubtotal());
-    if (!items.length || left === 0) {
+    const ship = shippingFor(items);
+    const left = ship.left;
+    if (!items.length || ship.free) {
       el.hidden = true;
       return;
     }
     let m = 0;
     let d = 0;
     for (const it of items) (data.secOf[it.slug] === "m" ? (m += it.price * it.qty) : (d += it.price * it.qty));
-    const target: "m" | "d" = m > d ? "d" : "m";
+    // kad fali do besplatne dostave za modlice, predlažu se modlice
+    const target: "m" | "d" = ship.rule === "modlice" ? "m" : m > d ? "d" : "m";
     const inCart = new Set(items.map((i) => i.slug));
     const pool = data.cands
       .filter((c) => c.sec === target && !inCart.has(c.slug))
@@ -71,7 +74,7 @@ const links = { m: withBase("/modlice"), d: withBase("/prodavnica") };
     h.className = "xsell__t";
     h.textContent =
       target === "m"
-        ? `Još ${amount(left)} ${SITE.currency} do besplatne dostave. Dodaj modlice za kolače:`
+        ? `Još ${amount(left)} ${SITE.currency} do besplatne dostave${ship.rule === "modlice" ? " za modlice" : ""}. Dodaj modlice za kolače:`
         : `Još ${amount(left)} ${SITE.currency} do besplatne dostave. Dopuni dekoracijom za dom:`;
     el.appendChild(h);
 

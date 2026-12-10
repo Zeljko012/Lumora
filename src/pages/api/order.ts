@@ -5,6 +5,7 @@ import { fixCase, type SiteOrderPayload } from "../../../admin/src/lib/siteOrder
 import { SITE } from "../../data/site";
 import { PRODUCTS } from "../../data/products";
 import { SALE, inSaleWindow, salePrice } from "../../lib/sale";
+import { shippingFor } from "../../lib/shipping";
 import { checkField, CHECKOUT_FIELDS } from "../../lib/checkout";
 import { sbInsert, sbRpc, supabaseConfigured, upsertContact } from "../../lib/supabase";
 import { sendPush } from "../../lib/push";
@@ -108,8 +109,9 @@ function fixPrices(b: OrderPayload): void {
     it.lineTotal = it.price * it.qty;
   }
   const subtotal = b.items.reduce((s, i) => s + i.lineTotal, 0);
-  const threshold = sale ? Math.min(SITE.freeShippingThreshold, SALE.freeShipping) : SITE.freeShippingThreshold;
-  b.totals = { subtotal, shippingFree: subtotal >= threshold, total: subtotal };
+  // isto pravilo kao u pregledaču (src/lib/shipping.ts): ceo iznos ≥ prag, ili zbir modlica ≥ prag za modlice
+  const shippingFree = shippingFor(b.items.map((i) => ({ slug: i.slug, price: i.price, qty: i.qty }))).free;
+  b.totals = { subtotal, shippingFree, total: subtotal };
 }
 
 const BORDER = "#e3dccb";

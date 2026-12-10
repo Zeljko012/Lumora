@@ -233,7 +233,8 @@ import { withBase } from "../lib/url";
 
 <script>
   import { getCart, setQty, removeItem, cartSubtotal, onCartChange, type CartItem } from "../lib/cart";
-  import { money, toFreeShipping, amount, lineHtml } from "../lib/format";
+  import { money, amount, lineHtml } from "../lib/format";
+  import { shippingFor, shipLeftText } from "../lib/shipping";
   import { SITE } from "../data/site";
   import { withBase } from "../lib/url";
 
@@ -270,13 +271,13 @@ import { withBase } from "../lib/url";
 
     const sub = cartSubtotal();
     subtotalEl.textContent = money(sub);
-    const left = toFreeShipping(sub);
-    if (left === 0) {
+    const ship = shippingFor(items);
+    if (ship.free) {
       shipEl.textContent = "Besplatno";
       shipHint.textContent = "Ostvarili ste besplatnu dostavu.";
     } else {
       shipEl.textContent = "Po ceni kurirske službe";
-      shipHint.textContent = `Još ${amount(left)} ${SITE.currency} do besplatne dostave — ispod toga se dostava naplaćuje po ceni kurirske službe.`;
+      shipHint.textContent = `${shipLeftText(ship, amount, SITE.currency)} — ispod toga se dostava naplaćuje po ceni kurirske službe.`;
     }
   }
 

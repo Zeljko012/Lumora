@@ -39,7 +39,8 @@ const faqs = [
   { q: "Da li su modlice, modle, sekači i kalupi za kekse isto?", a: "Za kućno pečenje se ovi nazivi koriste za isto: alat koji seče testo u željeni oblik. Lumora modlice su 3D štampani sekači, a mnoge dolaze sa pečatom koji utiskuje šaru u testo. Kalupi za pečenje (silikonski ili metalni) su nešto drugo." },
   { q: "Da li mogu da biram boju?", a: "Ne, sve modlice dolaze u beloj boji." },
   { q: "Koliko se čeka na modlice?", a: `Modlice se štampaju po porudžbini, izrada i slanje traju ${SITE.deliveryTime}, a pred praznike ${SITE.deliveryTimeBusy}. Plaćanje je pouzećem.` },
-  { q: "Mogu li da poručim modlice zajedno sa dekoracijom?", a: "Da, korpa je zajednička. Kad poručiš preko pragu za besplatnu dostavu, dostava je besplatna bez obzira na to iz kog odeljka su proizvodi." },
+  { q: "Mogu li da poručim modlice zajedno sa dekoracijom?", a: "Da, korpa je zajednička. Dostava je besplatna za modlice od 3.000 RSD, a za celu porudžbinu (modlice i dekoracija zajedno) preko 6.000 RSD." },
+  { q: "Kolika je poštarina za modlice?", a: "Besplatna dostava za modlice od 3.000 RSD. Za manje porudžbine dostava se naplaćuje po ceni kurirske službe i plaća se kuriru zajedno sa porudžbinom." },
 ];
 ---
 
@@ -64,7 +65,7 @@ const faqs = [
           <a href="#svi" class="btn btn--lg">Pogledaj {items.length} modlica</a>
           <a href={withBase("/")} class="btn btn--ghost btn--lg">Dekoracija za dom</a>
         </div>
-        <p class="mhero__note">Besplatna dostava preko <Threshold /> · izrada {SITE.deliveryTime}</p>
+        <p class="mhero__note">Besplatna dostava za modlice od {money(SITE.freeShippingThresholdModlice)} · izrada {SITE.deliveryTime}</p>
       </div>
       <div class="mhero__art" aria-hidden="true">
         {hero.map((p, i) => <img src={withBase(p.images[0].src)} alt="" class={`mhero__img mhero__img--${i}`} width="300" height="375" loading={i === 0 ? "eager" : "lazy"} />)}

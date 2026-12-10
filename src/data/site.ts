@@ -33,6 +33,8 @@ export const SITE = {
 
   /** Prag za besplatnu dostavu u dinarima */
   freeShippingThreshold: 6000,
+  /** Prag besplatne dostave samo za modlice (zbir modlica u korpi); za ostalo važi freeShippingThreshold */
+  freeShippingThresholdModlice: 3000,
   /**
    * Cena dostave ispod praga namerno nije definisana — dok se ne potpiše
    * ugovor sa kurirskom službom, naplaćuje se po njihovoj ceni ("Po ceni

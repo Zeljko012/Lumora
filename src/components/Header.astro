@@ -19,7 +19,9 @@ const isActive = (href: string) => !href.includes("#") && isCurrentPath(path, hr
 </div>
 <div class="shipbar off-sale">
   <div class="container">
-    Besplatna dostava za porudžbine preko {money(SITE.freeShippingThreshold)} · izrada i slanje za {SITE.deliveryTime}
+    {isModlice
+      ? <>Besplatna dostava za modlice od {money(SITE.freeShippingThresholdModlice)} · izrada i slanje za {SITE.deliveryTime}</>
+      : <>Besplatna dostava za porudžbine preko {money(SITE.freeShippingThreshold)} · izrada i slanje za {SITE.deliveryTime}</>}
   </div>
 </div>
 <div class="shipbar shipbar--sale on-sale">

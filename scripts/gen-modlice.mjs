@@ -259,6 +259,12 @@ fs.writeFileSync(
   ),
   "utf8",
 );
+// spisak svih modlica (slug) za pravilo besplatne dostave u pregledaču i na serveru
+fs.writeFileSync(
+  path.join(ROOT, "src/data/modlice-slugs.json"),
+  JSON.stringify(products.map((p) => p.slug), null, 1) + "\n",
+  "utf8",
+);
 // mala lista za Meta piksel u pregledaču (da ne učitava ceo modlice.json)
 fs.writeFileSync(
   path.join(ROOT, "src/data/no-ads.json"),

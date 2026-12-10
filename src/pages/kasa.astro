@@ -318,7 +318,8 @@ import { withBase } from "../lib/url";
 
 <script>
   import { getCart, cartSubtotal, clearCart, getCartId } from "../lib/cart";
-  import { money, toFreeShipping, amount, lineHtml } from "../lib/format";
+  import { money, amount, lineHtml } from "../lib/format";
+  import { shippingFor, shipLeftText } from "../lib/shipping";
   import { checkField, CHECKOUT_FIELDS } from "../lib/checkout";
   import { SITE } from "../data/site";
   import { withBase } from "../lib/url";
@@ -334,7 +335,7 @@ import { withBase } from "../lib/url";
 
   function computeTotals() {
     const sub = cartSubtotal();
-    const shippingFree = toFreeShipping(sub) === 0;
+    const shippingFree = shippingFor(getCart()).free;
     // Cena dostave ispod praga za besplatnu dostavu se dogovara telefonom
     // (dok se ne potpiše ugovor sa kurirskom službom), zato se ne dodaje u ukupan iznos.
     return { sub, shippingFree, total: sub };
@@ -368,11 +369,10 @@ import { withBase } from "../lib/url";
       ? "Besplatno"
       : "Po ceni kurirske službe";
     document.querySelector<HTMLElement>("[data-total]")!.textContent = money(total);
-    const left = toFreeShipping(sub);
-    document.querySelector<HTMLElement>("[data-ship-hint]")!.textContent =
-      left === 0
-        ? "Besplatna dostava ostvarena."
-        : `Još ${amount(left)} ${SITE.currency} do besplatne dostave — ispod toga se dostava naplaćuje po ceni kurirske službe.`;
+    const ship = shippingFor(items);
+    document.querySelector<HTMLElement>("[data-ship-hint]")!.textContent = ship.free
+      ? "Besplatna dostava ostvarena."
+      : `${shipLeftText(ship, amount, SITE.currency)} — ispod toga se dostava naplaćuje po ceni kurirske službe.`;
   }
 
   renderSummary();
