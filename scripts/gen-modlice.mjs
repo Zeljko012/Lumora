@@ -152,6 +152,11 @@ for (let n = 1; n <= 33; n++) {
   authors[n] = (info.match(/Autor:\s*(.*)/)?.[1] ?? "").trim();
 }
 
+// Slike ovih modlica prikazuju komade u boji (pregled slika, 11.12.2026); šalju se uvek bele, pa stranica proizvoda to kaže.
+// Kad se slika zameni belom, skini slug sa liste.
+const COLOR_IMAGE = new Set(["mickey-mouse-set-modlica", "masna-modlica-sa-pecatom", "mini-cvetici-set-modlica", "veliki-bozicni-set-modlica", "farma-set-modlica", "harry-potter-set-modlica", "spongebob-set-modlica", "zivotinje-sa-farme-set-modlica", "cvece-set-modlica-sa-pecatom", "pikachu-set-modlica", "cvetne-modlice-sa-pecatom", "spider-man-set-modlica", "paw-patrol-set-modlica", "bozicna-modlica-sa-pecatom", "bozicna-kolekcija-modlica-i-pecata", "bozicni-set-modlica-navidad", "velika-bozicna-kolekcija-modlica", "super-mario-set-modlica", "huntrix-set-modlica", "merry-christmas-modlica-sa-pecatom", "patuljak-modlica", "grinch-set-modlica", "bulls-eye-set-modlica", "tradicionalne-bozicne-modlice", "minecraft-modlica"]);
+const COLOR_NOTE = "Na slici je modlica u boji radi prikaza. Šaljemo je u beloj boji.";
+
 const products = [];
 for (const [n, slug, name0, theme, pcs, price, what, who, opt = {}] of SPEC) {
   const [newName, seoTitle, eng, ...kw] = SEO[n];
@@ -185,6 +190,7 @@ for (const [n, slug, name0, theme, pcs, price, what, who, opt = {}] of SPEC) {
     bestseller: false,
     // zaštićeni likovi: ostaju na sajtu, ali nikad u reklamama (Meta katalog, piksel)
     ...(theme === "crtani" || slug === "grinch-set-modlica" ? { noAds: true } : {}),
+    ...(COLOR_IMAGE.has(slug) ? { imageNote: COLOR_NOTE } : {}),
     addedAt: "2026-12-09",
     copy: {
       title: seoTitle,

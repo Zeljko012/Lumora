@@ -171,6 +171,7 @@ const gallery = p.images.map((im) => ({
             </div>
           )
         }
+        {p.imageNote && <p class="gallery__note">{p.imageNote}</p>}
       </div>
 
       <!-- INFO -->
@@ -506,6 +507,11 @@ const gallery = p.images.map((im) => ({
     top: 0.8rem;
     left: 0.8rem;
     z-index: 2;
+  }
+  .gallery__note {
+    margin: 0.7rem 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
   }
   .gallery__thumbs {
     display: flex;
