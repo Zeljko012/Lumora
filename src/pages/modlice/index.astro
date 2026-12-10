@@ -36,6 +36,7 @@ const itemListLd = {
 const faqs = [
   { q: "Od čega su modlice i da li je materijal biorazgradiv?", a: "Štampaju se od PLA (polilaktid) plastike, dobijene od obnovljivih sirovina poput kukuruznog skroba ili šećerne trske. PLA je biorazgradiv u industrijskim uslovima kompostiranja. Lagan je i čvrst, ali ne podnosi toplotu." },
   { q: "Kako se održavaju modlice?", a: "Peru se ručno, isključivo mlakom vodom, uz malo blagog deterdženta. Nikako se ne stavljaju u mašinu za sudove, ne prokuvavaju se i ne ostavljaju blizu toplote, jer PLA već na oko 55–60 °C omekšava." },
+  { q: "Da li su modlice, modle, sekači i kalupi za kekse isto?", a: "Za kućno pečenje se ovi nazivi koriste za isto: alat koji seče testo u željeni oblik. Lumora modlice su 3D štampani sekači, a mnoge dolaze sa pečatom koji utiskuje šaru u testo. Kalupi za pečenje (silikonski ili metalni) su nešto drugo." },
   { q: "Da li mogu da biram boju?", a: "Ne, sve modlice dolaze u beloj boji." },
   { q: "Koliko se čeka na modlice?", a: `Modlice se štampaju po porudžbini, izrada i slanje traju ${SITE.deliveryTime}, a pred praznike ${SITE.deliveryTimeBusy}. Plaćanje je pouzećem.` },
   { q: "Mogu li da poručim modlice zajedno sa dekoracijom?", a: "Da, korpa je zajednička. Kad poručiš preko pragu za besplatnu dostavu, dostava je besplatna bez obzira na to iz kog odeljka su proizvodi." },
@@ -43,8 +44,8 @@ const faqs = [
 ---
 
 <Base
-  title="Modlice za kolače – bele 3D štampane modlice"
-  description={`${items.length} belih 3D štampanih modlica (sekača) za testo, plastelin i keramičku glinu: crtani junaci, Božić, cveće, farma. Od ${money(minP)}, pouzeće, dostava po Srbiji.`}
+  title="Modlice za kolače i kekse – bele 3D štampane"
+  description={`${items.length} belih 3D štampanih modlica za kolače i kekse: Miki Maus, Spajdermen, Pokemon, Božić, cveće, farma. Od ${money(minP)}, pouzeće, dostava po Srbiji.`}
   jsonLd={[itemListLd]}
   section="modlice"
 >
@@ -149,6 +150,20 @@ const faqs = [
           </ul>
         </div>
       </div>
+    </section>
+
+    <section class="section mseo" aria-labelledby="kako-izabrati">
+      <h2 id="kako-izabrati">Modlice za kolače i kekse: kako izabrati</h2>
+      <p>
+        Modlice za kolače (u Srbiji ih zovu i modle, sekači za kolače ili kalupi za kekse) seku testo u oblik koji izabereš.
+        Lumora modlice se 3D štampaju od PLA plastike, uvek u beloj boji, i dolaze kao pojedinačne modlice ili kao setovi.
+        Mnoge imaju i pečat koji utiskuje detalje u testo, pa kolačić izgleda gotovo i pre ukrašavanja.
+      </p>
+      <p>
+        Za dečji rođendan izaberi <a href="#crtani">modlice sa likovima</a>: Miki Maus, Spajdermen, Pokemon, Sunđer Bob, Hari Poter,
+        Patrolne šape, Minecraft i drugi. Za praznike su <a href="#bozic">božićne modlice za kekse</a> i novogodišnji motivi,
+        a za proleće, krštenja i venčanja <a href="#cvece">modlice za cveće</a>. Isti oblici rade i sa plastelinom i keramičkom glinom.
+      </p>
     </section>
 
     <section class="section">
@@ -356,6 +371,15 @@ const faqs = [
     display: grid;
     gap: 0.4rem;
     font-size: 0.95rem;
+  }
+  .mseo {
+    max-width: 52rem;
+  }
+  .mseo p {
+    color: var(--ink-soft);
+  }
+  .mseo a {
+    color: var(--accent);
   }
   .mrights {
     margin: 2rem 0 0.5rem;

@@ -52,6 +52,50 @@ const SPEC = [
   [33, "minecraft-modlica", "Minecraft modlica", "crtani", 1, 700, "jedan motiv iz igre Minecraft", "mlade gejmere i tematske rođendane"],
 ];
 
+
+/**
+ * SEO (istraživanje preko Perplexity-ja, 10. 12. 2026): srpski Google (.rs) — glavna fraza "modlice za kolače",
+ * za kekse "modlice za kekse"; likove ljudi kucaju fonetski (Spajdermen, Hari Poter, Sunđer Bob, Miki Maus, Grinč),
+ * a Pokemon i Minecraft bez akcenata/prevoda. Engleski naziv ide kao sekundarna varijanta u tekst.
+ * n: [novi naziv | null, naslov (do 51 znak, bez "| Lumora"), engleski naziv ili "", ključne reči...]
+ */
+const SEO = {
+  1: [ "Miki Maus set modlica", "Miki Maus modlice za kolače i kekse – set", "Mickey Mouse", "miki maus modlice za kekse", "miki maus modlice za rođendansku tortu", "mickey mouse modlice za kolače"],
+  2: [ null, "Modlica mašna za kekse sa pečatom", "", "modlica mašna za kekse", "pečat za kekse mašna", "modlice za kolače mašna", "modlice za krštenje"],
+  3: [ null, "Mini modlice za kekse u obliku cveća – set od 15", "", "mini modlice za kekse", "modlice za cveće za kolače", "modlice za prolećne kekse"],
+  4: [ null, "Okrugle modlice za kekse – set od 5 veličina", "", "okrugle modlice za kekse", "sekači za kolače krug", "modlice za kolače set"],
+  5: [ null, "Božićne modlice za kekse – veliki set od 8", "", "modlice za božićne kekse", "božićni set modlica za kolače", "modlice za novogodišnje kekse"],
+  6: [ "Pokemon set modlica", "Pokemon modlice za kekse i tortu – set sa pečatom", "Pokémon", "pokemon modlice za kekse", "pokemon modlice za rođendansku tortu", "pokemon sekači za kolače"],
+  7: [ "Blui set modlica", "Blui (Bluey) modlice za kekse sa pečatom", "Bluey", "blui modlice za kekse", "blui modlice za rođendansku tortu", "bluey modlice za kolače"],
+  8: [ null, "Modlice za kekse farma – set od 12 motiva", "", "modlice za kekse farma", "modlice za rođendan farma", "modlice za životinje za kolače"],
+  9: [ "Hari Poter set modlica", "Hari Poter modlice za kekse i tortu – set", "Harry Potter", "hari poter modlice za kekse", "hari poter modlice za rođendansku tortu", "harry potter modlice za kolače"],
+  10: [ "Sunđer Bob set modlica", "Sunđer Bob modlice za kekse i tortu – set", "SpongeBob", "sunđer bob modlice za kekse", "sunđer bob modlice za rođendansku tortu", "spongebob modlice za kolače"],
+  11: [ null, "Modlice za kekse životinje sa farme – set od 7", "", "modlice za kekse životinje", "modlice za životinje sa farme", "modlice za rođendan farma"],
+  12: [ null, "Modlice za kekse cveće sa pečatom – set od 4", "", "modlice za cveće za kolače", "pečat za kekse cveće", "modlice za prolećne kekse"],
+  13: [ null, "Pikachu modlice za kekse – Pokemon set od 4", "Pokémon", "pikachu modlice za kekse", "pokemon modlice za kekse", "pokemon modlice za rođendansku tortu"],
+  14: [ null, "Cvetne modlice za kekse sa pečatom – set od 12", "", "cvetne modlice za kekse", "modlice za cvetne motive za tortu", "pečat za kekse cveće", "modlice za leptire i cveće"],
+  15: [ "Spajdermen set modlica", "Spajdermen modlice za kekse i tortu sa pečatom", "Spider-Man", "spajdermen modlice za kekse", "spajdermen modlice za rođendansku tortu", "spiderman modlice za kolače"],
+  16: [ "Patrolne šape set modlica", "Patrolne šape modlice za kekse i tortu – set", "Paw Patrol", "patrolne šape modlice za kekse", "patrolne šape modlice za rođendansku tortu", "paw patrol modlice za kolače"],
+  17: [ null, "Božićne modlice za kekse sa pečatom – set od 5", "", "modlice za božićne kekse", "božićne modlice sa pečatom", "modlice za novogodišnje kekse"],
+  18: [ null, "Božićna modlica za kekse sa pečatom", "", "modlica za božićne kekse", "božićna modlica sa pečatom", "modlice za novogodišnje kekse"],
+  19: [ null, "Božićne modlice i pečati za kekse – set od 5", "", "božićne modlice i pečati za kekse", "modlice za božićne kekse", "božićni set modlica za kolače"],
+  20: [ null, "Božićne modlice za kekse Navidad – set od 8", "", "božićne modlice za kekse", "božićni set modlica za kolače", "modlice za novogodišnje kekse"],
+  21: [ "Hari Poter mega set modlica", "Hari Poter modlice za kekse – mega set od 10", "Harry Potter", "hari poter modlice za kekse", "hari poter modlice za rođendansku tortu", "harry potter modlice za kolače"],
+  22: [ null, "Božićne modlice i pečati za kekse – set od 13", "", "božićne modlice i pečati za kekse", "modlice za božićne kekse", "božićni set modlica za kolače"],
+  23: [ null, "Super Mario modlice za kekse i tortu – set", "Mario", "super mario modlice za kekse", "super mario modlice za rođendansku tortu", "mario modlice za kolače"],
+  24: [ null, "Božićne modlice za kekse – set od 10 motiva", "", "modlice za božićne kekse", "božićni set modlica za kolače", "modlice za novogodišnje kekse"],
+  25: [ null, "Huntrix modlice za kekse – KPop Demon Hunters", "KPop Demon Hunters", "huntrix modlice za kekse", "kpop demon hunters modlice za kolače", "modlice za rođendan devojčice"],
+  26: [ null, "Merry Christmas modlica za kekse sa pečatom", "", "merry christmas modlica za kekse", "božićna modlica sa pečatom", "pečat za kekse božić"],
+  27: [ null, "Minecraft modlice za kekse i tortu – set od 5", "Majnkraft", "minecraft modlice za kekse", "minecraft modlice za rođendansku tortu", "modlice za rođendan dečaka"],
+  28: [ null, "Božićni patuljak modlica za kekse", "", "božićni patuljak modlica za kekse", "modlica patuljak", "modlice za novogodišnje kekse"],
+  29: [ "Grinč set modlica", "Grinč modlice za kekse i tortu – set od 8", "Grinch", "grinč modlice za kekse", "grinč modlice za rođendansku tortu", "grinch modlice za kolače"],
+  30: [ null, "Bull's Eye modlice za kekse – set od 2", "", "bull's eye modlice za kekse", "modlice za rođendan dečaka", "modlice za kolače set"],
+  31: [ null, "Pahuljica modlica za kekse sa pečatom", "", "modlica pahuljica za kekse", "pečat za kekse pahuljica", "modlice za novogodišnje kekse"],
+  32: [ null, "Tradicionalne božićne modlice za kekse – set od 7", "", "tradicionalne božićne modlice", "modlice za božićne kekse", "božićni set modlica za kolače"],
+  33: [ null, "Minecraft modlica za kekse", "Majnkraft", "minecraft modlica za kekse", "minecraft modlice za rođendansku tortu", "modlice za rođendan dečaka"],
+};
+const COMMON_KW = ["modlice za kolače", "modlice za kekse", "sekači za kolače", "modle za kolače"];
+
 const THEME_USE = {
   crtani: "Kad dete vidi svog omiljenog lika na tanjiru, pečenje postaje deo rođendana: testo se izreže u oblik, a detalji se dopune glazurom ili bojom po želji. Odlično za kolače koje deca rado ukrašavaju sama.",
   bozic: "Praznično pečenje dobija jasan oblik: testo se izreže modlicom, ispeče i ukrasi, a gotovi kolačići se slažu u kutije za poklon. Ista modlica može da se koristi svake godine.",
@@ -63,6 +107,11 @@ const THEME_LABEL = { crtani: "Crtani junaci i igre", bozic: "Božić i praznici
 
 export const CARE_SHORT = "Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove.";
 
+const seoDesc = (kw, label, price) => {
+  const d = `${kw.charAt(0).toUpperCase() + kw.slice(1)}: ${label.replace(/\s*\(.*\)/, "").toLowerCase()}. Bele 3D štampane modlice za testo i plastelin. ${price.toLocaleString("sr-RS")} RSD, pouzeće, dostava po Srbiji.`;
+  if (d.length > 158) throw new Error("opis predug: " + d);
+  return d;
+};
 const plural = (n, one, few, many) => {
   const m10 = n % 10, m100 = n % 100;
   if (m10 === 1 && m100 !== 11) return one;
@@ -78,7 +127,10 @@ for (let n = 1; n <= 33; n++) {
 }
 
 const products = [];
-for (const [n, slug, name, theme, pcs, price, what, who, opt = {}] of SPEC) {
+for (const [n, slug, name0, theme, pcs, price, what, who, opt = {}] of SPEC) {
+  const [newName, seoTitle, eng, ...kw] = SEO[n];
+  const name = newName ?? name0;
+  if (seoTitle.length > 51) throw new Error(`naslov ${n} ima ${seoTitle.length} znakova`);
   const label = opt.label ?? qty(pcs);
   const stampLine = opt.stamp ? " Uz sekač dolazi i pečat za utiskivanje detalja u testo." : "";
   const lower = (s) => s.charAt(0).toLowerCase() + s.slice(1);
@@ -97,19 +149,20 @@ for (const [n, slug, name, theme, pcs, price, what, who, opt = {}] of SPEC) {
     pieces: pcs,
     author: authors[n],
     images: [
-      { src: `/images/products/${slug}/1.webp`, alt: `${name}, bele 3D štampane modlice za kolače, Lumora` },
-      { src: `/images/products/${slug}/2.webp`, alt: `${name} na drvenom stolu sa brašnom, pogled odozgo` },
+      { src: `/images/products/${slug}/1.webp`, alt: `${kw[0]} – ${name}, bele 3D štampane modlice, Lumora` },
+      { src: `/images/products/${slug}/2.webp`, alt: `${name} za kolače i kekse na drvenom stolu sa brašnom, pogled odozgo` },
     ],
-    seoTitle: `${name} – modlice za kolače | Lumora`,
-    seoDescription: `${name}: ${label.toLowerCase()}, bele 3D štampane modlice za testo, plastelin i keramičku glinu. ${price.toLocaleString("sr-RS")} RSD, pouzeće, dostava po Srbiji.`,
+    seoTitle: `${seoTitle} | Lumora`,
+    seoDescription: seoDesc(kw[0], label, price),
+    keywords: [...kw, ...COMMON_KW],
     featured: false,
     bestseller: false,
     addedAt: "2026-12-09",
     copy: {
-      title: `${name} – bele modlice za kolače`,
+      title: seoTitle,
       body: [
         `${name} čini ${what}. ${THEME_USE[theme]} Namenjen je za ${who}.`,
-        `Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. ${CARE_SHORT}`,
+        `Modlice se štampaju po porudžbini od PLA plastike, uvek u beloj boji, sloj po sloj, pa se na površini vide fine linije štampe. ${CARE_SHORT}${eng ? ` Traži se i kao ${eng} modlice, sekači za kolače i kalupi za kekse.` : " Traže se i kao sekači za kolače, modle za kekse i kalupi za kekse."}`,
       ],
       faq: [
         { q: "Kako se peru modlice?", a: "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše." },

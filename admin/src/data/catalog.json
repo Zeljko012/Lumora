@@ -1,5 +1,5 @@
 {
- "version": 9148731,
+ "version": 78065871,
  "products": [
   {
    "slug": "arch-vaza",
@@ -2437,7 +2437,7 @@
   },
   {
    "slug": "mickey-mouse-set-modlica",
-   "name": "Mickey Mouse set modlica",
+   "name": "Miki Maus set modlica",
    "category": "modlice",
    "price": 1700,
    "colors": [
@@ -2502,7 +2502,7 @@
   },
   {
    "slug": "pokemon-set-modlica",
-   "name": "Pokémon set modlica",
+   "name": "Pokemon set modlica",
    "category": "modlice",
    "price": 2100,
    "colors": [
@@ -2515,7 +2515,7 @@
   },
   {
    "slug": "bluey-set-modlica",
-   "name": "Bluey set modlica",
+   "name": "Blui set modlica",
    "category": "modlice",
    "price": 2200,
    "colors": [
@@ -2541,7 +2541,7 @@
   },
   {
    "slug": "harry-potter-set-modlica",
-   "name": "Harry Potter set modlica",
+   "name": "Hari Poter set modlica",
    "category": "modlice",
    "price": 1900,
    "colors": [
@@ -2554,7 +2554,7 @@
   },
   {
    "slug": "spongebob-set-modlica",
-   "name": "SpongeBob set modlica",
+   "name": "Sunđer Bob set modlica",
    "category": "modlice",
    "price": 2100,
    "colors": [
@@ -2619,7 +2619,7 @@
   },
   {
    "slug": "spider-man-set-modlica",
-   "name": "Spider-Man set modlica",
+   "name": "Spajdermen set modlica",
    "category": "modlice",
    "price": 1800,
    "colors": [
@@ -2632,7 +2632,7 @@
   },
   {
    "slug": "paw-patrol-set-modlica",
-   "name": "Paw Patrol set modlica",
+   "name": "Patrolne šape set modlica",
    "category": "modlice",
    "price": 3100,
    "colors": [
@@ -2697,7 +2697,7 @@
   },
   {
    "slug": "harry-potter-mega-set-modlica",
-   "name": "Harry Potter mega set modlica",
+   "name": "Hari Poter mega set modlica",
    "category": "modlice",
    "price": 3500,
    "colors": [
@@ -2801,7 +2801,7 @@
   },
   {
    "slug": "grinch-set-modlica",
-   "name": "Grinch set modlica",
+   "name": "Grinč set modlica",
    "category": "modlice",
    "price": 3000,
    "colors": [
