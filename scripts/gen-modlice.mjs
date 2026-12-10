@@ -201,7 +201,7 @@ for (const [n, slug, name0, theme, pcs, price, what, who, opt = {}] of SPEC) {
 
 for (const [n, slug, name, price, what, seoTitle, ...kw] of SLAVA) {
   if (seoTitle.length > 51) throw new Error(`slava ${n}: naslov ima ${seoTitle.length} znakova`);
-  const desc = `${kw[0].charAt(0).toUpperCase() + kw[0].slice(1)}: sekač sa pečatom, bela 3D štampana modla. ${price.toLocaleString("sr-RS")} RSD, pouzeće, dostava po Srbiji.`;
+  const desc = `${kw[0].charAt(0).toUpperCase() + kw[0].slice(1)}: sekač sa pečatom 6,5–8 cm, bela 3D štampana modla. ${price.toLocaleString("sr-RS")} RSD, pouzeće, dostava po Srbiji.`;
   if (desc.length > 158) throw new Error("opis predug: " + desc);
   products.push({
     slug,
@@ -209,9 +209,9 @@ for (const [n, slug, name, price, what, seoTitle, ...kw] of SLAVA) {
     category: "modlice",
     price,
     compareAt: null,
-    lead: `Sekač sa pečatom za slavski kolač i slavsku trpezu: ${what}. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Štampano od PLA plastike u beloj boji, po porudžbini.`,
+    lead: `Sekač sa pečatom za slavski kolač i slavsku trpezu: ${what}. Uz sekač dolazi i pečat za utiskivanje detalja u testo. Veličina je od oko 6,5 do 8 cm, zavisno od motiva. Štampano od PLA plastike u beloj boji, po porudžbini.`,
     forWhom: "Za slavski kolač, ukrase od testa i kolačiće za slavsku trpezu. Lep poklon za prvu slavu mladog para ili za domaćicu koja sama ukrašava kolač.",
-    dimension: "1 modlica sa pečatom",
+    dimension: "1 modlica sa pečatom, 6,5–8 cm",
     colors: COLORS,
     collection: "modlice",
     theme: "slava",
@@ -234,6 +234,7 @@ for (const [n, slug, name, price, what, seoTitle, ...kw] of SLAVA) {
         `Modla se štampa po porudžbini od PLA plastike, uvek u beloj boji, pa se na površini vide fine linije štampe. ${CARE_SHORT} Traži se i kao pečat za slavski kolač, slavski sekač ili kalup za slavski kolač.`,
       ],
       faq: [
+        { q: "Koliko je velika modla?", a: "Slavske modle su veličine od oko 6,5 do 8 cm, zavisno od motiva, a tačna mera zavisi od oblika. Dovoljno su velike za ukras na slavskom kolaču i za kolačiće." },
         { q: "Kako se koristi za slavski kolač?", a: "Testo se razvalja, sekač se utisne i izvadi oblik, pa se pečatom utisnu detalji. Ukras se stavlja na kolač pre pečenja ili se peče zasebno. Pre upotrebe sekač i pečat lagano pobrašniti da se testo ne lepi." },
         { q: "Kako se peru modlice?", a: "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako ih ne stavljati u mašinu za sudove, ne prokuvavati ih i ne ostavljati blizu toplote: PLA već na oko 55–60 °C počinje da omekšava i da se deformiše." },
         { q: "Mogu li da izaberem boju modlice?", a: "Ne, sve Lumora modlice se rade u beloj boji." },
