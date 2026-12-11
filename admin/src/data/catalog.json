@@ -1,5 +1,5 @@
 {
- "version": 221483587,
+ "version": 33106693,
  "products": [
   {
    "slug": "arch-vaza",
@@ -2452,7 +2452,7 @@
    "slug": "masna-modlica-sa-pecatom",
    "name": "Mašna modlica sa pečatom",
    "category": "modlice",
-   "price": 700,
+   "price": 550,
    "colors": [
     {
      "key": "white",
@@ -2465,7 +2465,7 @@
    "slug": "mini-cvetici-set-modlica",
    "name": "Mini cvetići set modlica",
    "category": "modlice",
-   "price": 1800,
+   "price": 1290,
    "colors": [
     {
      "key": "white",
@@ -2478,7 +2478,7 @@
    "slug": "set-okruglih-modlica",
    "name": "Set okruglih modlica",
    "category": "modlice",
-   "price": 900,
+   "price": 690,
    "colors": [
     {
      "key": "white",
@@ -2491,7 +2491,7 @@
    "slug": "veliki-bozicni-set-modlica",
    "name": "Veliki božićni set modlica",
    "category": "modlice",
-   "price": 2900,
+   "price": 2190,
    "colors": [
     {
      "key": "white",
@@ -2530,7 +2530,7 @@
    "slug": "farma-set-modlica",
    "name": "Farma set modlica",
    "category": "modlice",
-   "price": 2700,
+   "price": 2090,
    "colors": [
     {
      "key": "white",
@@ -2569,7 +2569,7 @@
    "slug": "zivotinje-sa-farme-set-modlica",
    "name": "Životinje sa farme set modlica",
    "category": "modlice",
-   "price": 2600,
+   "price": 1590,
    "colors": [
     {
      "key": "white",
@@ -2582,7 +2582,7 @@
    "slug": "cvece-set-modlica-sa-pecatom",
    "name": "Cveće set modlica sa pečatom",
    "category": "modlice",
-   "price": 1800,
+   "price": 1190,
    "colors": [
     {
      "key": "white",
@@ -2608,7 +2608,7 @@
    "slug": "cvetne-modlice-sa-pecatom",
    "name": "Cvetne modlice sa pečatom",
    "category": "modlice",
-   "price": 3200,
+   "price": 2490,
    "colors": [
     {
      "key": "white",
@@ -2647,7 +2647,7 @@
    "slug": "bozicne-modlice-set",
    "name": "Božićne modlice set",
    "category": "modlice",
-   "price": 1900,
+   "price": 1390,
    "colors": [
     {
      "key": "white",
@@ -2660,7 +2660,7 @@
    "slug": "bozicna-modlica-sa-pecatom",
    "name": "Božićna modlica sa pečatom",
    "category": "modlice",
-   "price": 600,
+   "price": 490,
    "colors": [
     {
      "key": "white",
@@ -2673,7 +2673,7 @@
    "slug": "bozicna-kolekcija-modlica-i-pecata",
    "name": "Božićna kolekcija modlica i pečata",
    "category": "modlice",
-   "price": 2100,
+   "price": 1590,
    "colors": [
     {
      "key": "white",
@@ -2686,7 +2686,7 @@
    "slug": "bozicni-set-modlica-navidad",
    "name": "Božićni set modlica Navidad",
    "category": "modlice",
-   "price": 2600,
+   "price": 1990,
    "colors": [
     {
      "key": "white",
@@ -2712,7 +2712,7 @@
    "slug": "velika-bozicna-kolekcija-modlica",
    "name": "Velika božićna kolekcija modlica",
    "category": "modlice",
-   "price": 3600,
+   "price": 2890,
    "colors": [
     {
      "key": "white",
@@ -2738,7 +2738,7 @@
    "slug": "bozicne-modlice-set-od-10",
    "name": "Božićne modlice set od 10",
    "category": "modlice",
-   "price": 2300,
+   "price": 1890,
    "colors": [
     {
      "key": "white",
@@ -2764,7 +2764,7 @@
    "slug": "merry-christmas-modlica-sa-pecatom",
    "name": "Merry Christmas modlica sa pečatom",
    "category": "modlice",
-   "price": 800,
+   "price": 590,
    "colors": [
     {
      "key": "white",
@@ -2790,7 +2790,7 @@
    "slug": "patuljak-modlica",
    "name": "Patuljak modlica",
    "category": "modlice",
-   "price": 600,
+   "price": 450,
    "colors": [
     {
      "key": "white",
@@ -2816,7 +2816,7 @@
    "slug": "bulls-eye-set-modlica",
    "name": "Bull's Eye set modlica",
    "category": "modlice",
-   "price": 900,
+   "price": 650,
    "colors": [
     {
      "key": "white",
@@ -2829,7 +2829,7 @@
    "slug": "pahuljica-modlica-sa-pecatom",
    "name": "Pahuljica modlica sa pečatom",
    "category": "modlice",
-   "price": 800,
+   "price": 490,
    "colors": [
     {
      "key": "white",
@@ -2842,7 +2842,7 @@
    "slug": "tradicionalne-bozicne-modlice",
    "name": "Tradicionalne božićne modlice",
    "category": "modlice",
-   "price": 2400,
+   "price": 1690,
    "colors": [
     {
      "key": "white",
@@ -3063,7 +3063,7 @@
    "slug": "paket-bozicni-sto",
    "name": "Paket Božićni sto",
    "category": "dom",
-   "price": 3290,
+   "price": 3090,
    "colors": [
     {
      "key": "white",
