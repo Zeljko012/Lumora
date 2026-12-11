@@ -3,13 +3,13 @@
   "products": [
     {
       "slug": "paket-bozicni-sto",
-      "name": "Paket Božićni sto",
+      "name": "Paket Božićni sto (+ Bubble svećnjak gratis)",
       "category": "dom",
       "price": 3090,
-      "compareAt": 3700,
-      "lead": "Božićne modlice set za kolače i svećnjak Irvas i Jelka sa LED svećicom u jednom paketu: kolači za praznični sto i dekoracija pored njih. Modlice su bele, a boju svećnjaka biraš.",
+      "compareAt": 3890,
+      "lead": "Božićne modlice set za kolače, svećnjak Irvas i Jelka sa LED svećicom i Bubble svećnjak na poklon. Kolači za praznični sto i dekoracija pored njih. Modlice su bele, a boju svećnjaka biraš.",
       "forWhom": "Poklon za Božić i Novu godinu, za one koji vole da peku i da ukrase praznični sto.",
-      "dimension": "Božićne modlice set (bele) + svećnjak sa LED svećicom (boja po izboru)",
+      "dimension": "Božićne modlice set (bele) + svećnjak Irvas i Jelka sa LED svećicom + Bubble svećnjak na poklon (boja po izboru)",
       "colors": [
         "white",
         "beige",
@@ -23,7 +23,7 @@
         {
           "slug": "bozicne-modlice-set",
           "name": "Božićne modlice set",
-          "price": 1900,
+          "price": 1390,
           "note": "Sekači sa pečatom za božićne kolače, bele boje."
         },
         {
@@ -31,6 +31,12 @@
           "name": "Svećnjak Irvas i Jelka sa LED svećicom",
           "price": 1800,
           "note": "Boju biraš pri poručivanju."
+        },
+        {
+          "slug": "bubble-svecnjak",
+          "name": "Bubble svećnjak (poklon)",
+          "price": 700,
+          "note": "Gratis uz paket, u istoj boji kao izabrani svećnjak."
         }
       ],
       "collection": "novogodisnja-ponuda",
@@ -42,31 +48,39 @@
         {
           "src": "/images/products/paket-bozicni-sto/2.webp",
           "alt": "Svećnjak Irvas i Jelka sa LED svećicom iz paketa Božićni sto, Lumora"
+        },
+        {
+          "src": "/images/products/paket-bozicni-sto/3.webp",
+          "alt": "Bubble svećnjak, poklon uz paket Božićni sto, Lumora"
         }
       ],
-      "seoTitle": "Paket Božićni sto: modlice + svećnjak | Lumora",
-      "seoDescription": "Paket Božićni sto: Božićne modlice set i svećnjak Irvas i Jelka sa LED svećicom za 3.090 RSD umesto 3.700. Poklon za praznike, pouzeće, dostava po Srbiji.",
+      "seoTitle": "Paket Božićni sto: modlice, svećnjak + poklon | Lumora",
+      "seoDescription": "Paket Božićni sto: Božićne modlice set, svećnjak Irvas i Jelka sa LED svećicom i Bubble svećnjak na poklon. 3.090 RSD umesto 3.890. Pouzeće, dostava po Srbiji.",
       "featured": false,
       "bestseller": false,
-      "priceNote": "Napomena: paket važi do 28.12. Modlice su uvek bele, boju biraš za svećnjak. Svećnjak je namenjen isključivo LED svećici, koja je u kompletu.",
+      "priceNote": "Napomena: paket važi do 28.12. Modlice su uvek bele, boju biraš za svećnjake (Bubble svećnjak dolazi u istoj boji). Svećnjaci su namenjeni isključivo LED svećicama; LED svećica je u kompletu uz svećnjak Irvas i Jelka.",
       "availableUntil": "2026-12-28T23:59:59+01:00",
       "sourceHandle": "paket-bozicni-sto",
       "addedAt": "2026-12-11",
       "showInNovo": false,
       "copy": {
-        "title": "Paket Božićni sto – modlice i svećnjak",
+        "title": "Paket Božićni sto – modlice, svećnjak i poklon",
         "body": [
-          "Paket Božićni sto spaja dve stvari za praznični sto: Božićne modlice set, sa kojima pečeš medenjake i kekse u božićnim oblicima, i svećnjak Irvas i Jelka sa LED svećicom koja je u kompletu. Kolači na tanjiru, a pored njih topla svetlost svećnjaka.",
-          "Modlice se štampaju od PLA plastike uvek u beloj boji, a svećnjak u boji koju izabereš. Svećnjak je namenjen isključivo LED svećicama i ne sme da se koristi sa otvorenim plamenom. Modlice se peru ručno, isključivo mlakom vodom. Paket je jeftiniji od pojedinačne kupovine (3.090 RSD umesto 3.700 RSD) i važi do 28.12."
+          "Paket Božićni sto spaja stvari za praznični sto: Božićne modlice set, sa kojima pečeš medenjake i kekse u božićnim oblicima, svećnjak Irvas i Jelka sa LED svećicom koja je u kompletu, i Bubble svećnjak koji dobijaš na poklon. Kolači na tanjiru, a pored njih topla svetlost svećnjaka.",
+          "Modlice se štampaju od PLA plastike uvek u beloj boji, a svećnjaci u boji koju izabereš. Svećnjaci su namenjeni isključivo LED svećicama i ne smeju da se koriste sa otvorenim plamenom. Modlice se peru ručno, isključivo mlakom vodom. Pojedinačno bi sve koštalo 3.890 RSD, a paket košta 3.090 RSD i važi do 28.12."
         ],
         "faq": [
           {
             "q": "Šta je u paketu Božićni sto?",
-            "a": "Božićne modlice set (bele) i svećnjak Irvas i Jelka sa LED svećicom, u boji koju izabereš."
+            "a": "Božićne modlice set (bele), svećnjak Irvas i Jelka sa LED svećicom u boji koju izabereš, i Bubble svećnjak na poklon."
+          },
+          {
+            "q": "U kojoj boji je Bubble svećnjak?",
+            "a": "U istoj boji koju izabereš za svećnjak Irvas i Jelka."
           },
           {
             "q": "Koliko se štedi na paketu?",
-            "a": "Pojedinačno koštaju 3.700 RSD, a paket 3.090 RSD, pa štediš 610 RSD."
+            "a": "Pojedinačno koštaju 3.890 RSD (modlice 1.390, svećnjak Irvas i Jelka 1.800, Bubble svećnjak 700), a paket 3.090 RSD, pa štediš 800 RSD."
           },
           {
             "q": "Do kada važi paket?",
@@ -74,7 +88,7 @@
           },
           {
             "q": "Može li pravi plamen u svećnjaku?",
-            "a": "Ne. Svećnjak je namenjen isključivo LED svećici, jer je od plastike (PLA)."
+            "a": "Ne. Svećnjaci su namenjeni isključivo LED svećici, jer su od plastike (PLA)."
           }
         ]
       }
