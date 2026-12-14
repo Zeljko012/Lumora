@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 import { fileURLToPath } from "node:url";
+import { slavaNovi, slavaNoveSlike } from "./slava-novi.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = process.env.MODLICE_SRC || "C:/Users/Zeljko/Desktop/Lumora/Lumora sekaci";
@@ -207,6 +208,17 @@ for (const [n, slug, name0, theme, pcs, price, what, who, opt = {}] of SPEC) {
   });
 }
 
+// novi slavski proizvodi (setovi, sveci, pečati sa prezimenom) idu pre pojedinačnih motiva
+const slavaPrice = Object.fromEntries(SLAVA.map((r) => [r[1], r[3]]));
+products.push(
+  ...slavaNovi({
+    colors: COLORS,
+    careShort: CARE_SHORT,
+    careFaq: { q: "Kako se peru?", a: "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako u mašinu za sudove, bez prokuvavanja i dalje od toplote." },
+    priceOf: (slug) => slavaPrice[slug],
+  }),
+);
+
 for (const [n, slug, name, price, what, seoTitle, ...kw] of SLAVA) {
   if (seoTitle.length > 51) throw new Error(`slava ${n}: naslov ima ${seoTitle.length} znakova`);
   const desc = `${kw[0].charAt(0).toUpperCase() + kw[0].slice(1)}: sekač sa pečatom 6,5–8 cm, bela 3D štampana modla. ${price.toLocaleString("sr-RS")} RSD, pouzeće, dostava po Srbiji.`;
@@ -308,7 +320,7 @@ if (!SKIP_IMAGES) {
     await sharp(input).resize(1600, 1200).webp({ quality: 62 }).toFile(path.join(out, "2-lg.webp"));
   }
   for (const [n, slug] of SLAVA) {
-    const dir = path.join(SRC_SLAVA, `Slavski model ${n}`);
+    const dir = path.join(SRC_SLAVA, fs.readdirSync(SRC_SLAVA).find((x) => x === `Slavski model ${n}` || x.startsWith(`Slavski model ${n} - `)) ?? `Slavski model ${n}`);
     const f = fs.readdirSync(dir).find((x) => x.startsWith("Slika - pozadina") && /\.(jpe?g|png|webp)$/i.test(x));
     if (!f) {
       console.warn(`! Slavski model ${n}: nema slike`);
@@ -326,5 +338,6 @@ if (!SKIP_IMAGES) {
     await sharp(input).resize(1000, 750).webp({ quality: 66 }).toFile(path.join(out, "2.webp"));
     await sharp(input).resize(1600, 1200).webp({ quality: 62 }).toFile(path.join(out, "2-lg.webp"));
   }
+  await slavaNoveSlike(sharp, SRC_SLAVA, path.join(ROOT, "public/images/products"));
   console.log("✓ slike obrađene");
 }

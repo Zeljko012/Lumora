@@ -6,7 +6,7 @@ import { colorLabel } from "../data/site";
 import { withBase } from "../lib/url";
 
 // samo proizvodi koji se dodaju jednim klikom: bez izbora opcija i bez setova
-const quick = PRODUCTS.filter((p) => !p.options && !p.setItems && p.images[0]);
+const quick = PRODUCTS.filter((p) => !p.options && !p.setItems && !p.choice && !p.surname && p.images[0]);
 const cands = quick.map((p) => ({
   slug: p.slug,
   name: p.name,

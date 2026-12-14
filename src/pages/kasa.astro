@@ -502,6 +502,8 @@ import { withBase } from "../lib/url";
         qty: i.qty,
         price: i.price,
         lineTotal: i.price * i.qty,
+        ...(i.choice ? { choice: i.choice } : {}),
+        ...(i.surname ? { surname: i.surname } : {}),
       })),
       totals: { subtotal: sub, discount, shippingFree, total },
       currency: SITE.currency,

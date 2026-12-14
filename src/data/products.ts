@@ -4,7 +4,8 @@
 // Jedinstveni opisi (lead / forWhom) se uređuju u scripts/gen-products.mjs → COPY.
 
 import { NOVO_PRODUCTS } from "./novo";
-import { MODLICE_PRODUCTS } from "./modlice";
+import { MODLICE_PRODUCTS, MODLICE_THEME_OF } from "./modlice";
+import type { SurnameConfig } from "../lib/personal";
 
 export type Category = "vaze" | "figure" | "svecnjaci" | "dom" | "modlice";
 
@@ -67,6 +68,10 @@ export interface Product {
   /** Originalni Shopify handle — samo za referencu */
   /** delovi seta (stranica "Setovi"): šta dobijaš i koliko bi koštalo pojedinačno */
   setItems?: { slug: string; name: string; price: number; note?: string }[];
+  /** prezime porodice na pečatu (obavezno ili uz doplatu) */
+  surname?: SurnameConfig;
+  /** izbor koji kupac mora da napravi (npr. svetac) */
+  choice?: { label: string; values: string[] };
   sourceHandle: string;
 }
 
@@ -1354,6 +1359,9 @@ export const bestsellers = (): Product[] => PRODUCTS.filter((p) => p.bestseller)
 
 export function relatedProducts(p: Product, n = 4): Product[] {
   const same = PRODUCTS.filter((x) => x.category === p.category && x.slug !== p.slug);
+  // modlice: prvo iste teme (uz pečat sa svecem idu slavske modle, ne junaci iz crtaća)
+  const theme = MODLICE_THEME_OF[p.slug];
+  if (theme) same.sort((a, b) => Number(MODLICE_THEME_OF[b.slug] === theme) - Number(MODLICE_THEME_OF[a.slug] === theme));
   // dekoracija i modlice se ne mešaju u preporukama (preporuke iz drugog odeljka rade se posebnim blokom)
   const rest = PRODUCTS.filter((x) => x.category !== p.category && x.slug !== p.slug && !isModlice(x) && !isModlice(p));
   return [...same, ...rest].slice(0, n);

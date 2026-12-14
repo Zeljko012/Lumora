@@ -7,6 +7,7 @@ import { PRODUCTS } from "../../data/products";
 import { SALE, inSaleWindow, salePrice } from "../../lib/sale";
 import { shippingFor } from "../../lib/shipping";
 import { PROMO, promoDiscount } from "../../lib/promo";
+import { cleanSurname, validSurname, surnameExtra, personalName } from "../../lib/personal";
 import { checkField, CHECKOUT_FIELDS } from "../../lib/checkout";
 import { sbInsert, sbRpc, supabaseConfigured, upsertContact } from "../../lib/supabase";
 import { sendPush } from "../../lib/push";
@@ -21,6 +22,8 @@ interface OrderItem {
   qty: number;
   price: number;
   lineTotal: number;
+  choice?: string;
+  surname?: string;
 }
 interface OrderPayload {
   customer: {
@@ -90,6 +93,13 @@ function validate(b: any): string | null {
       it.qty > 100
     )
       return "Neispravna stavka u korpi.";
+    // izbor sveca i prezime na pečatu: bez njih komad ne može da se izradi
+    const p = PRODUCTS.find((x) => x.slug === it.slug);
+    if (p?.choice && !p.choice.values.includes(it.choice))
+      return `Izaberite sveca za „${p.name}“ (uklonite stavku iz korpe i dodajte je ponovo).`;
+    const surname = p?.surname ? cleanSurname(it.surname) : "";
+    if ((p?.surname?.required && !surname) || (surname && !validSurname(surname)))
+      return `Upišite prezime porodice za „${p!.name}“ (uklonite stavku iz korpe i dodajte je ponovo).`;
   }
   if (!b.totals || typeof b.totals.total !== "number") return "Neispravan iznos.";
   return null;
@@ -107,6 +117,13 @@ function fixPrices(b: OrderPayload): void {
     const regular = [p.price, ...(p.options ?? []).map((o) => o.price)];
     const allowed = new Set([...regular, ...(sale ? regular.map(salePrice) : [])]);
     if (!allowed.has(it.price)) it.price = p.price;
+    if (p.choice || p.surname) {
+      // naziv i cenu sastavlja server, da porudžbina uvek nosi tačan izbor i doplatu
+      it.choice = p.choice ? it.choice : undefined;
+      it.surname = p.surname ? cleanSurname(it.surname) || undefined : undefined;
+      it.name = personalName(p.name, it);
+      it.price = p.price + (it.surname ? surnameExtra(p.surname) : 0);
+    }
     it.lineTotal = it.price * it.qty;
   }
   const subtotal = b.items.reduce((s, i) => s + i.lineTotal, 0);

@@ -16,6 +16,7 @@ import { PRODUCT_COPY, CATEGORY_FAQ, CATEGORY_USE } from "../../data/product-cop
 import { money, discountPct } from "../../lib/format";
 import { withBase } from "../../lib/url";
 import { PROMO, promoEligible } from "../../lib/promo";
+import { SURNAME_MAX } from "../../lib/personal";
 
 export function getStaticPaths() {
   return PRODUCTS.map((p) => ({ params: { slug: p.slug } }));
@@ -209,7 +210,7 @@ const gallery = p.images.map((im) => ({
               <ul>
                 {p.setItems.map((it) => (
                   <li>
-                    <a href={withBase(`/proizvod/${it.slug}`)}>{it.name}</a>
+                    {it.slug ? <a href={withBase(`/proizvod/${it.slug}`)}>{it.name}</a> : <a href={withBase("/modlice#slava")}>{it.name}</a>}
                     <span>{money(it.price)}</span>
                     {it.note && <small>{it.note}</small>}
                   </li>
@@ -229,6 +230,7 @@ const gallery = p.images.map((im) => ({
           data-name={p.name}
           data-price={p.price}
           data-image={gallery[0]?.src}
+          data-personal={p.surname || p.choice ? JSON.stringify({ surname: p.surname, choice: !!p.choice }) : undefined}
         >
           {
             p.options && (
@@ -301,6 +303,36 @@ const gallery = p.images.map((im) => ({
                 </fieldset>
               ))
           }
+
+          {
+            p.choice && (
+              <label class="pers">
+                <span>{p.choice.label} (obavezno)</span>
+                <select name="choice">
+                  <option value="">Izaberi sveca…</option>
+                  {p.choice.values.map((v) => <option value={v}>{v}</option>)}
+                </select>
+              </label>
+            )
+          }
+          {
+            p.surname && (
+              <label class="pers">
+                <span>Prezime porodice na pečatu ({p.surname.required ? "obavezno" : "nije obavezno"})</span>
+                <input name="surname" type="text" maxlength={SURNAME_MAX} autocomplete="family-name" placeholder="npr. Jovanović" />
+                <small>
+                  Do {SURNAME_MAX} slova, ćirilica ili latinica. Kako upišeš, tako će pisati.
+                  {p.surname.extra > 0 && (
+                    <>
+                      <b data-surname-free> Pečat sa prezimenom je gratis uz set do 12. januara.</b>
+                      <b data-surname-paid hidden> Pečat sa prezimenom: +{money(p.surname.extra)}.</b>
+                    </>
+                  )}
+                </small>
+              </label>
+            )
+          }
+          <p class="pers__err" data-pers-err role="alert" hidden></p>
 
           <div class="buy__row">
             <div class="qty" role="group" aria-label="Količina">
@@ -669,6 +701,36 @@ const gallery = p.images.map((im) => ({
     --ring: var(--accent);
   }
 
+  .pers {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .pers select,
+  .pers input {
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    padding: 0.7rem 0.8rem;
+    width: 100%;
+  }
+  .pers small {
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+  .pers small b {
+    color: var(--accent);
+  }
+  .pers__err {
+    margin: -0.4rem 0 0;
+    font-size: 0.85rem;
+    color: #b3261e;
+  }
   .buy__row {
     display: flex;
     gap: 0.75rem;
@@ -914,6 +976,7 @@ const gallery = p.images.map((im) => ({
   import { addItem } from "../../lib/cart";
   import { px } from "../../lib/pixel";
   import { salePrice } from "../../lib/sale";
+  import { cleanSurname, validSurname, surnameExtra, personalName } from "../../lib/personal";
 
   // ── Galerija ────────────────────────────────────────────────────────
   const gallery = document.querySelector<HTMLElement>("[data-gallery]");
@@ -1012,6 +1075,13 @@ const gallery = p.images.map((im) => ({
     });
     syncOption();
 
+    // posle 12. januara pečat sa prezimenom uz set se doplaćuje
+    if (form.dataset.personal) {
+      const paid = surnameExtra(JSON.parse(form.dataset.personal).surname) > 0;
+      form.querySelector<HTMLElement>("[data-surname-free]")?.toggleAttribute("hidden", paid);
+      form.querySelector<HTMLElement>("[data-surname-paid]")?.toggleAttribute("hidden", !paid);
+    }
+
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const fd = new FormData(form);
@@ -1049,6 +1119,28 @@ const gallery = p.images.map((im) => ({
             : labels.map((l, i) => (names[i] ? `${names[i]}: ${l}` : l)).join(names.length ? ", " : " + ");
         }
       }
+      // izbor sveca i prezime: proveri, upiši u naziv i dodaj doplatu ako je ima
+      let choice = "";
+      let surname = "";
+      if (form.dataset.personal) {
+        const cfg = JSON.parse(form.dataset.personal);
+        choice = String(fd.get("choice") || "");
+        surname = cleanSurname(fd.get("surname"));
+        let error = "";
+        if (cfg.choice && !choice) error = "Izaberi sveca.";
+        else if (cfg.surname?.required && !surname) error = "Upiši prezime porodice.";
+        else if (surname && !validSurname(surname)) error = "Prezime: od 2 do 16 slova (dozvoljeni su i razmak i crtica).";
+        const errEl = form.querySelector<HTMLElement>("[data-pers-err]")!;
+        errEl.textContent = error;
+        errEl.hidden = !error;
+        if (error) {
+          window.dispatchEvent(new CustomEvent("lumora:toast", { detail: error }));
+          form.querySelector<HTMLElement>(cfg.choice && !choice ? '[name="choice"]' : '[name="surname"]')?.focus();
+          return;
+        }
+        if (surname) price += surnameExtra(cfg.surname);
+        name = personalName(name, { choice, surname });
+      }
       addItem(
         {
           slug: form.dataset.slug!,
@@ -1057,6 +1149,8 @@ const gallery = p.images.map((im) => ({
           color: cartColor,
           colorLabel,
           image: form.dataset.image!,
+          ...(choice ? { choice } : {}),
+          ...(surname ? { surname } : {}),
         },
         clamp(),
       );

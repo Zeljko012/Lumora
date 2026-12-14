@@ -39,6 +39,8 @@ const faqs = [
   { q: "Kako se održavaju modlice?", a: "Peru se ručno, isključivo mlakom vodom, uz malo blagog deterdženta. Nikako se ne stavljaju u mašinu za sudove, ne prokuvavaju se i ne ostavljaju blizu toplote, jer PLA već na oko 55–60 °C omekšava." },
   { q: "Da li su modlice, modle, sekači i kalupi za kekse isto?", a: "Za kućno pečenje se ovi nazivi koriste za isto: alat koji seče testo u željeni oblik. Lumora modlice su 3D štampani sekači, a mnoge dolaze sa pečatom koji utiskuje šaru u testo. Kalupi za pečenje (silikonski ili metalni) su nešto drugo." },
   { q: "Da li mogu da biram boju?", a: "Ne, sve modlice dolaze u beloj boji." },
+  { q: "Da li imate pečat za mog sveca?", a: "Utiskivač sa likom sveca radimo za 20 slava, među njima su Sveti Nikola, Sveti Jovan, Sveti Đorđe, Sveti arhanđel Mihailo, Sveti Dimitrije, Sveta Petka i Sveti Sava. Uz svaki ide okrugli sekač Ø 80 mm." },
+  { q: "Kako da poručim pečat sa prezimenom?", a: "Na stranici pečata upišite prezime (do 16 slova, ćirilicom ili latinicom) i dodajte ga u korpu. Prezime se vidi u korpi i u mejlu potvrde." },
   { q: "Koliko se čeka na modlice?", a: `Modlice se štampaju po porudžbini, izrada i slanje traju ${SITE.deliveryTime}, a pred praznike ${SITE.deliveryTimeBusy}. Plaćanje je pouzećem.` },
   { q: "Mogu li da poručim modlice zajedno sa dekoracijom?", a: "Da, korpa je zajednička. Dostava je besplatna za modlice od 3.000 RSD, a za celu porudžbinu (modlice i dekoracija zajedno) preko 6.000 RSD." },
   { q: "Kolika je poštarina za modlice?", a: "Besplatna dostava za modlice od 3.000 RSD. Za manje porudžbine dostava se naplaćuje po ceni kurirske službe i plaća se kuriru zajedno sa porudžbinom." },
@@ -47,7 +49,7 @@ const faqs = [
 
 <Base
   title="Modlice za kolače i kekse – bele 3D štampane"
-  description={`${items.length} belih 3D štampanih modlica za kolače i kekse: Miki Maus, Spajdermen, Pokemon, Božić, cveće, farma i slavske modle. Od ${money(minP)}, pouzeće, dostava po Srbiji.`}
+  description={`Modlice za kolače i slavski kolač: pečati sa svecem i prezimenom, slavski setovi, junaci, Božić. Od ${money(minP)}, pouzeće, dostava po Srbiji.`}
   jsonLd={[itemListLd]}
   section="modlice"
 >
@@ -63,7 +65,7 @@ const faqs = [
           Svaki set se štampa po porudžbini.
         </p>
         <div class="mhero__cta">
-          <a href="#svi" class="btn btn--lg">Pogledaj {items.length} modlica</a>
+          <a href="#svi" class="btn btn--lg">Pogledaj sve modlice ({items.length})</a>
           <a href={withBase("/")} class="btn btn--ghost btn--lg">Dekoracija za dom</a>
         </div>
         <p class="mhero__note">Besplatna dostava za modlice od {money(SITE.freeShippingThresholdModlice)} · izrada {SITE.deliveryTime}</p>
@@ -87,13 +89,13 @@ const faqs = [
         <a class="mcol mcol--on" href="#svi">
           <span class="mcol__tag">Dostupno</span>
           <h3>Sekači za kolače</h3>
-          <p>{items.length - themeCount.slava} modlica: crtani junaci, Božić, cveće, farma i osnovni oblici.</p>
+          <p>Crtani junaci, Božić, cveće, farma i osnovni oblici: {items.length - themeCount.slava} modlica.</p>
           <span class="mcol__go">Pogledaj →</span>
         </a>
         <a class="mcol mcol--on" href="#slava">
           <span class="mcol__tag">Novo</span>
           <h3>Slavski sekači</h3>
-          <p>{themeCount.slava} modli za slavski kolač: krst, golub, klas, grožđe i pečat „Srećna slava“.</p>
+          <p>Slavski set od 10 motiva za 1.490 RSD, pečati sa 20 svetaca i pečati sa prezimenom porodice.</p>
           <span class="mcol__go">Pogledaj →</span>
         </a>
         <div class="mcol mcol--soon" id="uskoro">
@@ -187,7 +189,9 @@ const faqs = [
       </p>
       <p>
         Za slavu su tu <a href="#slava">modle za slavski kolač</a>: pravoslavni krst, golub sa grančicom, klas i snop pšenice, žir, hrastov list,
-        grožđe, burence, pletenica i pečat „Srećna slava“. Svaki je sekač sa pečatom za utiskivanje detalja u testo, pa je i lep poklon za prvu slavu mladog para.
+        grožđe, burence, pletenica i pečat „Srećna slava“, pojedinačno ili u setu. <b>Pečat za slavski kolač sa likom sveca</b> radimo za
+        Nikoljdan, Jovanjdan, Đurđevdan, Aranđelovdan, Mitrovdan, Petkovdan, Savindan, Ilindan, Vidovdan, Malu Gospojinu i još deset slava.
+        Tu su i <b>pečati sa prezimenom porodice</b> za slavski kolač i za slavsko žito, pa je ovo i lep poklon za slavu.
       </p>
     </section>
 

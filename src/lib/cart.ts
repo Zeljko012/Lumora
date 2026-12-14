@@ -13,6 +13,9 @@ export interface CartItem {
   /** obična cena, samo kad je akcija u toku (za precrtan prikaz) */
   was?: number;
   image: string;
+  /** izabrani svetac / prezime na pečatu (već upisani i u naziv) */
+  choice?: string;
+  surname?: string;
   qty: number;
 }
 
@@ -63,7 +66,8 @@ function write(items: CartItem[]): void {
   }
 }
 
-const keyFor = (slug: string, color: string) => `${slug}::${color}`;
+const keyFor = (slug: string, color: string, choice = "", surname = "") =>
+  choice || surname ? `${slug}::${color}::${choice}::${surname}` : `${slug}::${color}`;
 
 /** Nasumičan ID ove korpe u pregledaču (za podsetnik o napuštenoj korpi). */
 export function getCartId(): string {
@@ -103,7 +107,7 @@ export function cartTotal(): number {
 
 export function addItem(input: CartInput, qty = 1): CartItem[] {
   const items = read();
-  const key = keyFor(input.slug, input.color);
+  const key = keyFor(input.slug, input.color, input.choice, input.surname);
   const found = items.find((i) => i.key === key);
   if (found) {
     found.qty = Math.min(MAX_QTY, found.qty + qty);

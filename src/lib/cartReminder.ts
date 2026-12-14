@@ -49,7 +49,7 @@ export function cleanItems(raw: unknown): ReminderItem[] {
     const p = PRODUCTS.find((x) => x.slug === it?.slug);
     if (!p) continue;
     const regular = [p.price, ...(p.options ?? []).map((o) => o.price)];
-    const allowed = [...regular, ...regular.map(salePrice)];
+    const allowed = [...regular, ...regular.map(salePrice), ...(p.surname?.extra ? [p.price + p.surname.extra] : [])];
     const price = allowed.includes(Number(it.price)) ? Number(it.price) : p.price;
     const qty = Math.min(20, Math.max(1, Math.floor(Number(it.qty) || 1)));
     // boja: samo slova, razmaci i nekoliko znakova, kratko

@@ -23,6 +23,8 @@ const swatches = PRODUCT_COLORS.filter((c) => p.colors.includes(c.key));
 // setovi i trojke: boja se bira za svaki komad na stranici proizvoda, pa nema brzog dodavanja
 const inPromo = promoEligible(p.slug, p.price);
 const needsColors = (p.options?.[0]?.pieces ?? 1) > 1;
+// izbor sveca ili prezime se upisuju na stranici proizvoda
+const pick = p.choice ? "Izaberi sveca" : p.surname ? "Upiši prezime" : needsColors ? "Izaberi boje" : "";
 ---
 
 <article class="pc" data-until={p.availableUntil}>
@@ -40,11 +42,11 @@ const needsColors = (p.options?.[0]?.pieces ?? 1) > 1;
         fetchpriority={eager ? "high" : "auto"}
         decoding="async"
       />
-      {needsColors && <span class="pc__add pc__add--pick">Izaberi boje</span>}
+      {pick && <span class="pc__add pc__add--pick">{pick}</span>}
     </a>
     {/* dugme je van linka: preko slike, a bez dugmeta unutar <a> */}
     {
-      !needsColors && (
+      !pick && (
         <button
           type="button"
           class="pc__add"

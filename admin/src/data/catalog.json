@@ -1,5 +1,5 @@
 {
- "version": 253590602,
+ "version": 115153339,
  "products": [
   {
    "slug": "arch-vaza",
@@ -3095,6 +3095,448 @@
     }
    ],
    "image": "images/products/paket-bozicni-sto/1.webp"
+  },
+  {
+   "slug": "slavski-set-prva-slava",
+   "name": "Prva slava – poklon set",
+   "category": "modlice",
+   "price": 1490,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/slavski-set-prva-slava/1.webp"
+  },
+  {
+   "slug": "slavski-set-krst-i-golub",
+   "name": "Krst i golub set",
+   "category": "modlice",
+   "price": 1190,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/slavski-set-krst-i-golub/1.webp"
+  },
+  {
+   "slug": "slavski-set-zito-i-beric",
+   "name": "Žito i berić set",
+   "category": "modlice",
+   "price": 1490,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/slavski-set-zito-i-beric/1.webp"
+  },
+  {
+   "slug": "slavski-set-hrast-badnji-dan",
+   "name": "Hrast i Badnji dan set",
+   "category": "modlice",
+   "price": 1490,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/slavski-set-hrast-badnji-dan/1.webp"
+  },
+  {
+   "slug": "veliki-slavski-set",
+   "name": "Veliki slavski set",
+   "category": "modlice",
+   "price": 3490,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/veliki-slavski-set/1.webp"
+  },
+  {
+   "slug": "slavski-set-osnovni",
+   "name": "Slavski set, 10 motiva",
+   "category": "modlice",
+   "price": 1490,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/slavski-set-osnovni/1.webp"
+  },
+  {
+   "slug": "slavski-set-sa-svecem",
+   "name": "Slavski set sa svecem",
+   "category": "modlice",
+   "price": 1890,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/slavski-set-sa-svecem/1.webp"
+  },
+  {
+   "slug": "sveti-nikola-pecat-za-slavski-kolac",
+   "name": "Sveti Nikola – pečat za slavski kolač",
+   "category": "modlice",
+   "price": 690,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/sveti-nikola-pecat-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "sveti-jovan-pecat-za-slavski-kolac",
+   "name": "Sveti Jovan – pečat za slavski kolač",
+   "category": "modlice",
+   "price": 690,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/sveti-jovan-pecat-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "sveti-djordje-pecat-za-slavski-kolac",
+   "name": "Sveti Đorđe – pečat za slavski kolač",
+   "category": "modlice",
+   "price": 690,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/sveti-djordje-pecat-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "sveti-arhangel-mihailo-pecat-za-slavski-kolac",
+   "name": "Sveti arhanđel Mihailo – pečat za slavski kolač",
+   "category": "modlice",
+   "price": 690,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/sveti-arhangel-mihailo-pecat-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "sveti-dimitrije-pecat-za-slavski-kolac",
+   "name": "Sveti Dimitrije – pečat za slavski kolač",
+   "category": "modlice",
+   "price": 690,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/sveti-dimitrije-pecat-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "sveta-petka-pecat-za-slavski-kolac",
+   "name": "Sveta Petka – pečat za slavski kolač",
+   "category": "modlice",
+   "price": 690,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/sveta-petka-pecat-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "sveti-sava-pecat-za-slavski-kolac",
+   "name": "Sveti Sava – pečat za slavski kolač",
+   "category": "modlice",
+   "price": 690,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/sveti-sava-pecat-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "sveti-ilija-pecat-za-slavski-kolac",
+   "name": "Sveti Ilija – pečat za slavski kolač",
+   "category": "modlice",
+   "price": 690,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/sveti-ilija-pecat-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "sveti-luka-pecat-za-slavski-kolac",
+   "name": "Sveti Luka – pečat za slavski kolač",
+   "category": "modlice",
+   "price": 690,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/sveti-luka-pecat-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "sveti-stefan-pecat-za-slavski-kolac",
+   "name": "Sveti Stefan – pečat za slavski kolač",
+   "category": "modlice",
+   "price": 690,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/sveti-stefan-pecat-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "sveti-pantelejmon-pecat-za-slavski-kolac",
+   "name": "Sveti Pantelejmon – pečat za slavski kolač",
+   "category": "modlice",
+   "price": 690,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/sveti-pantelejmon-pecat-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "sveti-vraci-kozma-i-damjan-pecat-za-slavski-kolac",
+   "name": "Sveti Vrači Kozma i Damjan – pečat za slavski kolač",
+   "category": "modlice",
+   "price": 690,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/sveti-vraci-kozma-i-damjan-pecat-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "sveti-toma-pecat-za-slavski-kolac",
+   "name": "Sveti Toma – pečat za slavski kolač",
+   "category": "modlice",
+   "price": 690,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/sveti-toma-pecat-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "sveti-trifun-pecat-za-slavski-kolac",
+   "name": "Sveti Trifun – pečat za slavski kolač",
+   "category": "modlice",
+   "price": 690,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/sveti-trifun-pecat-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "sveti-ignjatije-pecat-za-slavski-kolac",
+   "name": "Sveti Ignjatije Bogonosac – pečat za slavski kolač",
+   "category": "modlice",
+   "price": 690,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/sveti-ignjatije-pecat-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "sveti-simeon-pecat-za-slavski-kolac",
+   "name": "Sveti Simeon Mirotočivi – pečat za slavski kolač",
+   "category": "modlice",
+   "price": 690,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/sveti-simeon-pecat-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "sveti-vasilije-ostroski-pecat-za-slavski-kolac",
+   "name": "Sveti Vasilije Ostroški – pečat za slavski kolač",
+   "category": "modlice",
+   "price": 690,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/sveti-vasilije-ostroski-pecat-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "sveti-knez-lazar-pecat-za-slavski-kolac",
+   "name": "Sveti knez Lazar – pečat za slavski kolač",
+   "category": "modlice",
+   "price": 690,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/sveti-knez-lazar-pecat-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "sveti-apostol-andrej-pecat-za-slavski-kolac",
+   "name": "Sveti apostol Andrej – pečat za slavski kolač",
+   "category": "modlice",
+   "price": 690,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/sveti-apostol-andrej-pecat-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "presveta-bogorodica-pecat-za-slavski-kolac",
+   "name": "Presveta Bogorodica – pečat za slavski kolač",
+   "category": "modlice",
+   "price": 690,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/presveta-bogorodica-pecat-za-slavski-kolac/1.webp"
+  },
+  {
+   "slug": "pecat-sa-prezimenom-kolac-sveti-nikola",
+   "name": "Pečat za slavski kolač sa prezimenom – Sveti Nikola",
+   "category": "modlice",
+   "price": 890,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/pecat-sa-prezimenom-kolac-sveti-nikola/1.webp"
+  },
+  {
+   "slug": "pecat-sa-prezimenom-kolac-sveti-sava",
+   "name": "Pečat za slavski kolač sa prezimenom – Sveti Sava",
+   "category": "modlice",
+   "price": 890,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/pecat-sa-prezimenom-kolac-sveti-sava/1.webp"
+  },
+  {
+   "slug": "pecat-sa-prezimenom-kolac-jovanjdan",
+   "name": "Pečat za slavski kolač sa prezimenom – Jovanjdan",
+   "category": "modlice",
+   "price": 890,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/pecat-sa-prezimenom-kolac-jovanjdan/1.webp"
+  },
+  {
+   "slug": "pecat-sa-prezimenom-kolac-ic-xc-nika",
+   "name": "Pečat za slavski kolač sa prezimenom – IC XC NIKA",
+   "category": "modlice",
+   "price": 890,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/pecat-sa-prezimenom-kolac-ic-xc-nika/1.webp"
+  },
+  {
+   "slug": "pecat-sa-prezimenom-zito-sveti-nikola",
+   "name": "Pečat za žito sa prezimenom – Sveti Nikola (Ø 110 mm)",
+   "category": "modlice",
+   "price": 890,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/pecat-sa-prezimenom-zito-sveti-nikola/1.webp"
+  },
+  {
+   "slug": "pecat-sa-prezimenom-zito-sveti-sava",
+   "name": "Pečat za žito sa prezimenom – Sveti Sava (Ø 110 mm)",
+   "category": "modlice",
+   "price": 890,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/pecat-sa-prezimenom-zito-sveti-sava/1.webp"
+  },
+  {
+   "slug": "pecat-sa-prezimenom-zito-jovanjdan",
+   "name": "Pečat za žito sa prezimenom – Jovanjdan (Ø 110 mm)",
+   "category": "modlice",
+   "price": 890,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/pecat-sa-prezimenom-zito-jovanjdan/1.webp"
   }
  ]
 }
