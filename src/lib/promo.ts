@@ -1,6 +1,9 @@
-// Akcija "2+1 na modlice": u korpi se broje sve modlice do 900 RSD (i više komada iste). Na svake 3 takve,
+// Akcija "2+1 na modlice": u korpi se broje sve modlice do 900 RSD (i više komada iste), osim slavskih setova. Na svake 3 takve,
 // najjeftinija je besplatna. Traje do 20.12.2026 u 23:59. Popust se računa u pregledaču i opet na serveru (api/order.ts).
 import { isModlica } from "./modliceSlugs";
+import excluded from "../data/promo-iskljuceni.json";
+
+const EXCLUDED = new Set<string>(excluded);
 
 export const PROMO = {
   label: "2+1 na modlice",
@@ -25,7 +28,7 @@ export function promoOn(now = Date.now()): boolean {
 
 /** Da li ova stavka ulazi u akciju (cena je cena koju kupac plaća po komadu). */
 export function promoEligible(slug: string, unitPrice: number): boolean {
-  return isModlica(slug) && unitPrice <= PROMO.maxPrice;
+  return isModlica(slug) && !EXCLUDED.has(slug) && unitPrice <= PROMO.maxPrice;
 }
 
 export interface PromoLine {

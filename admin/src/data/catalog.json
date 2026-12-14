@@ -1,5 +1,5 @@
 {
- "version": 115153339,
+ "version": 149740400,
  "products": [
   {
    "slug": "arch-vaza",
@@ -3100,7 +3100,7 @@
    "slug": "slavski-set-prva-slava",
    "name": "Prva slava – poklon set",
    "category": "modlice",
-   "price": 1490,
+   "price": 990,
    "colors": [
     {
      "key": "white",
@@ -3113,7 +3113,7 @@
    "slug": "slavski-set-krst-i-golub",
    "name": "Krst i golub set",
    "category": "modlice",
-   "price": 1190,
+   "price": 790,
    "colors": [
     {
      "key": "white",
@@ -3126,7 +3126,7 @@
    "slug": "slavski-set-zito-i-beric",
    "name": "Žito i berić set",
    "category": "modlice",
-   "price": 1490,
+   "price": 890,
    "colors": [
     {
      "key": "white",
@@ -3139,7 +3139,7 @@
    "slug": "slavski-set-hrast-badnji-dan",
    "name": "Hrast i Badnji dan set",
    "category": "modlice",
-   "price": 1490,
+   "price": 890,
    "colors": [
     {
      "key": "white",
@@ -3152,7 +3152,7 @@
    "slug": "veliki-slavski-set",
    "name": "Veliki slavski set",
    "category": "modlice",
-   "price": 3490,
+   "price": 1990,
    "colors": [
     {
      "key": "white",

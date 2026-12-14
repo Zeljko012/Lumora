@@ -69,7 +69,7 @@ const faqs = [
           <a href={withBase("/")} class="btn btn--ghost btn--lg">Dekoracija za dom</a>
         </div>
         <p class="mhero__note">Besplatna dostava za modlice od {money(SITE.freeShippingThresholdModlice)} · izrada {SITE.deliveryTime}</p>
-        <p class="mhero__promo promo-only"><b>2+1</b> na modlice do 900 RSD · do 20.12.</p>
+        <p class="mhero__promo promo-only"><b>2+1</b> na modlice do 900 RSD, osim slavskih setova · do 20.12.</p>
       </div>
       <div class="mhero__art" aria-hidden="true">
         {hero.map((p, i) => <img src={withBase(p.images[0].src)} alt="" class={`mhero__img mhero__img--${i}`} width="300" height="375" loading={i === 0 ? "eager" : "lazy"} />)}

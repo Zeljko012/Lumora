@@ -283,6 +283,12 @@ fs.writeFileSync(
   JSON.stringify(products.map((p) => p.slug), null, 1) + "\n",
   "utf8",
 );
+// setovi ne ulaze u akciju 2+1 (v. src/lib/promo.ts)
+fs.writeFileSync(
+  path.join(ROOT, "src/data/promo-iskljuceni.json"),
+  JSON.stringify(products.filter((p) => p.setItems).map((p) => p.slug), null, 1) + "\n",
+  "utf8",
+);
 // mala lista za Meta piksel u pregledaču (da ne učitava ceo modlice.json)
 fs.writeFileSync(
   path.join(ROOT, "src/data/no-ads.json"),

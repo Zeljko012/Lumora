@@ -32,7 +32,7 @@ const pick = p.choice ? "Izaberi sveca" : p.surname ? "Upiši prezime" : needsCo
     <a class="pc__media" href={href}>
       {off && (p.setItems ? <span class="pill pill--sale pc__badge off-sale">Uštedi {money(p.compareAt! - p.price)}</span> : <span class="pill pill--sale pc__badge">−{off}%</span>)}
       <span class="pill pill--sale pc__badge on-sale">−{SALE.percent}%</span>
-      {inPromo && <span class="pill pill--sale pc__promo promo-only" title="Na svake 3 modlice do 900 RSD, najjeftinija je besplatna">2+1</span>}
+      {inPromo && <span class="pill pill--sale pc__promo promo-only" title="Na svake 3 modlice do 900 RSD (osim slavskih setova), najjeftinija je besplatna">2+1</span>}
       <img
         src={imgSrc}
         alt={img?.alt ?? p.name}

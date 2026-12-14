@@ -66,35 +66,35 @@ const TEN = ["krst", "golub", "klas", "snop", "grozdje", "bure", "pletenica", "h
 
 const SETS = [
   {
-    n: 1, slug: "slavski-set-prva-slava", name: "Prva slava – poklon set", price: 1490, items: ["krst", "snop", "golub", "plocica", "knjiga"],
+    n: 1, slug: "slavski-set-prva-slava", name: "Prva slava – poklon set", price: 990, items: ["krst", "snop", "golub", "plocica", "knjiga"],
     title: "Prva slava poklon set – modle za slavski kolač", kw: "poklon za prvu slavu",
     desc: "Poklon za prvu slavu: 5 modli za slavski kolač sa krstom, golubom, snopom, knjigom i pločicom „Srećna slava“.",
     pitch: "Sve što mladom paru treba za prvi slavski kolač: krst za sredinu, golub i snop pšenice oko njega, otvorena knjiga i pločica sa natpisom „Срећна слава“. Jedan poklon koji se koristi svake godine.",
     who: "Za mladence, novu kuću ili domaćina koji prvi put slavi sam.",
   },
   {
-    n: 2, slug: "slavski-set-krst-i-golub", name: "Krst i golub set", price: 1190, items: ["krst", "pupoljci", "golub", "pletenica"],
+    n: 2, slug: "slavski-set-krst-i-golub", name: "Krst i golub set", price: 790, items: ["krst", "pupoljci", "golub", "pletenica"],
     title: "Krst i golub – set modli za slavski kolač", kw: "modle za slavski kolač set",
     desc: "Set od 4 modle za slavski kolač: dva krsta, golub sa grančicom i pletenica za ivicu. Bele 3D štampane.",
     pitch: "Četiri motiva koja pokrivaju ceo kolač: pravoslavni krst ili krst sa pupoljcima za sredinu, golub za mir u kući i pletenica koja se ređa po ivici.",
     who: "Za domaćicu koja želi uredan, klasičan slavski kolač bez puno sitnih ukrasa.",
   },
   {
-    n: 3, slug: "slavski-set-zito-i-beric", name: "Žito i berić set", price: 1490, items: ["snop", "klas", "pklas", "grozdje", "bure"],
+    n: 3, slug: "slavski-set-zito-i-beric", name: "Žito i berić set", price: 890, items: ["snop", "klas", "pklas", "grozdje", "bure"],
     title: "Žito i berić – set slavskih modli", kw: "slavske modle set",
     desc: "5 slavskih modli sa motivima roda: snop pšenice, dva klasa, grožđe i burence. Bele 3D štampane.",
     pitch: "Pšenica, grožđe i burence vina: motivi koji na slavskom kolaču stoje za rodnu godinu i punu kuću. Lepo se slažu u venac oko krsta.",
     who: "Za one koji kolač ukrašavaju motivima žita i vinograda.",
   },
   {
-    n: 4, slug: "slavski-set-hrast-badnji-dan", name: "Hrast i Badnji dan set", price: 1490, items: ["hrast", "zir", "list", "krst", "pletenica"],
+    n: 4, slug: "slavski-set-hrast-badnji-dan", name: "Hrast i Badnji dan set", price: 890, items: ["hrast", "zir", "list", "krst", "pletenica"],
     title: "Hrast i Badnji dan – set slavskih modli", kw: "modle za badnjak i božićni kolač",
     desc: "5 modli sa motivima hrasta: hrastov list, žir, list, pravoslavni krst i pletenica. Za slavu i Badnji dan.",
     pitch: "Hrastov list, žir i list podsećaju na badnjak, a uz krst i pletenicu dobija se komplet za slavski i božićni kolač.",
     who: "Za Badnji dan, Božić i zimske slave.",
   },
   {
-    n: 5, slug: "veliki-slavski-set", name: "Veliki slavski set", price: 3490, items: ["krst", "krst2", "golub", "bure", "klas", "snop", "zir", "pupoljci", "pletenica", "plocica", "knjiga", "list", "pklas", "hrast", "grozdje"],
+    n: 5, slug: "veliki-slavski-set", name: "Veliki slavski set", price: 1990, items: ["krst", "krst2", "golub", "bure", "klas", "snop", "zir", "pupoljci", "pletenica", "plocica", "knjiga", "list", "pklas", "hrast", "grozdje"],
     title: "Veliki slavski set – 15 modli za slavski kolač", kw: "komplet modli za slavski kolač",
     desc: "Kompletan set: svih 15 Lumora modli za slavski kolač, od krsta i goluba do pločice „Srećna slava“.",
     pitch: "Svih 15 slavskih motiva u jednom paketu: oba krsta, golub, klasje, grožđe, burence, hrast, knjiga, pletenica i pločica „Срећна слава“. Svake slave možeš da složiš drugačiji kolač.",
