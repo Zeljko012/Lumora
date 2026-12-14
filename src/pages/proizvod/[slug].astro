@@ -83,8 +83,9 @@ const productLd = {
     hasMerchantReturnPolicy: {
       "@type": "MerchantReturnPolicy",
       applicableCountry: "RS",
-      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-      merchantReturnDays: 14,
+      ...(p.surname?.required
+        ? { returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted" }
+        : { returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: 14 }),
     },
     // shippingDetails namerno izostavljen dok cena dostave nije konačna
     // (nema još potpisan ugovor sa kurirskom službom) — izuzev za besplatnu dostavu.
@@ -321,7 +322,8 @@ const gallery = p.images.map((im) => ({
                 <span>Prezime porodice na pečatu ({p.surname.required ? "obavezno" : "nije obavezno"})</span>
                 <input name="surname" type="text" maxlength={SURNAME_MAX} autocomplete="family-name" placeholder="npr. Jovanović" />
                 <small>
-                  Do {SURNAME_MAX} slova, ćirilica ili latinica. Kako upišeš, tako će pisati.
+                  Do {SURNAME_MAX} slova, ćirilica ili latinica. Kako upišeš, tako će pisati. Pečat sa prezimenom se ne može vratiti,
+                  osim ako stigne oštećen ili pogrešan.
                   {p.surname.extra > 0 && (
                     <>
                       <b data-surname-free> Pečat sa prezimenom je gratis uz set do 12. januara.</b>
@@ -406,8 +408,13 @@ const gallery = p.images.map((im) => ({
             <summary>Dostava i povraćaj</summary>
             <p>
               Dostava kurirskom službom po celoj Srbiji, {SITE.deliveryTime} od potvrde
-              porudžbine. Plaćanje pouzećem. Zamena ili povraćaj u roku od 14 dana —
-              detalji na strani <a href={withBase("/dostava-i-povracaj")}>Dostava i povraćaj</a>.
+              porudžbine. Plaćanje pouzećem.{" "}
+              {p.surname?.required
+                ? "Pečat se izrađuje sa vašim prezimenom, pa se ne može vratiti ni zameniti, osim ako stigne oštećen ili pogrešan"
+                : p.surname
+                  ? "Zamena ili povraćaj u roku od 14 dana, osim pečata sa prezimenom koji se izrađuje po vašem zahtevu"
+                  : "Zamena ili povraćaj u roku od 14 dana"}{" "}
+              — detalji na strani <a href={withBase("/dostava-i-povracaj")}>Dostava i povraćaj</a>.
             </p>
           </details>
         </div>
