@@ -16,7 +16,7 @@ import { PRODUCT_COPY, CATEGORY_FAQ, CATEGORY_USE } from "../../data/product-cop
 import { money, discountPct } from "../../lib/format";
 import { withBase } from "../../lib/url";
 import { PROMO, promoEligible } from "../../lib/promo";
-import { SURNAME_MAX } from "../../lib/personal";
+import { SURNAME_MAX, CHOICE_MAX } from "../../lib/personal";
 
 export function getStaticPaths() {
   return PRODUCTS.map((p) => ({ params: { slug: p.slug } }));
@@ -312,7 +312,17 @@ const gallery = p.images.map((im) => ({
                 <select name="choice">
                   <option value="">Izaberi sveca…</option>
                   {p.choice.values.map((v) => <option value={v}>{v}</option>)}
+                  {p.choice.other && <option value="__drugi">{p.choice.other}…</option>}
                 </select>
+              </label>
+            )
+          }
+          {
+            p.choice?.other && (
+              <label class="pers" data-other hidden>
+                <span>{p.choice.other} (obavezno)</span>
+                <input name="choiceOther" type="text" maxlength={CHOICE_MAX} placeholder="npr. Jovanjdan" />
+                <small>Upiši ime sveca ili slave onako kako želiš da piše na pečatu, do {CHOICE_MAX} slova.</small>
               </label>
             )
           }
@@ -554,6 +564,7 @@ const gallery = p.images.map((im) => ({
   }
   .gallery__thumbs {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.6rem;
     margin-top: 0.6rem;
   }
@@ -708,6 +719,9 @@ const gallery = p.images.map((im) => ({
     --ring: var(--accent);
   }
 
+  .pers[hidden] {
+    display: none;
+  }
   .pers {
     display: flex;
     flex-direction: column;
@@ -983,7 +997,7 @@ const gallery = p.images.map((im) => ({
   import { addItem } from "../../lib/cart";
   import { px } from "../../lib/pixel";
   import { salePrice } from "../../lib/sale";
-  import { cleanSurname, validSurname, surnameExtra, personalName } from "../../lib/personal";
+  import { cleanSurname, validSurname, validCustomChoice, surnameExtra, personalName } from "../../lib/personal";
 
   // ── Galerija ────────────────────────────────────────────────────────
   const gallery = document.querySelector<HTMLElement>("[data-gallery]");
@@ -1082,6 +1096,15 @@ const gallery = p.images.map((im) => ({
     });
     syncOption();
 
+    // "Drugi svetac": polje za upis se pokazuje samo kad je izabrano
+    const choiceSelect = form.querySelector<HTMLSelectElement>('select[name="choice"]');
+    const otherBox = form.querySelector<HTMLElement>("[data-other]");
+    if (choiceSelect && otherBox) {
+      const sync = () => (otherBox.hidden = choiceSelect.value !== "__drugi");
+      choiceSelect.addEventListener("change", sync);
+      sync();
+    }
+
     // posle 12. januara pečat sa prezimenom uz set se doplaćuje
     if (form.dataset.personal) {
       const paid = surnameExtra(JSON.parse(form.dataset.personal).surname) > 0;
@@ -1132,9 +1155,12 @@ const gallery = p.images.map((im) => ({
       if (form.dataset.personal) {
         const cfg = JSON.parse(form.dataset.personal);
         choice = String(fd.get("choice") || "");
+        const other = choice === "__drugi";
+        if (other) choice = cleanSurname(fd.get("choiceOther"));
         surname = cleanSurname(fd.get("surname"));
         let error = "";
-        if (cfg.choice && !choice) error = "Izaberi sveca.";
+        if (cfg.choice && !choice) error = other ? "Upiši ime sveca." : "Izaberi sveca.";
+        else if (other && !validCustomChoice(choice)) error = "Ime sveca: od 2 do 20 slova (dozvoljeni su i razmak i crtica).";
         else if (cfg.surname?.required && !surname) error = "Upiši prezime porodice.";
         else if (surname && !validSurname(surname)) error = "Prezime: od 2 do 16 slova (dozvoljeni su i razmak i crtica).";
         const errEl = form.querySelector<HTMLElement>("[data-pers-err]")!;
@@ -1142,7 +1168,8 @@ const gallery = p.images.map((im) => ({
         errEl.hidden = !error;
         if (error) {
           window.dispatchEvent(new CustomEvent("lumora:toast", { detail: error }));
-          form.querySelector<HTMLElement>(cfg.choice && !choice ? '[name="choice"]' : '[name="surname"]')?.focus();
+          const field = other && (!choice || !validCustomChoice(choice)) ? "choiceOther" : cfg.choice && !choice ? "choice" : "surname";
+          form.querySelector<HTMLElement>(`[name="${field}"]`)?.focus();
           return;
         }
         if (surname) price += surnameExtra(cfg.surname);

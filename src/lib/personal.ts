@@ -22,6 +22,20 @@ export function surnameExtra(cfg: SurnameConfig | undefined, now = Date.now()): 
   return cfg.extra;
 }
 
+export const CHOICE_MAX = 20;
+/** Upisan svetac ("Drugi svetac"): 2–20 znakova, ista pravila kao za prezime. */
+const CUSTOM_RE = /^[\p{Script=Latin}\p{Script=Cyrillic}][\p{Script=Latin}\p{Script=Cyrillic} -]{0,18}[\p{Script=Latin}\p{Script=Cyrillic}]$/u;
+export const validCustomChoice = (s: string): boolean => CUSTOM_RE.test(s);
+
+export interface ChoiceConfig {
+  label: string;
+  values: string[];
+  /** naziv opcije "nešto drugo": kupac tada sam upisuje tekst */
+  other?: string;
+}
+
+export const validChoice = (cfg: ChoiceConfig, v: string): boolean => cfg.values.includes(v) || (!!cfg.other && validCustomChoice(v));
+
 /** Naziv stavke sa izborom kupca: tako se vidi u korpi, na kasi, u mejlu i u aplikaciji. */
 export function personalName(base: string, p: { choice?: string; surname?: string }): string {
   return [base, p.choice, p.surname ? `prezime: ${p.surname}` : ""].filter(Boolean).join(" · ");

@@ -4,6 +4,26 @@
   "buildCommand": "npm run build",
   "redirects": [
     {
+      "source": "/proizvod/pecat-sa-prezimenom-kolac-:svetac",
+      "destination": "/proizvod/pecat-kolac-sa-prezimenom/",
+      "permanent": true
+    },
+    {
+      "source": "/proizvod/pecat-sa-prezimenom-kolac-:svetac/",
+      "destination": "/proizvod/pecat-kolac-sa-prezimenom/",
+      "permanent": true
+    },
+    {
+      "source": "/proizvod/pecat-sa-prezimenom-zito-:svetac",
+      "destination": "/proizvod/pecat-zito-sa-prezimenom/",
+      "permanent": true
+    },
+    {
+      "source": "/proizvod/pecat-sa-prezimenom-zito-:svetac/",
+      "destination": "/proizvod/pecat-zito-sa-prezimenom/",
+      "permanent": true
+    },
+    {
       "source": "/products/u-vaza",
       "destination": "/proizvod/arch-vaza/",
       "permanent": true

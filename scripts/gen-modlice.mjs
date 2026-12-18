@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 import { fileURLToPath } from "node:url";
-import { slavaNovi, slavaNoveSlike } from "./slava-novi.mjs";
+import { slavaNovi, slavaNoveSlike, RETIRED } from "./slava-novi.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = process.env.MODLICE_SRC || "C:/Users/Zeljko/Desktop/Lumora/Lumora sekaci";
@@ -280,7 +280,7 @@ fs.writeFileSync(
 // spisak svih modlica (slug) za pravilo besplatne dostave u pregledaču i na serveru
 fs.writeFileSync(
   path.join(ROOT, "src/data/modlice-slugs.json"),
-  JSON.stringify(products.map((p) => p.slug), null, 1) + "\n",
+  JSON.stringify([...products.map((p) => p.slug), ...RETIRED], null, 1) + "\n",
   "utf8",
 );
 // setovi ne ulaze u akciju 2+1 (v. src/lib/promo.ts)

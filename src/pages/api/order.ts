@@ -7,7 +7,7 @@ import { PRODUCTS } from "../../data/products";
 import { SALE, inSaleWindow, salePrice } from "../../lib/sale";
 import { shippingFor } from "../../lib/shipping";
 import { PROMO, promoDiscount } from "../../lib/promo";
-import { cleanSurname, validSurname, surnameExtra, personalName } from "../../lib/personal";
+import { cleanSurname, validSurname, validChoice, surnameExtra, personalName } from "../../lib/personal";
 import { checkField, CHECKOUT_FIELDS } from "../../lib/checkout";
 import { sbInsert, sbRpc, supabaseConfigured, upsertContact } from "../../lib/supabase";
 import { sendPush } from "../../lib/push";
@@ -95,7 +95,7 @@ function validate(b: any): string | null {
       return "Neispravna stavka u korpi.";
     // izbor sveca i prezime na pečatu: bez njih komad ne može da se izradi
     const p = PRODUCTS.find((x) => x.slug === it.slug);
-    if (p?.choice && !p.choice.values.includes(it.choice))
+    if (p?.choice && !validChoice(p.choice, cleanSurname(it.choice)))
       return `Izaberite sveca za „${p.name}“ (uklonite stavku iz korpe i dodajte je ponovo).`;
     const surname = p?.surname ? cleanSurname(it.surname) : "";
     if ((p?.surname?.required && !surname) || (surname && !validSurname(surname)))
@@ -119,7 +119,7 @@ function fixPrices(b: OrderPayload): void {
     if (!allowed.has(it.price)) it.price = p.price;
     if (p.choice || p.surname) {
       // naziv i cenu sastavlja server, da porudžbina uvek nosi tačan izbor i doplatu
-      it.choice = p.choice ? it.choice : undefined;
+      it.choice = p.choice ? cleanSurname(it.choice) : undefined;
       it.surname = p.surname ? cleanSurname(it.surname) || undefined : undefined;
       it.name = personalName(p.name, it);
       it.price = p.price + (it.surname ? surnameExtra(p.surname) : 0);

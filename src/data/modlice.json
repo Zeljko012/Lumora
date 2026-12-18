@@ -4114,258 +4114,95 @@
    "bestseller": false,
    "addedAt": "2026-12-14",
    "sourceHandle": "",
-   "slug": "pecat-sa-prezimenom-kolac-sveti-nikola",
-   "name": "Pečat za slavski kolač sa prezimenom – Sveti Nikola",
+   "slug": "pecat-kolac-sa-prezimenom",
+   "name": "Pečat za slavski kolač sa prezimenom",
    "price": 890,
-   "lead": "Pečat za slavski kolač sa krstom, natpisom Sveti Nikola i prezimenom vaše porodice. Ø 80 mm, sa okruglim sekačem.",
+   "lead": "Pečat za slavski kolač sa krstom, imenom vašeg sveca (ili IC XC NIKA) i prezimenom porodice. Ø 80 mm, sa okruglim sekačem.",
    "forWhom": "Za porodicu koja želi svoje ime na slavskoj trpezi i kao ličan poklon domaćinu za slavu.",
    "dimension": "Utiskivač i sekač, Ø 80 mm (2 dela)",
    "pieces": 2,
+   "choice": {
+    "label": "Svetac / slava",
+    "values": [
+     "Sveti Nikola",
+     "Sveti Jovan",
+     "Sveti Đorđe",
+     "Sveti arhanđel Mihailo",
+     "Sveti Dimitrije",
+     "Sveta Petka",
+     "Sveti Sava",
+     "Sveti Ilija",
+     "Sveti Luka",
+     "Sveti Stefan",
+     "Sveti Pantelejmon",
+     "Sveti Vrači Kozma i Damjan",
+     "Sveti Toma",
+     "Sveti Trifun",
+     "Sveti Ignjatije Bogonosac",
+     "Sveti Simeon Mirotočivi",
+     "Sveti Vasilije Ostroški",
+     "Sveti knez Lazar",
+     "Sveti apostol Andrej",
+     "Presveta Bogorodica",
+     "IC XC NIKA"
+    ],
+    "other": "Drugi svetac"
+   },
    "surname": {
     "required": true,
     "extra": 0
    },
-   "imageNote": "Na slici je primer; pečat izrađujemo sa vašim prezimenom.",
+   "imageNote": "Na slikama su primeri (prezime Jovanović); pečat izrađujemo sa vašim svecem i prezimenom.",
    "images": [
     {
-     "src": "/images/products/pecat-sa-prezimenom-kolac-sveti-nikola/1.webp",
-     "alt": "Pečat za slavski kolač sa prezimenom – Sveti Nikola: primer sa prezimenom Jovanović na slavskoj trpezi, Lumora"
+     "src": "/images/products/pecat-kolac-sa-prezimenom/1.webp",
+     "alt": "Pečat za slavski kolač sa prezimenom: primer 1 sa prezimenom Jovanović na slavskoj trpezi, Lumora"
     },
     {
-     "src": "/images/products/pecat-sa-prezimenom-kolac-sveti-nikola/2.webp",
-     "alt": "Pečat za slavski kolač sa prezimenom – Sveti Nikola: izgled natpisa (primer)"
+     "src": "/images/products/pecat-kolac-sa-prezimenom/2.webp",
+     "alt": "Pečat za slavski kolač sa prezimenom: primer 2 sa prezimenom Jovanović na slavskoj trpezi, Lumora"
+    },
+    {
+     "src": "/images/products/pecat-kolac-sa-prezimenom/3.webp",
+     "alt": "Pečat za slavski kolač sa prezimenom: primer 3 sa prezimenom Jovanović na slavskoj trpezi, Lumora"
+    },
+    {
+     "src": "/images/products/pecat-kolac-sa-prezimenom/4.webp",
+     "alt": "Pečat za slavski kolač sa prezimenom: primer 4 sa prezimenom Jovanović na slavskoj trpezi, Lumora"
+    },
+    {
+     "src": "/images/products/pecat-kolac-sa-prezimenom/5.webp",
+     "alt": "Pečat za slavski kolač sa prezimenom: izgled natpisa (primer)"
     }
    ],
-   "seoTitle": "Pečat za slavski kolač sa prezimenom – Sveti Nikola | Lumora",
-   "seoDescription": "Personalizovani pečat za slavski kolač: krst, Sveti Nikola i vaše prezime, sa sekačem Ø 80 mm. 890 RSD, dostava po Srbiji.",
+   "seoTitle": "Pečat za slavski kolač sa prezimenom i svecem | Lumora",
+   "seoDescription": "Personalizovani pečat za slavski kolač: vaš svetac ili IC XC NIKA i prezime, sa sekačem Ø 80 mm. 890 RSD, dostava po Srbiji.",
    "keywords": [
     "pečat za slavski kolač sa prezimenom",
     "pečat Sveti Nikola",
-    "personalizovani slavski pečat",
-    "poklon za slavu"
-   ],
-   "copy": {
-    "title": "Pečat za slavski kolač sa prezimenom – Sveti Nikola",
-    "body": [
-     "Na kolaču ostaje krst, Sveti Nikola i vaše prezime, u krugu od 8 cm sa nizom tačkica po ivici. Uz utiskivač dolazi okrugli sekač iste mere.",
-     "Prezime upiši onako kako želiš da piše, ćirilicom ili latinicom, do 16 slova. Svaki pečat se crta posebno za tvoju porudžbinu. Nikoljdan je 19. decembar. Izrada i slanje traju 3–5 radnih dana, a pred praznike 5–7.",
-     "Testo razvaljaj, sekačem Ø 80 mm izreži krug, ostavi sekač u testu, ubaci utiskivač i pritisni. Utiskivač pre toga lagano pospi brašnom. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
-    ],
-    "faq": [
-     {
-      "q": "Ćirilica ili latinica?",
-      "a": "Kako upišeš prezime, tako će pisati na pečatu. Može i jedno i drugo pismo."
-     },
-     {
-      "q": "Koliko slova može prezime?",
-      "a": "Do 16 znakova: slova, razmak i crtica (za dva prezimena)."
-     },
-     {
-      "q": "Kako se koristi?",
-      "a": "Testo razvaljaj, sekačem Ø 80 mm izreži krug, ostavi sekač u testu, ubaci utiskivač i pritisni. Utiskivač pre toga lagano pospi brašnom."
-     },
-     {
-      "q": "Kako se peru?",
-      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako u mašinu za sudove, bez prokuvavanja i dalje od toplote."
-     }
-    ]
-   }
-  },
-  {
-   "category": "modlice",
-   "compareAt": null,
-   "colors": [
-    "white"
-   ],
-   "collection": "modlice",
-   "theme": "slava",
-   "author": "",
-   "featured": false,
-   "bestseller": false,
-   "addedAt": "2026-12-14",
-   "sourceHandle": "",
-   "slug": "pecat-sa-prezimenom-kolac-sveti-sava",
-   "name": "Pečat za slavski kolač sa prezimenom – Sveti Sava",
-   "price": 890,
-   "lead": "Pečat za slavski kolač sa krstom, natpisom Sveti Sava i prezimenom vaše porodice. Ø 80 mm, sa okruglim sekačem.",
-   "forWhom": "Za porodicu koja želi svoje ime na slavskoj trpezi i kao ličan poklon domaćinu za slavu.",
-   "dimension": "Utiskivač i sekač, Ø 80 mm (2 dela)",
-   "pieces": 2,
-   "surname": {
-    "required": true,
-    "extra": 0
-   },
-   "imageNote": "Na slici je primer; pečat izrađujemo sa vašim prezimenom.",
-   "images": [
-    {
-     "src": "/images/products/pecat-sa-prezimenom-kolac-sveti-sava/1.webp",
-     "alt": "Pečat za slavski kolač sa prezimenom – Sveti Sava: primer sa prezimenom Jovanović na slavskoj trpezi, Lumora"
-    },
-    {
-     "src": "/images/products/pecat-sa-prezimenom-kolac-sveti-sava/2.webp",
-     "alt": "Pečat za slavski kolač sa prezimenom – Sveti Sava: izgled natpisa (primer)"
-    }
-   ],
-   "seoTitle": "Pečat za slavski kolač sa prezimenom – Sveti Sava | Lumora",
-   "seoDescription": "Personalizovani pečat za slavski kolač: krst, Sveti Sava i vaše prezime, sa sekačem Ø 80 mm. 890 RSD, dostava po Srbiji.",
-   "keywords": [
-    "pečat za slavski kolač sa prezimenom",
-    "pečat Sveti Sava",
-    "personalizovani slavski pečat",
-    "poklon za slavu"
-   ],
-   "copy": {
-    "title": "Pečat za slavski kolač sa prezimenom – Sveti Sava",
-    "body": [
-     "Na kolaču ostaje krst, Sveti Sava i vaše prezime, u krugu od 8 cm sa nizom tačkica po ivici. Uz utiskivač dolazi okrugli sekač iste mere.",
-     "Prezime upiši onako kako želiš da piše, ćirilicom ili latinicom, do 16 slova. Svaki pečat se crta posebno za tvoju porudžbinu. Savindan je 27. januar. Izrada i slanje traju 3–5 radnih dana, a pred praznike 5–7.",
-     "Testo razvaljaj, sekačem Ø 80 mm izreži krug, ostavi sekač u testu, ubaci utiskivač i pritisni. Utiskivač pre toga lagano pospi brašnom. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
-    ],
-    "faq": [
-     {
-      "q": "Ćirilica ili latinica?",
-      "a": "Kako upišeš prezime, tako će pisati na pečatu. Može i jedno i drugo pismo."
-     },
-     {
-      "q": "Koliko slova može prezime?",
-      "a": "Do 16 znakova: slova, razmak i crtica (za dva prezimena)."
-     },
-     {
-      "q": "Kako se koristi?",
-      "a": "Testo razvaljaj, sekačem Ø 80 mm izreži krug, ostavi sekač u testu, ubaci utiskivač i pritisni. Utiskivač pre toga lagano pospi brašnom."
-     },
-     {
-      "q": "Kako se peru?",
-      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako u mašinu za sudove, bez prokuvavanja i dalje od toplote."
-     }
-    ]
-   }
-  },
-  {
-   "category": "modlice",
-   "compareAt": null,
-   "colors": [
-    "white"
-   ],
-   "collection": "modlice",
-   "theme": "slava",
-   "author": "",
-   "featured": false,
-   "bestseller": false,
-   "addedAt": "2026-12-14",
-   "sourceHandle": "",
-   "slug": "pecat-sa-prezimenom-kolac-jovanjdan",
-   "name": "Pečat za slavski kolač sa prezimenom – Jovanjdan",
-   "price": 890,
-   "lead": "Pečat za slavski kolač sa krstom, natpisom Jovanjdan i prezimenom vaše porodice. Ø 80 mm, sa okruglim sekačem.",
-   "forWhom": "Za porodicu koja želi svoje ime na slavskoj trpezi i kao ličan poklon domaćinu za slavu.",
-   "dimension": "Utiskivač i sekač, Ø 80 mm (2 dela)",
-   "pieces": 2,
-   "surname": {
-    "required": true,
-    "extra": 0
-   },
-   "imageNote": "Na slici je primer; pečat izrađujemo sa vašim prezimenom.",
-   "images": [
-    {
-     "src": "/images/products/pecat-sa-prezimenom-kolac-jovanjdan/1.webp",
-     "alt": "Pečat za slavski kolač sa prezimenom – Jovanjdan: primer sa prezimenom Jovanović na slavskoj trpezi, Lumora"
-    },
-    {
-     "src": "/images/products/pecat-sa-prezimenom-kolac-jovanjdan/2.webp",
-     "alt": "Pečat za slavski kolač sa prezimenom – Jovanjdan: izgled natpisa (primer)"
-    }
-   ],
-   "seoTitle": "Pečat za slavski kolač sa prezimenom – Jovanjdan | Lumora",
-   "seoDescription": "Personalizovani pečat za slavski kolač: krst, Jovanjdan i vaše prezime, sa sekačem Ø 80 mm. 890 RSD, dostava po Srbiji.",
-   "keywords": [
-    "pečat za slavski kolač sa prezimenom",
-    "pečat Jovanjdan",
-    "personalizovani slavski pečat",
-    "poklon za slavu"
-   ],
-   "copy": {
-    "title": "Pečat za slavski kolač sa prezimenom – Jovanjdan",
-    "body": [
-     "Na kolaču ostaje krst, Jovanjdan i vaše prezime, u krugu od 8 cm sa nizom tačkica po ivici. Uz utiskivač dolazi okrugli sekač iste mere.",
-     "Prezime upiši onako kako želiš da piše, ćirilicom ili latinicom, do 16 slova. Svaki pečat se crta posebno za tvoju porudžbinu. Jovanjdan je 20. januar. Izrada i slanje traju 3–5 radnih dana, a pred praznike 5–7.",
-     "Testo razvaljaj, sekačem Ø 80 mm izreži krug, ostavi sekač u testu, ubaci utiskivač i pritisni. Utiskivač pre toga lagano pospi brašnom. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
-    ],
-    "faq": [
-     {
-      "q": "Ćirilica ili latinica?",
-      "a": "Kako upišeš prezime, tako će pisati na pečatu. Može i jedno i drugo pismo."
-     },
-     {
-      "q": "Koliko slova može prezime?",
-      "a": "Do 16 znakova: slova, razmak i crtica (za dva prezimena)."
-     },
-     {
-      "q": "Kako se koristi?",
-      "a": "Testo razvaljaj, sekačem Ø 80 mm izreži krug, ostavi sekač u testu, ubaci utiskivač i pritisni. Utiskivač pre toga lagano pospi brašnom."
-     },
-     {
-      "q": "Kako se peru?",
-      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako u mašinu za sudove, bez prokuvavanja i dalje od toplote."
-     }
-    ]
-   }
-  },
-  {
-   "category": "modlice",
-   "compareAt": null,
-   "colors": [
-    "white"
-   ],
-   "collection": "modlice",
-   "theme": "slava",
-   "author": "",
-   "featured": false,
-   "bestseller": false,
-   "addedAt": "2026-12-14",
-   "sourceHandle": "",
-   "slug": "pecat-sa-prezimenom-kolac-ic-xc-nika",
-   "name": "Pečat za slavski kolač sa prezimenom – IC XC NIKA",
-   "price": 890,
-   "lead": "Pečat za slavski kolač sa krstom, natpisom IC XC NIKA i prezimenom vaše porodice. Ø 80 mm, sa okruglim sekačem.",
-   "forWhom": "Za porodicu koja želi svoje ime na slavskoj trpezi i kao ličan poklon domaćinu za slavu.",
-   "dimension": "Utiskivač i sekač, Ø 80 mm (2 dela)",
-   "pieces": 2,
-   "surname": {
-    "required": true,
-    "extra": 0
-   },
-   "imageNote": "Na slici je primer; pečat izrađujemo sa vašim prezimenom.",
-   "images": [
-    {
-     "src": "/images/products/pecat-sa-prezimenom-kolac-ic-xc-nika/1.webp",
-     "alt": "Pečat za slavski kolač sa prezimenom – IC XC NIKA: primer sa prezimenom Jovanović na slavskoj trpezi, Lumora"
-    },
-    {
-     "src": "/images/products/pecat-sa-prezimenom-kolac-ic-xc-nika/2.webp",
-     "alt": "Pečat za slavski kolač sa prezimenom – IC XC NIKA: izgled natpisa (primer)"
-    }
-   ],
-   "seoTitle": "Pečat za slavski kolač sa prezimenom – IC XC NIKA | Lumora",
-   "seoDescription": "Personalizovani pečat za slavski kolač: krst, IC XC NIKA i vaše prezime, sa sekačem Ø 80 mm. 890 RSD, dostava po Srbiji.",
-   "keywords": [
-    "pečat za slavski kolač sa prezimenom",
-    "pečat IC XC NIKA",
+    "pečat Sveti Jovan",
+    "pečat Sveti Stefan",
+    "pečat Sveti Đorđe",
     "pečat IC XC NI KA",
     "personalizovani slavski pečat",
     "poklon za slavu"
    ],
    "copy": {
-    "title": "Pečat za slavski kolač sa prezimenom – IC XC NIKA",
+    "title": "Pečat za slavski kolač sa prezimenom i svecem",
     "body": [
-     "Na kolaču ostaje krst, IC XC NIKA i vaše prezime, u krugu od 8 cm sa nizom tačkica po ivici. Uz utiskivač dolazi okrugli sekač iste mere.",
-     "Prezime upiši onako kako želiš da piše, ćirilicom ili latinicom, do 16 slova. Svaki pečat se crta posebno za tvoju porudžbinu. Izrada i slanje traju 3–5 radnih dana, a pred praznike 5–7.",
+     "Na kolaču ostaje krst, ime sveca i vaše prezime, u krugu od 8 cm sa nizom tačkica po ivici. Uz utiskivač dolazi okrugli sekač iste mere.",
+     "Svetac po izboru: Sveti Nikola, Sveti Jovan, Sveti Đorđe, Sveti arhanđel Mihailo, Sveti Dimitrije, Sveta Petka, Sveti Sava, Sveti Ilija, Sveti Luka, Sveti Stefan, Sveti Pantelejmon, Sveti Vrači Kozma i Damjan, Sveti Toma, Sveti Trifun, Sveti Ignjatije Bogonosac, Sveti Simeon Mirotočivi, Sveti Vasilije Ostroški, Sveti knez Lazar, Sveti apostol Andrej, Presveta Bogorodica ili natpis IC XC NIKA. Ako je tvoja slava neka druga, izaberi „Drugi svetac“ i upiši natpis. Prezime upiši onako kako želiš da piše, ćirilicom ili latinicom, do 16 slova.",
+     "Svaki pečat se crta posebno za tvoju porudžbinu. Izrada i slanje traju 3–5 radnih dana, a pred praznike 5–7, pa poruči bar 10 dana pre slave.",
      "Testo razvaljaj, sekačem Ø 80 mm izreži krug, ostavi sekač u testu, ubaci utiskivač i pritisni. Utiskivač pre toga lagano pospi brašnom. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
     ],
     "faq": [
      {
+      "q": "Mogu li da dobijem pečat sa svojim svecem?",
+      "a": "Da. Na spisku je 20 svetaca, a ako vašeg nema, izaberite „Drugi svetac“ i upišite ime (do 20 slova)."
+     },
+     {
       "q": "Ćirilica ili latinica?",
-      "a": "Kako upišeš prezime, tako će pisati na pečatu. Može i jedno i drugo pismo."
+      "a": "Kako upišete prezime, tako će pisati na pečatu. Može i jedno i drugo pismo."
      },
      {
       "q": "Koliko slova može prezime?",
@@ -4395,187 +4232,89 @@
    "bestseller": false,
    "addedAt": "2026-12-14",
    "sourceHandle": "",
-   "slug": "pecat-sa-prezimenom-zito-sveti-nikola",
-   "name": "Pečat za žito sa prezimenom – Sveti Nikola (Ø 110 mm)",
+   "slug": "pecat-zito-sa-prezimenom",
+   "name": "Pečat za žito sa prezimenom (Ø 110 mm)",
    "price": 890,
-   "lead": "Pečat za slavsko žito sa natpisom „Srećna slava“, Sveti Nikola i prezimenom porodice. Ø 110 mm, sa drškom.",
+   "lead": "Pečat za slavsko žito sa natpisom „Srećna slava“, imenom vašeg sveca i prezimenom porodice. Ø 110 mm, sa drškom.",
    "forWhom": "Za porodicu koja želi svoje ime na slavskoj trpezi i kao ličan poklon domaćinu za slavu.",
    "dimension": "Pečat Ø 110 mm sa drškom",
    "pieces": 2,
+   "choice": {
+    "label": "Svetac / slava",
+    "values": [
+     "Sveti Nikola",
+     "Sveti Jovan",
+     "Sveti Đorđe",
+     "Sveti arhanđel Mihailo",
+     "Sveti Dimitrije",
+     "Sveta Petka",
+     "Sveti Sava",
+     "Sveti Ilija",
+     "Sveti Luka",
+     "Sveti Stefan",
+     "Sveti Pantelejmon",
+     "Sveti Vrači Kozma i Damjan",
+     "Sveti Toma",
+     "Sveti Trifun",
+     "Sveti Ignjatije Bogonosac",
+     "Sveti Simeon Mirotočivi",
+     "Sveti Vasilije Ostroški",
+     "Sveti knez Lazar",
+     "Sveti apostol Andrej",
+     "Presveta Bogorodica"
+    ],
+    "other": "Drugi svetac"
+   },
    "surname": {
     "required": true,
     "extra": 0
    },
-   "imageNote": "Na slici je primer; pečat izrađujemo sa vašim prezimenom.",
+   "imageNote": "Na slikama su primeri (prezime Jovanović); pečat izrađujemo sa vašim svecem i prezimenom.",
    "images": [
     {
-     "src": "/images/products/pecat-sa-prezimenom-zito-sveti-nikola/1.webp",
-     "alt": "Pečat za žito sa prezimenom – Sveti Nikola (Ø 110 mm): primer sa prezimenom Jovanović na slavskoj trpezi, Lumora"
+     "src": "/images/products/pecat-zito-sa-prezimenom/1.webp",
+     "alt": "Pečat za žito sa prezimenom (Ø 110 mm): primer 1 sa prezimenom Jovanović na slavskoj trpezi, Lumora"
     },
     {
-     "src": "/images/products/pecat-sa-prezimenom-zito-sveti-nikola/2.webp",
-     "alt": "Pečat za žito sa prezimenom – Sveti Nikola (Ø 110 mm): izgled natpisa (primer)"
+     "src": "/images/products/pecat-zito-sa-prezimenom/2.webp",
+     "alt": "Pečat za žito sa prezimenom (Ø 110 mm): primer 2 sa prezimenom Jovanović na slavskoj trpezi, Lumora"
+    },
+    {
+     "src": "/images/products/pecat-zito-sa-prezimenom/3.webp",
+     "alt": "Pečat za žito sa prezimenom (Ø 110 mm): primer 3 sa prezimenom Jovanović na slavskoj trpezi, Lumora"
+    },
+    {
+     "src": "/images/products/pecat-zito-sa-prezimenom/4.webp",
+     "alt": "Pečat za žito sa prezimenom (Ø 110 mm): izgled natpisa (primer)"
     }
    ],
-   "seoTitle": "Pečat za slavsko žito sa prezimenom – Sveti Nikola | Lumora",
-   "seoDescription": "Pečat za slavsko žito sa natpisom „Srećna slava“, Sveti Nikola i vašim prezimenom. Ø 110 mm, sa drškom. 890 RSD.",
+   "seoTitle": "Pečat za slavsko žito sa prezimenom i svecem | Lumora",
+   "seoDescription": "Personalizovani pečat za slavsko žito: „Srećna slava“, vaš svetac i prezime. Ø 110 mm, sa drškom. 890 RSD, dostava po Srbiji.",
    "keywords": [
-    "pečat za slavsko žito",
+    "pečat za slavsko žito sa prezimenom",
     "pečat Sveti Nikola",
+    "pečat Sveti Jovan",
+    "pečat Sveti Stefan",
+    "pečat Sveti Đorđe",
     "personalizovani slavski pečat",
     "poklon za slavu"
    ],
    "copy": {
-    "title": "Pečat za slavsko žito sa prezimenom – Sveti Nikola",
+    "title": "Pečat za slavsko žito sa prezimenom i svecem",
     "body": [
-     "Na žitu ostaje natpis „Срећна слава“, krst sa dva klasa, Sveti Nikola i „Породица“ sa vašim prezimenom, u krugu od 11 cm.",
-     "Prezime upiši onako kako želiš da piše, ćirilicom ili latinicom, do 16 slova. Svaki pečat se crta posebno za tvoju porudžbinu. Nikoljdan je 19. decembar. Izrada i slanje traju 3–5 radnih dana, a pred praznike 5–7.",
+     "Na žitu ostaje natpis „Срећна слава“, krst sa dva klasa, ime sveca i „Породица“ sa vašim prezimenom, u krugu od 11 cm.",
+     "Svetac po izboru: Sveti Nikola, Sveti Jovan, Sveti Đorđe, Sveti arhanđel Mihailo, Sveti Dimitrije, Sveta Petka, Sveti Sava, Sveti Ilija, Sveti Luka, Sveti Stefan, Sveti Pantelejmon, Sveti Vrači Kozma i Damjan, Sveti Toma, Sveti Trifun, Sveti Ignjatije Bogonosac, Sveti Simeon Mirotočivi, Sveti Vasilije Ostroški, Sveti knez Lazar, Sveti apostol Andrej, Presveta Bogorodica. Ako je tvoja slava neka druga, izaberi „Drugi svetac“ i upiši natpis. Prezime upiši onako kako želiš da piše, ćirilicom ili latinicom, do 16 slova.",
+     "Svaki pečat se crta posebno za tvoju porudžbinu. Izrada i slanje traju 3–5 radnih dana, a pred praznike 5–7, pa poruči bar 10 dana pre slave.",
      "Žito poravnaj i pospi šećerom u prahu, pa pečat lagano spusti i podigni ravno naviše. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
     ],
     "faq": [
      {
-      "q": "Ćirilica ili latinica?",
-      "a": "Kako upišeš prezime, tako će pisati na pečatu. Može i jedno i drugo pismo."
+      "q": "Mogu li da dobijem pečat sa svojim svecem?",
+      "a": "Da. Na spisku je 20 svetaca, a ako vašeg nema, izaberite „Drugi svetac“ i upišite ime (do 20 slova)."
      },
-     {
-      "q": "Koliko slova može prezime?",
-      "a": "Do 16 znakova: slova, razmak i crtica (za dva prezimena)."
-     },
-     {
-      "q": "Kako se koristi?",
-      "a": "Žito poravnaj i pospi šećerom u prahu, pa pečat lagano spusti i podigni ravno naviše."
-     },
-     {
-      "q": "Kako se peru?",
-      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako u mašinu za sudove, bez prokuvavanja i dalje od toplote."
-     }
-    ]
-   }
-  },
-  {
-   "category": "modlice",
-   "compareAt": null,
-   "colors": [
-    "white"
-   ],
-   "collection": "modlice",
-   "theme": "slava",
-   "author": "",
-   "featured": false,
-   "bestseller": false,
-   "addedAt": "2026-12-14",
-   "sourceHandle": "",
-   "slug": "pecat-sa-prezimenom-zito-sveti-sava",
-   "name": "Pečat za žito sa prezimenom – Sveti Sava (Ø 110 mm)",
-   "price": 890,
-   "lead": "Pečat za slavsko žito sa natpisom „Srećna slava“, Sveti Sava i prezimenom porodice. Ø 110 mm, sa drškom.",
-   "forWhom": "Za porodicu koja želi svoje ime na slavskoj trpezi i kao ličan poklon domaćinu za slavu.",
-   "dimension": "Pečat Ø 110 mm sa drškom",
-   "pieces": 2,
-   "surname": {
-    "required": true,
-    "extra": 0
-   },
-   "imageNote": "Na slici je primer; pečat izrađujemo sa vašim prezimenom.",
-   "images": [
-    {
-     "src": "/images/products/pecat-sa-prezimenom-zito-sveti-sava/1.webp",
-     "alt": "Pečat za žito sa prezimenom – Sveti Sava (Ø 110 mm): primer sa prezimenom Jovanović na slavskoj trpezi, Lumora"
-    },
-    {
-     "src": "/images/products/pecat-sa-prezimenom-zito-sveti-sava/2.webp",
-     "alt": "Pečat za žito sa prezimenom – Sveti Sava (Ø 110 mm): izgled natpisa (primer)"
-    }
-   ],
-   "seoTitle": "Pečat za slavsko žito sa prezimenom – Sveti Sava | Lumora",
-   "seoDescription": "Pečat za slavsko žito sa natpisom „Srećna slava“, Sveti Sava i vašim prezimenom. Ø 110 mm, sa drškom. 890 RSD.",
-   "keywords": [
-    "pečat za slavsko žito",
-    "pečat Sveti Sava",
-    "personalizovani slavski pečat",
-    "poklon za slavu"
-   ],
-   "copy": {
-    "title": "Pečat za slavsko žito sa prezimenom – Sveti Sava",
-    "body": [
-     "Na žitu ostaje natpis „Срећна слава“, krst sa dva klasa, Sveti Sava i „Породица“ sa vašim prezimenom, u krugu od 11 cm.",
-     "Prezime upiši onako kako želiš da piše, ćirilicom ili latinicom, do 16 slova. Svaki pečat se crta posebno za tvoju porudžbinu. Savindan je 27. januar. Izrada i slanje traju 3–5 radnih dana, a pred praznike 5–7.",
-     "Žito poravnaj i pospi šećerom u prahu, pa pečat lagano spusti i podigni ravno naviše. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
-    ],
-    "faq": [
      {
       "q": "Ćirilica ili latinica?",
-      "a": "Kako upišeš prezime, tako će pisati na pečatu. Može i jedno i drugo pismo."
-     },
-     {
-      "q": "Koliko slova može prezime?",
-      "a": "Do 16 znakova: slova, razmak i crtica (za dva prezimena)."
-     },
-     {
-      "q": "Kako se koristi?",
-      "a": "Žito poravnaj i pospi šećerom u prahu, pa pečat lagano spusti i podigni ravno naviše."
-     },
-     {
-      "q": "Kako se peru?",
-      "a": "Ručno i isključivo mlakom vodom, uz malo blagog deterdženta i mekanu četkicu, pa se odmah osuše. Nikako u mašinu za sudove, bez prokuvavanja i dalje od toplote."
-     }
-    ]
-   }
-  },
-  {
-   "category": "modlice",
-   "compareAt": null,
-   "colors": [
-    "white"
-   ],
-   "collection": "modlice",
-   "theme": "slava",
-   "author": "",
-   "featured": false,
-   "bestseller": false,
-   "addedAt": "2026-12-14",
-   "sourceHandle": "",
-   "slug": "pecat-sa-prezimenom-zito-jovanjdan",
-   "name": "Pečat za žito sa prezimenom – Jovanjdan (Ø 110 mm)",
-   "price": 890,
-   "lead": "Pečat za slavsko žito sa natpisom „Srećna slava“, Jovanjdan i prezimenom porodice. Ø 110 mm, sa drškom.",
-   "forWhom": "Za porodicu koja želi svoje ime na slavskoj trpezi i kao ličan poklon domaćinu za slavu.",
-   "dimension": "Pečat Ø 110 mm sa drškom",
-   "pieces": 2,
-   "surname": {
-    "required": true,
-    "extra": 0
-   },
-   "imageNote": "Na slici je primer; pečat izrađujemo sa vašim prezimenom.",
-   "images": [
-    {
-     "src": "/images/products/pecat-sa-prezimenom-zito-jovanjdan/1.webp",
-     "alt": "Pečat za žito sa prezimenom – Jovanjdan (Ø 110 mm): primer sa prezimenom Jovanović na slavskoj trpezi, Lumora"
-    },
-    {
-     "src": "/images/products/pecat-sa-prezimenom-zito-jovanjdan/2.webp",
-     "alt": "Pečat za žito sa prezimenom – Jovanjdan (Ø 110 mm): izgled natpisa (primer)"
-    }
-   ],
-   "seoTitle": "Pečat za slavsko žito sa prezimenom – Jovanjdan | Lumora",
-   "seoDescription": "Pečat za slavsko žito sa natpisom „Srećna slava“, Jovanjdan i vašim prezimenom. Ø 110 mm, sa drškom. 890 RSD.",
-   "keywords": [
-    "pečat za slavsko žito",
-    "pečat Jovanjdan",
-    "personalizovani slavski pečat",
-    "poklon za slavu"
-   ],
-   "copy": {
-    "title": "Pečat za slavsko žito sa prezimenom – Jovanjdan",
-    "body": [
-     "Na žitu ostaje natpis „Срећна слава“, krst sa dva klasa, Jovanjdan i „Породица“ sa vašim prezimenom, u krugu od 11 cm.",
-     "Prezime upiši onako kako želiš da piše, ćirilicom ili latinicom, do 16 slova. Svaki pečat se crta posebno za tvoju porudžbinu. Jovanjdan je 20. januar. Izrada i slanje traju 3–5 radnih dana, a pred praznike 5–7.",
-     "Žito poravnaj i pospi šećerom u prahu, pa pečat lagano spusti i podigni ravno naviše. Peru se ručno, isključivo mlakom vodom, i nikako se ne stavljaju u mašinu za sudove."
-    ],
-    "faq": [
-     {
-      "q": "Ćirilica ili latinica?",
-      "a": "Kako upišeš prezime, tako će pisati na pečatu. Može i jedno i drugo pismo."
+      "a": "Kako upišete prezime, tako će pisati na pečatu. Može i jedno i drugo pismo."
      },
      {
       "q": "Koliko slova može prezime?",

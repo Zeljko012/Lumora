@@ -1,5 +1,5 @@
 {
- "version": 149740400,
+ "version": 145184377,
  "products": [
   {
    "slug": "arch-vaza",
@@ -3537,6 +3537,32 @@
     }
    ],
    "image": "images/products/pecat-sa-prezimenom-zito-jovanjdan/1.webp"
+  },
+  {
+   "slug": "pecat-kolac-sa-prezimenom",
+   "name": "Pečat za slavski kolač sa prezimenom",
+   "category": "modlice",
+   "price": 890,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/pecat-kolac-sa-prezimenom/1.webp"
+  },
+  {
+   "slug": "pecat-zito-sa-prezimenom",
+   "name": "Pečat za žito sa prezimenom (Ø 110 mm)",
+   "category": "modlice",
+   "price": 890,
+   "colors": [
+    {
+     "key": "white",
+     "label": "bela"
+    }
+   ],
+   "image": "images/products/pecat-zito-sa-prezimenom/1.webp"
   }
  ]
 }

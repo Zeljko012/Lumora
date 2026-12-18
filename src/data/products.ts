@@ -5,7 +5,7 @@
 
 import { NOVO_PRODUCTS } from "./novo";
 import { MODLICE_PRODUCTS, MODLICE_THEME_OF } from "./modlice";
-import type { SurnameConfig } from "../lib/personal";
+import type { ChoiceConfig, SurnameConfig } from "../lib/personal";
 
 export type Category = "vaze" | "figure" | "svecnjaci" | "dom" | "modlice";
 
@@ -71,7 +71,7 @@ export interface Product {
   /** prezime porodice na pečatu (obavezno ili uz doplatu) */
   surname?: SurnameConfig;
   /** izbor koji kupac mora da napravi (npr. svetac) */
-  choice?: { label: string; values: string[] };
+  choice?: ChoiceConfig;
   sourceHandle: string;
 }
 

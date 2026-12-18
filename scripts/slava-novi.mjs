@@ -34,15 +34,16 @@ const SAINTS = [
   [35, "presveta-bogorodica", "Presveta Bogorodica", "Presvete Bogorodice", "Mala Gospojina", "21. septembar", "Presveta Bogorodica sa malim Hristom u naručju"],
 ];
 
-// [folder, slug, "kolac" | "zito", natpis u nazivu, datum (ili ""), slava (ili "")]
+// Pečati sa prezimenom (18.12.2026): po jedan proizvod za kolač i za žito, svetac se bira pri poručivanju.
+// photos = folderi "Slavski model N" čije fotografije idu u galeriju (prva je glavna; njen crtež je poslednja slika)
 const STAMPS = [
-  [36, "pecat-sa-prezimenom-kolac-sveti-nikola", "kolac", "Sveti Nikola", "19. decembar", "Nikoljdan"],
-  [37, "pecat-sa-prezimenom-kolac-sveti-sava", "kolac", "Sveti Sava", "27. januar", "Savindan"],
-  [38, "pecat-sa-prezimenom-kolac-jovanjdan", "kolac", "Jovanjdan", "20. januar", "Jovanjdan"],
-  [39, "pecat-sa-prezimenom-kolac-ic-xc-nika", "kolac", "IC XC NIKA", "", ""],
-  [40, "pecat-sa-prezimenom-zito-sveti-nikola", "zito", "Sveti Nikola", "19. decembar", "Nikoljdan"],
-  [41, "pecat-sa-prezimenom-zito-sveti-sava", "zito", "Sveti Sava", "27. januar", "Savindan"],
-  [42, "pecat-sa-prezimenom-zito-jovanjdan", "zito", "Jovanjdan", "20. januar", "Jovanjdan"],
+  { slug: "pecat-kolac-sa-prezimenom", kind: "kolac", photos: [36, 37, 38, 39] },
+  { slug: "pecat-zito-sa-prezimenom", kind: "zito", photos: [40, 41, 42] },
+];
+// stari pojedinačni pečati (preusmereni u vercel.json): slug ostaje među modlicama zbog korpi napravljenih pre promene
+export const RETIRED = [
+  ...["sveti-nikola", "sveti-sava", "jovanjdan", "ic-xc-nika"].map((x) => `pecat-sa-prezimenom-kolac-${x}`),
+  ...["sveti-nikola", "sveti-sava", "jovanjdan"].map((x) => `pecat-sa-prezimenom-zito-${x}`),
 ];
 
 const M = {
@@ -182,39 +183,49 @@ export function slavaNovi({ colors, careShort, careFaq, priceOf }) {
     });
   });
 
-  const stamps = STAMPS.map(([, slug, kind, label, date, slava]) => {
+  const saintNames = SAINTS.map((s) => s[2]);
+  const stamps = STAMPS.map(({ slug, kind, photos }) => {
     const kolac = kind === "kolac";
-    const name = kolac ? `Pečat za slavski kolač sa prezimenom – ${label}` : `Pečat za žito sa prezimenom – ${label} (Ø 110 mm)`;
-    const title = kolac ? `Pečat za slavski kolač sa prezimenom – ${label}` : `Pečat za slavsko žito sa prezimenom – ${label}`;
+    const name = kolac ? "Pečat za slavski kolač sa prezimenom" : "Pečat za žito sa prezimenom (Ø 110 mm)";
+    const title = kolac ? "Pečat za slavski kolač sa prezimenom i svecem" : "Pečat za slavsko žito sa prezimenom i svecem";
     const desc = kolac
-      ? `Personalizovani pečat za slavski kolač: krst, ${label} i vaše prezime, sa sekačem Ø 80 mm. ${rsd(STAMP_PRICE)}, dostava po Srbiji.`
-      : `Pečat za slavsko žito sa natpisom „Srećna slava“, ${label} i vašim prezimenom. Ø 110 mm, sa drškom. ${rsd(STAMP_PRICE)}.`;
+      ? `Personalizovani pečat za slavski kolač: vaš svetac ili IC XC NIKA i prezime, sa sekačem Ø 80 mm. ${rsd(STAMP_PRICE)}, dostava po Srbiji.`
+      : `Personalizovani pečat za slavsko žito: „Srećna slava“, vaš svetac i prezime. Ø 110 mm, sa drškom. ${rsd(STAMP_PRICE)}, dostava po Srbiji.`;
     checkSeo(title, desc);
+    const values = kolac ? [...saintNames, "IC XC NIKA"] : saintNames;
     const use = kolac
       ? USE_STAMP
       : "Žito poravnaj i pospi šećerom u prahu, pa pečat lagano spusti i podigni ravno naviše.";
+    const list = `${saintNames.join(", ")}${kolac ? " ili natpis IC XC NIKA" : ""}`;
     return base({
       slug,
       name,
       price: STAMP_PRICE,
       lead: kolac
-        ? `Pečat za slavski kolač sa krstom, ${label === "IC XC NIKA" ? "natpisom IC XC NIKA" : `natpisom ${label}`} i prezimenom vaše porodice. Ø 80 mm, sa okruglim sekačem.`
-        : `Pečat za slavsko žito sa natpisom „Srećna slava“, ${label} i prezimenom porodice. Ø 110 mm, sa drškom.`,
+        ? "Pečat za slavski kolač sa krstom, imenom vašeg sveca (ili IC XC NIKA) i prezimenom porodice. Ø 80 mm, sa okruglim sekačem."
+        : "Pečat za slavsko žito sa natpisom „Srećna slava“, imenom vašeg sveca i prezimenom porodice. Ø 110 mm, sa drškom.",
       forWhom: "Za porodicu koja želi svoje ime na slavskoj trpezi i kao ličan poklon domaćinu za slavu.",
       dimension: kolac ? "Utiskivač i sekač, Ø 80 mm (2 dela)" : "Pečat Ø 110 mm sa drškom",
       pieces: 2,
+      choice: { label: "Svetac / slava", values, other: "Drugi svetac" },
       surname: { required: true, extra: 0 },
-      imageNote: "Na slici je primer; pečat izrađujemo sa vašim prezimenom.",
+      imageNote: "Na slikama su primeri (prezime Jovanović); pečat izrađujemo sa vašim svecem i prezimenom.",
       images: [
-        { src: `/images/products/${slug}/1.webp`, alt: `${name}: primer sa prezimenom Jovanović na slavskoj trpezi, Lumora` },
-        { src: `/images/products/${slug}/2.webp`, alt: `${name}: izgled natpisa (primer)` },
+        ...photos.map((_, i) => ({
+          src: `/images/products/${slug}/${i + 1}.webp`,
+          alt: `${name}: primer ${i + 1} sa prezimenom Jovanović na slavskoj trpezi, Lumora`,
+        })),
+        { src: `/images/products/${slug}/${photos.length + 1}.webp`, alt: `${name}: izgled natpisa (primer)` },
       ],
       seoTitle: `${title} | Lumora`,
       seoDescription: desc,
       keywords: [
-        kolac ? "pečat za slavski kolač sa prezimenom" : "pečat za slavsko žito",
-        `pečat ${label}`,
-        ...(label === "IC XC NIKA" ? ["pečat IC XC NI KA"] : []),
+        kolac ? "pečat za slavski kolač sa prezimenom" : "pečat za slavsko žito sa prezimenom",
+        "pečat Sveti Nikola",
+        "pečat Sveti Jovan",
+        "pečat Sveti Stefan",
+        "pečat Sveti Đorđe",
+        ...(kolac ? ["pečat IC XC NI KA"] : []),
         "personalizovani slavski pečat",
         "poklon za slavu",
       ],
@@ -222,13 +233,15 @@ export function slavaNovi({ colors, careShort, careFaq, priceOf }) {
         title,
         body: [
           kolac
-            ? `Na kolaču ostaje krst, ${label} i vaše prezime, u krugu od 8 cm sa nizom tačkica po ivici. Uz utiskivač dolazi okrugli sekač iste mere.`
-            : `Na žitu ostaje natpis „Срећна слава“, krst sa dva klasa, ${label} i „Породица“ sa vašim prezimenom, u krugu od 11 cm.`,
-          `Prezime upiši onako kako želiš da piše, ćirilicom ili latinicom, do 16 slova. Svaki pečat se crta posebno za tvoju porudžbinu. ${slava ? `${slava} je ${date}. ` : ""}${TIMING}.`,
+            ? "Na kolaču ostaje krst, ime sveca i vaše prezime, u krugu od 8 cm sa nizom tačkica po ivici. Uz utiskivač dolazi okrugli sekač iste mere."
+            : "Na žitu ostaje natpis „Срећна слава“, krst sa dva klasa, ime sveca i „Породица“ sa vašim prezimenom, u krugu od 11 cm.",
+          `Svetac po izboru: ${list}. Ako je tvoja slava neka druga, izaberi „Drugi svetac“ i upiši natpis. Prezime upiši onako kako želiš da piše, ćirilicom ili latinicom, do 16 slova.`,
+          `Svaki pečat se crta posebno za tvoju porudžbinu. ${TIMING}, pa poruči bar 10 dana pre slave.`,
           `${use} ${careShort}`,
         ],
         faq: [
-          { q: "Ćirilica ili latinica?", a: "Kako upišeš prezime, tako će pisati na pečatu. Može i jedno i drugo pismo." },
+          { q: "Mogu li da dobijem pečat sa svojim svecem?", a: "Da. Na spisku je 20 svetaca, a ako vašeg nema, izaberite „Drugi svetac“ i upišite ime (do 20 slova)." },
+          { q: "Ćirilica ili latinica?", a: "Kako upišete prezime, tako će pisati na pečatu. Može i jedno i drugo pismo." },
           { q: "Koliko slova može prezime?", a: "Do 16 znakova: slova, razmak i crtica (za dva prezimena)." },
           { q: "Kako se koristi?", a: use },
           careFaq,
@@ -237,7 +250,6 @@ export function slavaNovi({ colors, careShort, careFaq, priceOf }) {
     });
   });
 
-  const saintNames = SAINTS.map((s) => s[2]);
   const sets = SETS.map((s) => {
     const items = [
       ...(s.saint ? [{ slug: "", name: "Svetac po izboru (utiskivač i sekač Ø 80 mm)", price: SAINT_PRICE }] : []),
@@ -303,30 +315,36 @@ export async function slavaNoveSlike(sharp, src, out) {
     const { data } = await sharp(file).extract({ left: 2, top: 2, width: 1, height: 1 }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
     return { r: data[0], g: data[1], b: data[2] };
   };
-  const single = async (folder, slug, mode) => {
+  const single = async (folder, slug) => {
     const dir = path.join(out, slug);
     fs.mkdirSync(dir, { recursive: true });
     const d = dirOf(`Slavski model ${folder} - `);
     const photo = path.join(d, "Slika - pozadina.jpeg");
-    let main;
-    if (mode === "svetac") {
-      // ceo kadar (utiskivač, sekač, kolačić); platno se gore i dole produži ogledalom
-      const sq = await sharp(photo).resize(1100, 1100).toBuffer();
-      main = await sharp(sq).extend({ top: 165, bottom: 110, extendWith: "mirror" }).toBuffer();
-    } else {
-      const m = await sharp(photo).metadata();
-      main = await sharp(photo)
-        .extract({ left: Math.round(m.width * 0.07), top: 0, width: Math.round(m.height * 0.8), height: m.height })
-        .resize(1100, 1375)
-        .toBuffer();
-    }
+    // ceo kadar (utiskivač, sekač, kolačić); platno se gore i dole produži ogledalom
+    const sq = await sharp(photo).resize(1100, 1100).toBuffer();
+    const main = await sharp(sq).extend({ top: 165, bottom: 110, extendWith: "mirror" }).toBuffer();
     await save(main, dir, 1);
     const drawing = path.join(d, "Slika.jpeg");
     const second = await sharp(drawing).resize(1100, 1375, { fit: "contain", background: await corner(drawing) }).toBuffer();
     await save(second, dir, 2);
   };
-  for (const [n, key] of SAINTS) await single(n, `${key}-pecat-za-slavski-kolac`, "svetac");
-  for (const [n, slug] of STAMPS) await single(n, slug, "prezime");
+  for (const [n, key] of SAINTS) await single(n, `${key}-pecat-za-slavski-kolac`);
+  for (const { slug, photos } of STAMPS) {
+    const dir = path.join(out, slug);
+    fs.mkdirSync(dir, { recursive: true });
+    for (const [i, folder] of photos.entries()) {
+      const photo = path.join(dirOf(`Slavski model ${folder} - `), "Slika - pozadina.jpeg");
+      const m = await sharp(photo).metadata();
+      const main = await sharp(photo)
+        .extract({ left: Math.round(m.width * 0.07), top: 0, width: Math.round(m.height * 0.8), height: m.height })
+        .resize(1100, 1375)
+        .toBuffer();
+      await save(main, dir, i + 1);
+    }
+    const drawing = path.join(dirOf(`Slavski model ${photos[0]} - `), "Slika.jpeg");
+    const last = await sharp(drawing).resize(1100, 1375, { fit: "contain", background: await corner(drawing) }).toBuffer();
+    await save(last, dir, photos.length + 1);
+  }
 
   for (const s of SETS) {
     const dir = path.join(out, s.slug);
