@@ -13,6 +13,22 @@ export interface SurnameConfig {
   extra: number;
   /** do ovog trenutka prezime je besplatno */
   freeUntil?: string;
+  /** pečat za žito: prezime duže od toliko slova piše se samo, bez reči "Porodica" */
+  familyMax?: number;
+}
+
+/** Broje se samo slova prezimena (bez razmaka i crtice); reč "Porodica" na početku se ne računa. */
+export function surnameLetters(s: string): number {
+  return (cleanSurname(s).replace(/^(породица|porodica)\s+/iu, "").match(/\p{L}/gu) ?? []).length;
+}
+
+/** Tekst koji će pisati u donjem luku pečata za žito (null dok prezime nije upisano). */
+export function stampSurnameText(s: string, familyMax: number): string | null {
+  const name = cleanSurname(s).replace(/^(породица|porodica)\s+/iu, "");
+  if (!name) return null;
+  const up = name.toLocaleUpperCase("sr");
+  if (surnameLetters(name) > familyMax) return up;
+  return `${/\p{Script=Cyrillic}/u.test(name) ? "ПОРОДИЦА" : "PORODICA"} ${up}`;
 }
 
 /** Doplata za upisano prezime u datom trenutku. */

@@ -4267,9 +4267,10 @@
    },
    "surname": {
     "required": true,
-    "extra": 0
+    "extra": 0,
+    "familyMax": 8
    },
-   "imageNote": "Na slikama su primeri (prezime Jovanović); pečat izrađujemo sa vašim svecem i prezimenom.",
+   "imageNote": "Na slikama su primeri (prezime Jovanović); pečat izrađujemo sa vašim svecem i prezimenom. Kod prezimena dužih od 8 slova na pečatu piše samo prezime (bez reči „Porodica“), da bi slova bila krupnija i otisak jasniji.",
    "images": [
     {
      "src": "/images/products/pecat-zito-sa-prezimenom/1.webp",

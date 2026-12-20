@@ -334,6 +334,9 @@ const gallery = p.images.map((im) => ({
                 <small>
                   Do {SURNAME_MAX} slova, ćirilica ili latinica. Kako upišeš, tako će pisati. Pečat sa prezimenom se ne može vratiti,
                   osim ako stigne oštećen ili pogrešan.
+                  {p.surname.familyMax && (
+                    <span class="pers__rule"> Kod prezimena dužih od {p.surname.familyMax} slova na pečatu piše samo prezime (bez reči „Porodica“), da bi slova bila krupnija i otisak jasniji.</span>
+                  )}
                   {p.surname.extra > 0 && (
                     <>
                       <b data-surname-free> Pečat sa prezimenom je gratis uz set do 12. januara.</b>
@@ -341,6 +344,7 @@ const gallery = p.images.map((im) => ({
                     </>
                   )}
                 </small>
+                {p.surname.familyMax && <small class="pers__preview" data-stamp-preview hidden />}
               </label>
             )
           }
@@ -744,6 +748,13 @@ const gallery = p.images.map((im) => ({
     font-size: 0.8rem;
     line-height: 1.45;
   }
+  .pers__rule {
+    display: block;
+    margin-top: 0.25rem;
+  }
+  .pers__preview {
+    margin-top: 0.15rem;
+  }
   .pers small b {
     color: var(--accent);
   }
@@ -997,7 +1008,7 @@ const gallery = p.images.map((im) => ({
   import { addItem } from "../../lib/cart";
   import { px } from "../../lib/pixel";
   import { salePrice } from "../../lib/sale";
-  import { cleanSurname, validSurname, validCustomChoice, surnameExtra, personalName } from "../../lib/personal";
+  import { cleanSurname, validSurname, validCustomChoice, surnameExtra, personalName, stampSurnameText } from "../../lib/personal";
 
   // ── Galerija ────────────────────────────────────────────────────────
   const gallery = document.querySelector<HTMLElement>("[data-gallery]");
@@ -1110,6 +1121,20 @@ const gallery = p.images.map((im) => ({
       const paid = surnameExtra(JSON.parse(form.dataset.personal).surname) > 0;
       form.querySelector<HTMLElement>("[data-surname-free]")?.toggleAttribute("hidden", paid);
       form.querySelector<HTMLElement>("[data-surname-paid]")?.toggleAttribute("hidden", !paid);
+    }
+
+    // pečat za žito: pregled natpisa u donjem luku, dok kupac kuca prezime
+    const preview = form.querySelector<HTMLElement>("[data-stamp-preview]");
+    const surnameInput = form.querySelector<HTMLInputElement>('input[name="surname"]');
+    if (preview && surnameInput && form.dataset.personal) {
+      const max = JSON.parse(form.dataset.personal).surname?.familyMax;
+      const show = () => {
+        const t = max ? stampSurnameText(surnameInput.value, max) : null;
+        preview.hidden = !t;
+        if (t) preview.innerHTML = `Na pečatu: <b></b>`, (preview.querySelector("b") as HTMLElement).textContent = t;
+      };
+      surnameInput.addEventListener("input", show);
+      show();
     }
 
     form.addEventListener("submit", (e) => {

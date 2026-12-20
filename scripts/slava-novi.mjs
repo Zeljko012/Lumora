@@ -208,8 +208,8 @@ export function slavaNovi({ colors, careShort, careFaq, priceOf }) {
       dimension: kolac ? "Utiskivač i sekač, Ø 80 mm (2 dela)" : "Pečat Ø 110 mm sa drškom",
       pieces: 2,
       choice: { label: "Svetac / slava", values, other: "Drugi svetac" },
-      surname: { required: true, extra: 0 },
-      imageNote: "Na slikama su primeri (prezime Jovanović); pečat izrađujemo sa vašim svecem i prezimenom.",
+      surname: { required: true, extra: 0, ...(kolac ? {} : { familyMax: 8 }) },
+      imageNote: `Na slikama su primeri (prezime Jovanović); pečat izrađujemo sa vašim svecem i prezimenom.${kolac ? "" : " Kod prezimena dužih od 8 slova na pečatu piše samo prezime (bez reči „Porodica“), da bi slova bila krupnija i otisak jasniji."}`,
       images: [
         ...photos.map((_, i) => ({
           src: `/images/products/${slug}/${i + 1}.webp`,
