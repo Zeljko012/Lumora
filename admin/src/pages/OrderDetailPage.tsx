@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, DEFAULT_SETTINGS } from '../db'
 import { Icon } from '../components/Icon'
@@ -29,10 +29,14 @@ import { dateTime, money } from '../lib/format'
 import type { Order, OrderStatus } from '../types'
 import { Loading } from '../components/Guard'
 import { Thumb, useItemImage } from '../components/ItemThumb'
+import { ImageViewer } from '../components/ImageViewer'
 
 export default function OrderDetailPage() {
   const { id } = useParams()
   const nav = useNavigate()
+  // slika preko celog ekrana je korak u istoriji, pa je dugme „nazad“ na telefonu zatvara umesto da izađe iz porudžbine
+  const location = useLocation()
+  const zoomId = (location.state as { zoom?: string } | null)?.zoom
   const { confirm, toast } = useUi()
   const order = useLiveQuery(() => db.orders.get(id!), [id])
   const imageOf = useItemImage()
@@ -225,21 +229,32 @@ export default function OrderDetailPage() {
         <div className="check-list">
           {order.items.map((i) => (
             <div key={i.id} className={`check-item ${i.packed ? 'on' : i.made ? 'made' : ''}`}>
-              <button type="button" className="check-row" onClick={() => toggle(i.id)} aria-pressed={i.packed}>
-                <span className="box">
-                  <Icon name="check" />
-                </span>
-                <Thumb src={imageOf(i)} size={56} />
-                <span className="main">
-                  <span className="name" style={{ display: 'block' }}>
-                    {i.title}
+              <div className="check-row">
+                <button type="button" className="row-btn" onClick={() => toggle(i.id)} aria-pressed={i.packed} aria-label={`Spakovano: ${i.title}`}>
+                  <span className="box">
+                    <Icon name="check" />
                   </span>
-                  <span className="opts">
-                    <ColorLines color={i.color} size={i.size} />
+                </button>
+                {imageOf(i) ? (
+                  <button type="button" className="zoom-btn" onClick={() => nav(location.pathname, { state: { zoom: i.id } })} aria-label={`Uvećaj sliku: ${i.title}`}>
+                    <Thumb src={imageOf(i)} size={64} />
+                    <Icon name="search" />
+                  </button>
+                ) : (
+                  <Thumb src="" size={64} />
+                )}
+                <button type="button" className="row-btn grow" onClick={() => toggle(i.id)} aria-pressed={i.packed}>
+                  <span className="main">
+                    <span className="name" style={{ display: 'block' }}>
+                      {i.title}
+                    </span>
+                    <span className="opts">
+                      <ColorLines color={i.color} size={i.size} />
+                    </span>
                   </span>
-                </span>
-                <span className="qty">×{i.qty}</span>
-              </button>
+                  <span className="qty">×{i.qty}</span>
+                </button>
+              </div>
               {!i.packed && (
                 <button type="button" className="made-btn" onClick={() => toggleMade(i.id, !i.made)} aria-pressed={!!i.made}>
                   {i.made ? (
@@ -255,6 +270,12 @@ export default function OrderDetailPage() {
           ))}
         </div>
       </div>
+
+      {order.items
+        .filter((i) => i.id === zoomId && imageOf(i))
+        .map((i) => (
+          <ImageViewer key={i.id} src={imageOf(i)} title={i.title} note={[i.color, i.size, `×${i.qty}`].filter(Boolean).join(' · ')} onClose={() => nav(-1)} />
+        ))}
 
       {/* ---------- iznosi ---------- */}
       <div className="section">
