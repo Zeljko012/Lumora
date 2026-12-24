@@ -85,24 +85,26 @@ const productLd = {
       applicableCountry: "RS",
       ...(p.surname?.required
         ? { returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted" }
-        : { returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: 14 }),
+        : {
+            returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+            merchantReturnDays: 14,
+            returnMethod: "https://schema.org/ReturnByMail",
+          }),
     },
-    // shippingDetails namerno izostavljen dok cena dostave nije konačna
-    // (nema još potpisan ugovor sa kurirskom službom) — izuzev za besplatnu dostavu.
-    ...(p.price >= (modl ? SITE.freeShippingThresholdModlice : SITE.freeShippingThreshold)
-      ? {
-          shippingDetails: {
-            "@type": "OfferShippingDetails",
-            shippingRate: { "@type": "MonetaryAmount", value: 0, currency: SITE.currency },
-            shippingDestination: { "@type": "DefinedRegion", addressCountry: "RS" },
-            deliveryTime: {
-              "@type": "ShippingDeliveryTime",
-              handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitCode: "DAY" },
-              transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 4, unitCode: "DAY" },
-            },
-          },
-        }
-      : {}),
+    // Rok: 2–5 dana izrada + 1–2 dana dostava = 3–7 (kao na sajtu). Cena dostave se navodi samo kad je besplatna,
+    // jer cena kurirske službe još nije poznata.
+    shippingDetails: {
+      "@type": "OfferShippingDetails",
+      ...(p.price >= (modl ? SITE.freeShippingThresholdModlice : SITE.freeShippingThreshold)
+        ? { shippingRate: { "@type": "MonetaryAmount", value: 0, currency: SITE.currency } }
+        : {}),
+      shippingDestination: { "@type": "DefinedRegion", addressCountry: "RS" },
+      deliveryTime: {
+        "@type": "ShippingDeliveryTime",
+        handlingTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 5, unitCode: "DAY" },
+        transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitCode: "DAY" },
+      },
+    },
   },
 };
 
@@ -123,7 +125,7 @@ const gallery = p.images.map((im) => ({
   description={p.seoDescription}
   image={p.images[0]?.src}
   type="product"
-  jsonLd={[productLd, faqLd]}
+  jsonLd={p.noAds ? [faqLd] : [productLd, faqLd]}
   section={modl ? "modlice" : "dekoracija"}
 >
   <div class="container">
@@ -509,6 +511,18 @@ const gallery = p.images.map((im) => ({
       )
     }
   </div>
+  <script>
+    // Tokom akcije Google treba da vidi istu cenu kao kupac
+    import { saleOn, salePrice } from "../../lib/sale";
+    if (saleOn()) {
+      for (const el of document.querySelectorAll('script[type="application/ld+json"]')) {
+        const data = JSON.parse(el.textContent ?? "{}");
+        if (data["@type"] !== "Product") continue;
+        data.offers.price = salePrice(data.offers.price);
+        el.textContent = JSON.stringify(data);
+      }
+    }
+  </script>
 </Base>
 
 <style>
