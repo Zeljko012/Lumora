@@ -4,6 +4,16 @@
   "buildCommand": "npm run build",
   "redirects": [
     {
+      "source": "/proizvod/merry-christmas-natpis-medenjaci",
+      "destination": "/kategorija/figure/",
+      "permanent": false
+    },
+    {
+      "source": "/proizvod/merry-christmas-natpis-medenjaci/",
+      "destination": "/kategorija/figure/",
+      "permanent": false
+    },
+    {
       "source": "/proizvod/pecat-sa-prezimenom-kolac-:svetac",
       "destination": "/proizvod/pecat-kolac-sa-prezimenom/",
       "permanent": true

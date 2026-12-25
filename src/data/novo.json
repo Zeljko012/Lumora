@@ -1129,54 +1129,6 @@
       }
     },
     {
-      "slug": "merry-christmas-natpis-medenjaci",
-      "name": "Merry Christmas Natpis sa Medenjacima",
-      "category": "figure",
-      "price": 1400,
-      "compareAt": null,
-      "lead": "Natpis „Merry Christmas“ sa dva medenjaka sa strane: praznična dekoracija za komodu, policu ili sto.",
-      "forWhom": "Poklon za Božić i Novu godinu, za one koji vole bajkoviti Božić i medenjake.",
-      "dimension": "",
-      "colors": [
-        "white",
-        "beige",
-        "gray",
-        "black",
-        "pink",
-        "green",
-        "red"
-      ],
-      "collection": "novogodisnja-ponuda",
-      "images": [
-        {
-          "src": "/images/products/merry-christmas-natpis-medenjaci/1.webp",
-          "alt": "Merry Christmas natpis sa dva medenjaka, 3D štampana božićna dekoracija, Lumora"
-        },
-        {
-          "src": "/images/products/merry-christmas-natpis-medenjaci/2.webp",
-          "alt": "Merry Christmas natpis sa medenjacima na stolu uz jelku, Lumora"
-        }
-      ],
-      "seoTitle": "Merry Christmas Natpis sa Medenjacima – Dekoracija | Lumora",
-      "seoDescription": "Merry Christmas natpis sa medenjacima: 3D štampana božićna dekoracija u 7 boja za komodu ili sto. 1.400 RSD · dostava po Srbiji.",
-      "featured": false,
-      "bestseller": false,
-      "sourceHandle": "merry-christmas-natpis-medenjaci",
-      "addedAt": "2026-11-15",
-      "showInNovo": false,
-      "copy": {
-        "title": "Merry Christmas natpis sa medenjacima – dekoracija",
-        "body": [
-          "Božićni natpis „Merry Christmas“ u kaligrafskom pismu, sa dva medenjaka sa strane, jedna je celina koja stoji na ravnoj površini. Lepo ide na komodu, policu iznad kamina ili u sredinu stola, uz lampice i jelku.",
-          "Poklon je za one koji vole bajkoviti Božić i medenjake, a kao dekoracija radi sama, bez dodatnih ukrasa. Štampa se po porudžbini u boji koju izabereš, a pred praznike izrada traje 5–7 radnih dana."
-        ],
-        "faq": {
-          "q": "Gde da postavim Merry Christmas natpis?",
-          "a": "Na ravnu površinu: komodu, policu, policu iznad kamina ili sto. Medenjaci su deo istog komada, pa ne treba ništa da se slaže."
-        }
-      }
-    },
-    {
       "slug": "kucni-cuvar-maca",
       "name": "Kućni Čuvar Maca",
       "category": "figure",
