@@ -45,6 +45,15 @@ export async function sbRpc<T = unknown>(fn: string, args: Record<string, unknow
   return (await res.json()) as T;
 }
 
+export async function sbUpdate(table: string, query: string, values: Record<string, unknown>): Promise<void> {
+  const res = await fetch(`${base()}/rest/v1/${table}?${query}`, {
+    method: "PATCH",
+    headers: headers({ Prefer: "return=minimal" }),
+    body: JSON.stringify(values),
+  });
+  if (!res.ok) throw new Error(`Supabase ${table}: ${res.status} ${(await res.text()).slice(0, 200)}`);
+}
+
 export async function sbDelete(table: string, query: string): Promise<void> {
   await fetch(`${base()}/rest/v1/${table}?${query}`, { method: "DELETE", headers: headers() });
 }

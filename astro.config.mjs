@@ -25,7 +25,8 @@ export default defineConfig({
       filter: (page) =>
         !page.includes("/kasa") &&
         !page.includes("/hvala") &&
-        !page.includes("/korpa"),
+        !page.includes("/korpa") &&
+        !page.includes("/odjava"),
     }),
   ],
   build: {

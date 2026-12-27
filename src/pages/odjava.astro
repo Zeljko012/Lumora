@@ -1,0 +1,56 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../data/site";
+import { withBase } from "../lib/url";
+---
+
+<Base title="Odjava sa obaveštenja" description="Odjava sa Lumora obaveštenja." noindex>
+  <div class="container odjava" data-api={withBase("/api/odjava")}>
+    <h1>Odjava sa obaveštenja</h1>
+    <p data-msg>Kliknite na dugme i više vam nećemo slati mejlove o akcijama i novim modelima. Mejlovi o vašim porudžbinama stižu i dalje.</p>
+    <button type="button" class="btn" data-go>Odjavi me</button>
+    <p class="odjava__help">Ako nešto ne radi, pišite na <a href={`mailto:${SITE.email}?subject=Odjava`}>{SITE.email}</a>.</p>
+  </div>
+</Base>
+
+<style>
+  .odjava {
+    max-width: 34rem;
+    text-align: center;
+    padding-block: 3rem 4rem;
+  }
+  .odjava__help {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+</style>
+
+<script>
+  const box = document.querySelector<HTMLElement>(".odjava");
+  const button = box?.querySelector<HTMLButtonElement>("[data-go]");
+  const msg = box?.querySelector<HTMLElement>("[data-msg]");
+  if (box && button && msg) {
+    const token = new URLSearchParams(location.search).get("e") ?? "";
+    const bad = "Link za odjavu nije ispravan. Otvorite ga ponovo iz mejla ili nam pišite.";
+    if (!token) {
+      msg.textContent = bad;
+      button.hidden = true;
+    }
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      try {
+        const res = await fetch(box.dataset.api!, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ e: token }) });
+        if (res.ok) {
+          msg.textContent = "Odjavljeni ste. Više vam nećemo slati obaveštenja.";
+          button.hidden = true;
+          return;
+        }
+        msg.textContent = res.status === 400 ? bad : "Odjava trenutno nije uspela. Pokušajte ponovo za koji minut.";
+      } catch {
+        msg.textContent = "Nema veze sa serverom. Pokušajte ponovo.";
+      }
+      button.disabled = false;
+    });
+  }
+</script>
