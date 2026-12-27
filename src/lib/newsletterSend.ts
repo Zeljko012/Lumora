@@ -11,9 +11,9 @@ import { sbSelect } from "./supabase";
 
 /**
  * Automatsko slanje kupcima. Dok je false, ništa ne ide kupcima.
- * Uključuje se tek posle Željkovog odobrenja, zajedno sa "crons" u vercel.json.
+ * Željko je 27.12.2026. odobrio slanje: mejl 1 4.1, mejl 2 12.1 (cron u vercel.json). Za zaustavljanje vrati na false.
  */
-export const SEND_APPROVED = false;
+export const SEND_APPROVED = true;
 
 export const FROM = "Lumora <info@homedecorlumora.com>";
 
