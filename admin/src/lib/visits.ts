@@ -51,6 +51,7 @@ const PATH_NAMES: Record<string, string> = {
   '/kasa': 'Kasa (poručivanje)',
   '/hvala': 'Hvala na porudžbini',
   '/kontakt': 'Kontakt',
+  '/slavski-pecati': 'Slavski pečati',
   '/o-nama': 'O nama',
   '/vodic': 'Vodič',
   '/dostava-i-povracaj': 'Dostava i povraćaj',

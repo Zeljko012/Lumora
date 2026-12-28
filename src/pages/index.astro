@@ -15,8 +15,10 @@ import { SHOP_PRODUCTS as PRODUCTS, PRODUCTS as PRODUCTS_ALL } from "../data/pro
 import { withBase } from "../lib/url";
 import Price from "../components/Price.astro";
 import { SALE } from "../lib/sale";
+import { SLAVA_DEADLINES, SLAVA_LAST_DAY, deadlineText, deadlineEnd } from "../lib/slava";
 
 const best = bestsellers();
+const slavaImg = PRODUCTS_ALL.find((p) => p.slug === "pecat-zito-sa-prezimenom")?.images[0];
 const minPrice = Math.min(...PRODUCTS.map((p) => p.price));
 const featured = featuredProducts().slice(0, 2);
 const heroImg = withBase("/images/products/donut-vaza/1-lg.webp");
@@ -44,6 +46,19 @@ const modliceMin = Math.min(...PRODUCTS_ALL.filter((p) => p.category === "modlic
   description={SITE.description}
   jsonLd={[websiteLd]}
 >
+  <aside class="slava container" aria-labelledby="slava-h" data-until={deadlineEnd(SLAVA_LAST_DAY)}>
+    <div class="slava__in">
+      {slavaImg && <img src={withBase(slavaImg.src)} alt="" width="160" height="200" />}
+      <div class="slava__copy">
+        <h2 id="slava-h">Pečati za slavski kolač i žito</h2>
+        <ul>
+          {SLAVA_DEADLINES.map((d) => <li data-until={deadlineEnd(d.until)}>{deadlineText(d)}</li>)}
+        </ul>
+        <a href={withBase("/slavski-pecati/")} class="btn">Pogledaj slavske pečate</a>
+      </div>
+    </div>
+  </aside>
+
   <section class="hero container">
     <div class="hero__copy">
       <span class="eyebrow off-sale">Štampano u 3D-u · dizajnirano u Srbiji</span>
@@ -216,6 +231,57 @@ const modliceMin = Math.min(...PRODUCTS_ALL.filter((p) => p.category === "modlic
 </Base>
 
 <style>
+  .slava {
+    padding-top: 0.9rem;
+  }
+  .slava__in {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+  .slava__in img {
+    width: 96px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    flex-shrink: 0;
+  }
+  .slava__copy h2 {
+    font-size: var(--step-1);
+    line-height: 1.2;
+    margin: 0 0 0.3rem;
+  }
+  .slava__copy ul {
+    list-style: none;
+    margin: 0 0 0.6rem;
+    padding: 0;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+  .slava__copy .btn {
+    padding-block: 0.5rem;
+    font-size: 0.85rem;
+  }
+  @media (max-width: 400px) {
+    .slava__in {
+      gap: 0.7rem;
+    }
+    .slava__in img {
+      width: 68px;
+      height: 85px;
+    }
+    .slava__copy ul {
+      font-size: 0.78rem;
+    }
+    .slava__copy .btn {
+      padding-inline: 0.9rem;
+      font-size: 0.82rem;
+    }
+  }
   .hero {
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;

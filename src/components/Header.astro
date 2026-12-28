@@ -33,7 +33,7 @@ const isActive = (href: string) => !href.includes("#") && isCurrentPath(path, hr
   </div>
 </div>
 
-<header class="site-header" data-header>
+<header class:list={["site-header", { "long-nav": !isModlice }]} data-header>
   <div class="container header-inner">
     <a href={withBase(isModlice ? "/modlice" : "/")} class="brand" aria-label={`${SITE.name}${isModlice ? " Modlice" : ""} — početna`}>{SITE.name}{isModlice && <span class="brand__sub">Modlice</span>}</a>
 
@@ -292,6 +292,18 @@ const isActive = (href: string) => !href.includes("#") && isCurrentPath(path, hr
       display: grid;
     }
     .mobile-nav[data-open] {
+      display: flex;
+    }
+  }
+  /* glavni meni ima mnogo stavki: u jedan red staje tek od oko 1180 px, ispod toga ide dugme za meni */
+  @media (max-width: 1180px) {
+    .long-nav .nav {
+      display: none;
+    }
+    .long-nav .menu-btn {
+      display: grid;
+    }
+    .long-nav .mobile-nav[data-open] {
       display: flex;
     }
   }

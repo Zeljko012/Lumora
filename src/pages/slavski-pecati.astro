@@ -1,0 +1,164 @@
+---
+// Stranica za slavu: pečati sa prezimenom, slavski setovi, pečati sa likom sveca i pojedinačni motivi.
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import ProductCard from "../components/ProductCard.astro";
+import FaqBlock from "../components/FaqBlock.astro";
+import { SITE } from "../data/site";
+import { PRODUCTS, type Product } from "../data/products";
+import { MODLICE_THEME_OF } from "../data/modlice";
+import { withBase } from "../lib/url";
+import { SLAVA_DEADLINES, SLAVA_LAST_DAY, deadlineText, deadlineEnd } from "../lib/slava";
+
+const slava = PRODUCTS.filter((p) => MODLICE_THEME_OF[p.slug] === "slava");
+const bySlug = (s: string) => slava.find((p) => p.slug === s);
+const surname = [bySlug("pecat-zito-sa-prezimenom"), bySlug("pecat-kolac-sa-prezimenom")].filter((p): p is Product => !!p);
+const sets = slava.filter((p) => p.setItems).sort((a, b) => a.price - b.price);
+// pločica „Srećna slava“ se zove kao pečat, ali nema lik sveca pa ide među motive
+const saints = slava.filter((p) => p.slug.endsWith("-pecat-za-slavski-kolac") && !p.slug.startsWith("plocica"));
+const motifs = slava.filter((p) => !surname.includes(p) && !sets.includes(p) && !saints.includes(p));
+
+const groups = [
+  { id: "sa-prezimenom", title: "Pečati sa prezimenom", short: "Sa prezimenom", items: surname },
+  { id: "setovi", title: "Slavski setovi", short: "Setovi", items: sets },
+  { id: "sa-svecem", title: "Pečati sa likom sveca", short: "Sa likom sveca", items: saints },
+  { id: "motivi", title: "Pojedinačni motivi", short: "Motivi", items: motifs },
+].filter((g) => g.items.length);
+
+const faqs = [
+  { q: "Koliko traje izrada i dostava?", a: `Obično ${SITE.deliveryTime}, a pred praznike ${SITE.deliveryTimeBusy}.` },
+  { q: "Koje su dimenzije pečata sa prezimenom?", a: "Pečat za žito ima prečnik 110 mm, a pečat za slavski kolač 80 mm." },
+  { q: "Mogu li da vratim pečat sa prezimenom?", a: "Pečat sa prezimenom se izrađuje posebno za vas, pa nema prava na odustanak. Ako stigne oštećen ili sa pogrešno ispisanim prezimenom, menjamo ga o našem trošku." },
+  { q: "Kako se pečat pere?", a: "Ručno, mlakom vodom." },
+];
+
+const art = surname[0]?.images[0];
+const itemListLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Pečati za slavski kolač i žito",
+  numberOfItems: slava.length,
+  itemListElement: groups
+    .flatMap((g) => g.items)
+    .map((p, i) => ({ "@type": "ListItem", position: i + 1, url: new URL(`/proizvod/${p.slug}`, SITE.url).href, name: p.name })),
+};
+---
+
+<Base
+  title="Pečati za slavski kolač i žito sa prezimenom | Lumora"
+  description="Pečati za slavski kolač i žito sa prezimenom porodice, pečati sa likom sveca i slavski setovi. Izrada u Srbiji, plaćanje pouzećem."
+  image={art?.src}
+  jsonLd={[itemListLd]}
+  section="modlice"
+>
+  <div class="container" data-slavski>
+    <Breadcrumbs items={[{ label: "Slavski pečati" }]} />
+
+    <section class="shero">
+      <div>
+        <h1>Pečati za slavski kolač i žito</h1>
+        <p class="shero__lead">
+          Ukrasite slavsku trpezu pečatom sa prezimenom svoje porodice ili likom sveca zaštitnika. Svaki pečat izrađujemo po porudžbini u
+          Srbiji, a plaćate pouzećem.
+        </p>
+        <a href="#sa-prezimenom" class="btn btn--lg">Izaberi pečat</a>
+      </div>
+      {art && <img class="shero__img" src={withBase(art.src)} alt={art.alt} width="800" height="1000" loading="lazy" />}
+    </section>
+
+    <ul class="sdates" aria-label="Rokovi za poručivanje" data-until={deadlineEnd(SLAVA_LAST_DAY)}>
+      {SLAVA_DEADLINES.map((d) => <li data-until={deadlineEnd(d.until)}>{deadlineText(d)}</li>)}
+    </ul>
+
+    <nav class="sjump" aria-label="Na ovoj stranici">
+      {groups.map((g) => <a href={`#${g.id}`}>{g.short}</a>)}
+    </nav>
+
+    {
+      groups.map((g, n) => (
+        <section class="section sgroup" id={g.id} aria-labelledby={`${g.id}-h`}>
+          <div class="section-head">
+            <h2 id={`${g.id}-h`}>{g.title}</h2>
+          </div>
+          <div class="product-grid">
+            {g.items.map((p) => (
+              <ProductCard product={p} eager={n === 0} />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+
+    <section class="section">
+      <FaqBlock faqs={faqs} />
+    </section>
+  </div>
+</Base>
+
+<style>
+  .shero {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(1.25rem, 4vw, 3rem);
+    align-items: center;
+    padding-block: 0.5rem 1.5rem;
+  }
+  .shero h1 {
+    font-size: var(--step-4);
+    line-height: 1.08;
+    margin: 0 0 1rem;
+  }
+  .shero__lead {
+    color: var(--ink-soft);
+    max-width: 34rem;
+    margin-bottom: 1.25rem;
+  }
+  .shero__img {
+    width: 100%;
+    max-width: 24rem;
+    justify-self: end;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+  }
+  .sdates {
+    list-style: none;
+    margin: 0 0 1.25rem;
+    padding: 0.8rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 2rem;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    font-weight: 600;
+  }
+  .sjump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .sjump a {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.85rem;
+  }
+  .sjump a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .sgroup {
+    scroll-margin-top: 5rem;
+  }
+  @media (max-width: 760px) {
+    .shero {
+      grid-template-columns: 1fr;
+    }
+    /* na telefonu rokovi i proizvodi idu odmah ispod dugmeta, a slike su na karticama */
+    .shero__img {
+      display: none;
+    }
+  }
+</style>

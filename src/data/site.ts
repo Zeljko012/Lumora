@@ -77,6 +77,7 @@ export function colorLabel(key: string): string {
 }
 
 export const NAV = [
+  { label: "Slava", href: "/slavski-pecati/" },
   { label: "Vaze", href: "/kategorija/vaze" },
   { label: "Figure", href: "/kategorija/figure" },
   { label: "Svećnjaci", href: "/kategorija/svecnjaci" },
@@ -96,7 +97,7 @@ export const MODLICE_NAV = [
   { label: "Crtani i igre", href: "/modlice/#crtani" },
   { label: "Božić", href: "/modlice/#bozic" },
   { label: "Cveće", href: "/modlice/#cvece" },
-  { label: "Slava", href: "/modlice/#slava" },
+  { label: "Slava", href: "/slavski-pecati/" },
   { label: "Uskoro", href: "/modlice/#uskoro" },
 ] as const;
 

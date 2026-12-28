@@ -135,7 +135,9 @@ const gallery = p.images.map((im) => ({
   <div class="container">
     <Breadcrumbs
       items={
-        modl
+        slavski
+          ? [{ label: "Slavski pečati", href: "/slavski-pecati/" }, { label: p.name }]
+          : modl
           ? [{ label: "Modlice", href: "/modlice" }, { label: p.name }]
           : [
               { label: "Prodavnica", href: "/prodavnica" },
@@ -219,7 +221,7 @@ const gallery = p.images.map((im) => ({
               <ul>
                 {p.setItems.map((it) => (
                   <li>
-                    {it.slug ? <a href={withBase(`/proizvod/${it.slug}`)}>{it.name}</a> : <a href={withBase("/modlice#slava")}>{it.name}</a>}
+                    {it.slug ? <a href={withBase(`/proizvod/${it.slug}`)}>{it.name}</a> : <a href={withBase("/slavski-pecati/")}>{it.name}</a>}
                     <span>{money(it.price)}</span>
                     {it.note && <small>{it.note}</small>}
                   </li>

@@ -24,7 +24,7 @@ const cands = PRODUCTS.map((p) => ({
   color: defaultColorOf(p),
   colorLabel: colorLabel(defaultColorOf(p)),
 }));
-const links = { modlice: withBase("/modlice"), slava: withBase("/modlice#slava"), dom: withBase("/prodavnica") };
+const links = { modlice: withBase("/modlice"), slava: withBase("/slavski-pecati/"), dom: withBase("/prodavnica") };
 ---
 
 <script id="xsell-data" type="application/json" set:html={JSON.stringify({ cands, links })} />
