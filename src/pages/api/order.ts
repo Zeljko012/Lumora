@@ -3,7 +3,7 @@ import { deflateRawSync } from "node:zlib";
 import { Resend } from "resend";
 import { fixCase, type SiteOrderPayload } from "../../../admin/src/lib/siteOrderCodec";
 import { SITE } from "../../data/site";
-import { PRODUCTS } from "../../data/products";
+import { findSellable } from "../../data/retired";
 import { SALE, inSaleWindow, salePrice } from "../../lib/sale";
 import { shippingFor } from "../../lib/shipping";
 import { PROMO, promoDiscount } from "../../lib/promo";
@@ -11,7 +11,7 @@ import { cleanSurname, validSurname, validChoice, surnameExtra, personalName } f
 import { checkField, CHECKOUT_FIELDS } from "../../lib/checkout";
 import { sbInsert, sbRpc, supabaseConfigured, upsertContact } from "../../lib/supabase";
 import { sendPush } from "../../lib/push";
-import { cancelCartReminders } from "../../lib/cartReminder";
+import { cancelCartReminders, cleanColor } from "../../lib/cartReminder";
 
 export const prerender = false;
 
@@ -86,44 +86,52 @@ function validate(b: any): string | null {
   if (b.items.length > 50) return "Previše stavki.";
   for (const it of b.items) {
     if (
+      !it ||
       typeof it.name !== "string" ||
       typeof it.qty !== "number" ||
       typeof it.price !== "number" ||
+      !Number.isInteger(it.qty) ||
       it.qty < 1 ||
       it.qty > 100
     )
       return "Neispravna stavka u korpi.";
     // izbor sveca i prezime na pečatu: bez njih komad ne može da se izradi
-    const p = PRODUCTS.find((x) => x.slug === it.slug);
-    if (p?.choice && !validChoice(p.choice, cleanSurname(it.choice)))
+    const p = findSellable(it.slug);
+    if (!p) return `Artikal „${it.name.slice(0, 80)}“ više nije u ponudi. Uklonite ga iz korpe i pošaljite porudžbinu ponovo.`;
+    if (p.choice && !validChoice(p.choice, cleanSurname(it.choice)))
       return `Izaberite sveca za „${p.name}“ (uklonite stavku iz korpe i dodajte je ponovo).`;
-    const surname = p?.surname ? cleanSurname(it.surname) : "";
-    if ((p?.surname?.required && !surname) || (surname && !validSurname(surname)))
-      return `Upišite prezime porodice za „${p!.name}“ (uklonite stavku iz korpe i dodajte je ponovo).`;
+    const surname = p.surname ? cleanSurname(it.surname) : "";
+    if ((p.surname?.required && !surname) || (surname && !validSurname(surname)))
+      return `Upišite prezime porodice za „${p.name}“ (uklonite stavku iz korpe i dodajte je ponovo).`;
   }
   if (!b.totals || typeof b.totals.total !== "number") return "Neispravan iznos.";
   return null;
 }
 
 /**
- * Cene i dostava se proveravaju na serveru: cena mora biti obična ili (samo dok traje akcija) akcijska cena iz kataloga,
- * inače se vraća obična. Tako se akcijska cena ne može iskoristiti pre početka ni posle kraja akcije.
+ * Naziv, cenu i iznos svake stavke sastavlja server iz kataloga; iz zahteva se uzima samo izbor kupca.
+ * Cena mora biti obična ili (samo dok traje akcija) akcijska, inače se vraća obična. Tako se akcijska cena
+ * ne može iskoristiti pre početka ni posle kraja akcije.
  */
 function fixPrices(b: OrderPayload): void {
   const sale = inSaleWindow();
   for (const it of b.items) {
-    const p = PRODUCTS.find((x) => x.slug === it.slug);
-    if (!p) continue;
-    const regular = [p.price, ...(p.options ?? []).map((o) => o.price)];
-    const allowed = new Set([...regular, ...(sale ? regular.map(salePrice) : [])]);
-    if (!allowed.has(it.price)) it.price = p.price;
-    if (p.choice || p.surname) {
-      // naziv i cenu sastavlja server, da porudžbina uvek nosi tačan izbor i doplatu
-      it.choice = p.choice ? cleanSurname(it.choice) : undefined;
-      it.surname = p.surname ? cleanSurname(it.surname) || undefined : undefined;
-      it.name = personalName(p.name, it);
-      it.price = p.price + (it.surname ? surnameExtra(p.surname) : 0);
-    }
+    const p = findSellable(it.slug)!; // nepoznate stavke je već odbio validate()
+    const paid = (price: number) => it.price === price || (sale && it.price === salePrice(price));
+    // opcija (pojedinačno / par): prepoznaje se po nazivu iz korpe, pa po ceni; naziv se slaže kao na stranici proizvoda
+    const options = p.options?.map((o) => {
+      const suffix = o.cartName || (o.pieces > 1 ? o.label.toLowerCase() : "");
+      return { name: suffix ? `${p.name} – ${suffix}` : p.name, price: o.price };
+    });
+    const line = options?.find((o) => o.name === it.name) ?? options?.find((o) => paid(o.price)) ?? options?.[0] ?? p;
+    it.slug = p.slug;
+    it.choice = p.choice ? cleanSurname(it.choice) : undefined;
+    it.surname = p.surname ? cleanSurname(it.surname) || undefined : undefined;
+    it.name = personalName(line.name, it);
+    // kod personalizovanih se puna cena računa ovde (sa doplatom za prezime), a u akciji važi i snižena
+    const full = p.choice || p.surname ? p.price + (it.surname ? surnameExtra(p.surname) : 0) : line.price;
+    if (!paid(full)) it.price = full;
+    it.color = cleanColor(it.color);
     it.lineTotal = it.price * it.qty;
   }
   const subtotal = b.items.reduce((s, i) => s + i.lineTotal, 0);

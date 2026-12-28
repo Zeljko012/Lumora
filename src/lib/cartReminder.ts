@@ -41,6 +41,12 @@ const ACCENT = "#4f6f63";
 /** PostgREST: vrednost u upitu (mejl, id) ide pod navodnicima i bezbedno kodirana (mejl sme da sadrži zarez ili zagradu). */
 const q = (v: string) => encodeURIComponent(`"${v.replace(/"/g, "")}"`);
 
+/** Boja iz zahteva: samo slova, cifre i nekoliko znakova (bez linkova i oznaka), da se bezbedno prikaže u mejlu. */
+export const cleanColor = (s: unknown): string =>
+  String(s ?? "")
+    .replace(/[^\p{L}\d +:,()–-]/gu, "")
+    .slice(0, 400);
+
 /** Stavke iz zahteva se proveravaju prema katalogu: ime i cena dolaze sa servera, ne iz pregledača. */
 export function cleanItems(raw: unknown): ReminderItem[] {
   if (!Array.isArray(raw)) return [];
@@ -52,11 +58,7 @@ export function cleanItems(raw: unknown): ReminderItem[] {
     const allowed = [...regular, ...regular.map(salePrice), ...(p.surname?.extra ? [p.price + p.surname.extra] : [])];
     const price = allowed.includes(Number(it.price)) ? Number(it.price) : p.price;
     const qty = Math.min(20, Math.max(1, Math.floor(Number(it.qty) || 1)));
-    // boja: samo slova, razmaci i nekoliko znakova, kratko
-    const color = String(it.color ?? "")
-      .replace(/[^\p{L}\d +:,()–-]/gu, "")
-      .slice(0, 400);
-    out.push({ slug: p.slug, qty, price, color });
+    out.push({ slug: p.slug, qty, price, color: cleanColor(it.color) });
   }
   return out;
 }
