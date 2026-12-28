@@ -7,6 +7,10 @@ const rawUrl =
   (typeof process !== "undefined" && process.env?.PUBLIC_SITE_URL) ||
   "https://www.homedecorlumora.com";
 
+/** Boja izabrana na početku kad to nije prva u spisku (treba da se poklapa sa glavnom slikom). */
+const DEFAULT_COLOR: Record<string, string> = { "maska-figura": "black" };
+export const defaultColorOf = (p: { slug: string; colors: string[] }): string => DEFAULT_COLOR[p.slug] ?? p.colors[0] ?? "white";
+
 export const SITE = {
   name: "Lumora",
   legalName: "Lumora",

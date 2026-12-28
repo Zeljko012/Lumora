@@ -1,39 +1,45 @@
 ---
-// Predlog iz drugog odeljka sajta („dopuni do besplatne dostave“): ko ima modlice u korpi, dobija predlog dekoracije, i obrnuto.
-// Isti podaci i ista korpa za ceo sajt. Kutija se ubacuje u fioku korpe ([data-cart-foot]) i na stranicu /korpa ([data-ship-hint]).
+// Predlozi uz korpu (najviše 2), po vrsti onoga što je u korpi (pravila u src/lib/suggest.ts).
+// Kutija se ubacuje u fioku korpe ([data-cart-foot]) i na stranicu /korpa i /kasa ([data-ship-hint]).
 import { PRODUCTS, isModlice } from "../data/products";
-import { colorLabel } from "../data/site";
+import { MODLICE_THEME_OF } from "../data/modlice";
+import { colorLabel, defaultColorOf } from "../data/site";
 import { withBase } from "../lib/url";
 
-// samo proizvodi koji se dodaju jednim klikom: bez izbora opcija i bez setova
-const quick = PRODUCTS.filter((p) => !p.options && !p.setItems && !p.choice && !p.surname && p.images[0]);
-const cands = quick.map((p) => ({
+const cands = PRODUCTS.map((p) => ({
   slug: p.slug,
   name: p.name,
   price: p.price,
-  sec: isModlice(p) ? "m" : "d",
-  image: withBase(p.images[0].src),
+  cat: isModlice(p) ? "modlice" : p.category,
+  theme: MODLICE_THEME_OF[p.slug],
+  col: p.collection === "novogodisnja-ponuda" ? p.collection : undefined,
+  top: p.featured || p.bestseller || undefined,
+  parts: p.setItems?.map((i) => i.slug).filter(Boolean),
+  off: !p.images[0] || undefined,
+  until: p.availableUntil,
+  // izbor boje po komadu, sveca ili prezimena: samo na stranici proizvoda
+  page: p.options || p.choice || p.surname ? true : undefined,
+  image: p.images[0] ? withBase(p.images[0].src) : "",
   url: withBase(`/proizvod/${p.slug}`),
-  color: p.colors[0] ?? "white",
-  colorLabel: colorLabel(p.colors[0] ?? "white"),
+  color: defaultColorOf(p),
+  colorLabel: colorLabel(defaultColorOf(p)),
 }));
-// odeljak za svaki proizvod (i one sa opcijama), da znamo šta je u korpi
-const secOf = Object.fromEntries(PRODUCTS.map((p) => [p.slug, isModlice(p) ? "m" : "d"]));
-const links = { m: withBase("/modlice"), d: withBase("/prodavnica") };
+const links = { modlice: withBase("/modlice"), slava: withBase("/modlice#slava"), dom: withBase("/prodavnica") };
 ---
 
-<script id="xsell-data" type="application/json" set:html={JSON.stringify({ cands, secOf, links })} />
+<script id="xsell-data" type="application/json" set:html={JSON.stringify({ cands, links })} />
 
 <script>
-  import { getCart, cartSubtotal, addItem, onCartChange } from "../lib/cart";
-  import { amount, money } from "../lib/format";
+  import { getCart, addItem, onCartChange } from "../lib/cart";
+  import { money } from "../lib/format";
   import { shippingFor } from "../lib/shipping";
   import { effPrice } from "../lib/sale";
-  import { SITE } from "../data/site";
+  import { suggest, type Suggestable } from "../lib/suggest";
 
-  type Cand = { slug: string; name: string; price: number; sec: "m" | "d"; image: string; url: string; color: string; colorLabel: string };
+  type Cand = Suggestable & { name: string; page?: boolean; until?: string; image: string; url: string; color: string; colorLabel: string };
+  type Data = { cands: Cand[]; links: Record<"modlice" | "slava" | "dom", string> };
   const raw = document.getElementById("xsell-data")?.textContent;
-  const data = raw ? (JSON.parse(raw) as { cands: Cand[]; secOf: Record<string, "m" | "d">; links: Record<"m" | "d", string> }) : null;
+  const data = raw ? (JSON.parse(raw) as Data) : null;
 
   function box(): HTMLElement {
     const b = document.createElement("section");
@@ -46,23 +52,13 @@ const links = { m: withBase("/modlice"), d: withBase("/prodavnica") };
     if (!data) return;
     const items = getCart();
     const ship = shippingFor(items);
-    const left = ship.left;
     if (!items.length || ship.free) {
       el.hidden = true;
       return;
     }
-    let m = 0;
-    let d = 0;
-    for (const it of items) (data.secOf[it.slug] === "m" ? (m += it.price * it.qty) : (d += it.price * it.qty));
-    // kad fali do besplatne dostave za modlice, predlažu se modlice
-    const target: "m" | "d" = ship.rule === "modlice" ? "m" : m > d ? "d" : "m";
-    const inCart = new Set(items.map((i) => i.slug));
-    const pool = data.cands
-      .filter((c) => c.sec === target && !inCart.has(c.slug))
-      .map((c) => ({ ...c, p: effPrice(c.price) }));
-    const done = pool.filter((c) => c.p >= left).sort((a, b) => a.p - b.p);
-    const under = pool.filter((c) => c.p < left).sort((a, b) => b.p - a.p);
-    const pick = [...done.slice(0, 2), ...under].slice(0, 2);
+    const now = Date.now();
+    const all = data.cands.map((c) => ({ ...c, price: effPrice(c.price), off: c.off || (!!c.until && now > Date.parse(c.until)) }));
+    const pick = suggest(items, all, ship.rule === "modlice");
     if (!pick.length) {
       el.hidden = true;
       return;
@@ -72,10 +68,7 @@ const links = { m: withBase("/modlice"), d: withBase("/prodavnica") };
     el.innerHTML = "";
     const h = document.createElement("p");
     h.className = "xsell__t";
-    h.textContent =
-      target === "m"
-        ? `Još ${amount(left)} ${SITE.currency} do besplatne dostave${ship.rule === "modlice" ? " za modlice" : ""}. Dodaj modlice za kolače:`
-        : `Još ${amount(left)} ${SITE.currency} do besplatne dostave. Dopuni dekoracijom za dom:`;
+    h.textContent = "Uz ovo lepo ide:";
     el.appendChild(h);
 
     for (const c of pick) {
@@ -93,32 +86,39 @@ const links = { m: withBase("/modlice"), d: withBase("/prodavnica") };
       name.textContent = c.name;
       const pr = document.createElement("span");
       pr.className = "xsell__p";
-      pr.textContent = money(c.p);
-      const btn = document.createElement("button");
-      btn.type = "button";
+      pr.textContent = money(c.price);
+      // ako se prvo bira svetac, prezime ili boja po komadu, vodi na stranicu proizvoda
+      const btn = document.createElement(c.page ? "a" : "button");
       btn.className = "xsell__add";
-      btn.textContent = "Dodaj";
-      btn.addEventListener("click", () => {
-        addItem({ slug: c.slug, name: c.name, color: c.color, colorLabel: c.colorLabel, price: c.price, image: c.image });
-      });
+      btn.textContent = c.page ? "Izaberi" : "Dodaj";
+      if (btn instanceof HTMLAnchorElement) btn.href = c.url;
+      else {
+        btn.type = "button";
+        btn.addEventListener("click", () => {
+          const base = data!.cands.find((x) => x.slug === c.slug)!;
+          addItem({ slug: c.slug, name: c.name, color: c.color, colorLabel: c.colorLabel, price: base.price, image: c.image });
+        });
+      }
       const info = document.createElement("div");
       info.className = "xsell__i";
       info.append(name, pr);
       row.append(img, info, btn);
       el.appendChild(row);
     }
+    const first = pick[0];
     const more = document.createElement("a");
     more.className = "xsell__more";
-    more.href = data.links[target];
-    more.textContent = target === "m" ? "Sve modlice →" : "Sve dekoracije →";
+    more.href = first.cat !== "modlice" ? data.links.dom : first.theme === "slava" ? data.links.slava : data.links.modlice;
+    more.textContent = first.cat === "modlice" ? "Sve modlice →" : "Sve dekoracije →";
     el.appendChild(more);
   }
 
   const boxes: HTMLElement[] = [];
-  const foot = document.querySelector<HTMLElement>("[data-cart-foot]");
-  if (foot?.parentElement) {
+  // u fioci ide unutar dela koji se skroluje, da na malom ekranu ne potisne artikle
+  const body = document.querySelector<HTMLElement>("[data-cart-body]");
+  if (body) {
     const b = box();
-    foot.parentElement.insertBefore(b, foot);
+    body.appendChild(b);
     boxes.push(b);
   }
   const hint = document.querySelector<HTMLElement>("[data-ship-hint]");
@@ -184,6 +184,7 @@ const links = { m: withBase("/modlice"), d: withBase("/prodavnica") };
     color: var(--ink-soft);
   }
   .xsell__add {
+    text-decoration: none;
     border: 1px solid var(--accent);
     background: transparent;
     color: var(--accent);

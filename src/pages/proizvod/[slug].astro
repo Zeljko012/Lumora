@@ -4,7 +4,9 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ProductCard from "../../components/ProductCard.astro";
 import Price from "../../components/Price.astro";
 import { SALE } from "../../lib/sale";
-import { SITE, PRODUCT_COLORS } from "../../data/site";
+import { SITE, PRODUCT_COLORS, defaultColorOf } from "../../data/site";
+import BuyBar from "../../components/BuyBar.astro";
+import { MODLICE_THEME_OF } from "../../data/modlice";
 import {
   PRODUCTS,
   getProduct,
@@ -31,6 +33,8 @@ const modl = isModlice(p);
 const off = discountPct(p.price, p.compareAt);
 const swatches = PRODUCT_COLORS.filter((c) => p.colors.includes(c.key));
 const related = relatedProducts(p, 4);
+const startColor = swatches.find((c) => c.key === defaultColorOf(p)) ?? swatches[0];
+const slavski = MODLICE_THEME_OF[p.slug] === "slava";
 const copy = PRODUCT_COPY[p.slug];
 const pageTitle = copy?.title ?? p.seoTitle;
 
@@ -141,7 +145,7 @@ const gallery = p.images.map((im) => ({
       }
     />
 
-    <div class="pdp">
+    <div class="pdp" data-slavski={slavski || undefined}>
       <!-- GALERIJA -->
       <div class="gallery" data-gallery>
         <div class="gallery__main">
@@ -203,6 +207,8 @@ const gallery = p.images.map((im) => ({
             </p>
           )
         }
+
+        {p.imageNote && <p class="gallery__note info__note">{p.imageNote}</p>}
 
         <p class="info__lead">{p.lead}</p>
 
@@ -266,17 +272,17 @@ const gallery = p.images.map((im) => ({
             )
           }
           <fieldset class:list={["colors", { "colors--fixed": modl }]}>
-            <legend><span data-color-legend>Boja</span>: <b data-color-name>{swatches[0]?.label}</b>{modl && <span class="colors__fixed"> (svi modeli modlica su beli)</span>}</legend>
+            <legend><span data-color-legend>Boja</span>: <b data-color-name>{startColor?.label}</b>{modl && <span class="colors__fixed"> (svi modeli modlica su beli)</span>}</legend>
             <div class="colors__grid">
               {
-                swatches.map((c, i) => (
+                swatches.map((c) => (
                   <label class="swatch" style={`--sw:${c.hex}`} title={c.label}>
                     <input
                       type="radio"
                       name="color"
                       value={c.key}
                       data-label={c.label}
-                      checked={i === 0}
+                      checked={c.key === startColor?.key}
                       required
                     />
                     <span aria-hidden="true" />
@@ -292,12 +298,12 @@ const gallery = p.images.map((im) => ({
               Array.from({ length: Math.max(...p.options.map((o) => o.pieces)) - 1 }, (_, k) => k + 2).map((n) => (
                 <fieldset class="colors" data-colors-n={n} hidden>
                   <legend>
-                    <span data-color-n-legend>Boja</span>: <b data-color-n-name>{swatches[0]?.label}</b>
+                    <span data-color-n-legend>Boja</span>: <b data-color-n-name>{startColor?.label}</b>
                   </legend>
                   <div class="colors__grid">
-                    {swatches.map((c, i) => (
+                    {swatches.map((c) => (
                       <label class="swatch" style={`--sw:${c.hex}`} title={c.label}>
-                        <input type="radio" name={`color${n}`} value={c.key} data-label={c.label} checked={i === 0} />
+                        <input type="radio" name={`color${n}`} value={c.key} data-label={c.label} checked={c.key === startColor?.key} />
                         <span aria-hidden="true" />
                         <span class="visually-hidden">{c.label}</span>
                       </label>
@@ -511,6 +517,7 @@ const gallery = p.images.map((im) => ({
       )
     }
   </div>
+  <BuyBar name={p.name} until={p.availableUntil} />
   <script>
     // Tokom akcije Google treba da vidi istu cenu kao kupac
     import { saleOn, salePrice } from "../../lib/sale";
@@ -605,6 +612,45 @@ const gallery = p.images.map((im) => ({
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  /* napomena o slikama: na telefonu ispod cene, da je ne gura sa prvog ekrana */
+  .info__note {
+    display: none;
+  }
+  /* telefon: niža glavna slika i manje sličice, da naziv i cena budu vidljivi bez skrolovanja */
+  @media (max-width: 760px) {
+    .pdp {
+      padding-top: 0;
+      gap: 1rem;
+    }
+    .gallery__main {
+      aspect-ratio: 1;
+    }
+    .gallery__thumbs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 0.45rem;
+      margin-top: 0.45rem;
+    }
+    .gallery__thumbs button {
+      width: 48px;
+      height: 56px;
+    }
+    .gallery .gallery__note {
+      display: none;
+    }
+    .info__note {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.78rem;
+    }
+    .info__cat {
+      display: none;
+    }
+    .info__price {
+      margin-top: 0.3rem;
+    }
   }
 
   .info__cat {
@@ -1208,7 +1254,10 @@ const gallery = p.images.map((im) => ({
         if (error) {
           window.dispatchEvent(new CustomEvent("lumora:toast", { detail: error }));
           const field = other && (!choice || !validCustomChoice(choice)) ? "choiceOther" : cfg.choice && !choice ? "choice" : "surname";
-          form.querySelector<HTMLElement>(`[name="${field}"]`)?.focus();
+          // dovedi polje koje fali na sredinu ekrana (dugme može biti i u traci na dnu)
+          const el = form.querySelector<HTMLElement>(`[name="${field}"]`);
+          el?.scrollIntoView({ block: "center", behavior: "smooth" });
+          el?.focus({ preventScroll: true });
           return;
         }
         if (surname) price += surnameExtra(cfg.surname);
@@ -1228,9 +1277,6 @@ const gallery = p.images.map((im) => ({
         clamp(),
       );
       window.dispatchEvent(new CustomEvent("lumora:added"));
-      window.dispatchEvent(
-        new CustomEvent("lumora:toast", { detail: `„${name}” dodato u korpu` }),
-      );
     });
   }
 </script>

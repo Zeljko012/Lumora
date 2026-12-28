@@ -9,10 +9,13 @@ export function belgradeDay(now: Date = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Belgrade", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
 }
 
-/** Slava do 27.1, Dan zaljubljenih od 28.1. do 14.2, posle toga nema popupa. */
+/**
+ * Popup postoji samo dok ima rok do kog se može poručiti: slava do 17.1. (rok za Savindan),
+ * Dan zaljubljenih od 28.1. do 8.2. Van toga se ne prikazuje.
+ */
 export function popupVariant(day: string): PopupVariant | null {
-  if (day <= "2027-01-27") return "slava";
-  if (day <= "2027-02-14") return "valentin";
+  if (day <= "2027-01-17") return "slava";
+  if (day >= "2027-01-28" && day <= "2027-02-08") return "valentin";
   return null;
 }
 

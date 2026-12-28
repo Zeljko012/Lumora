@@ -1,6 +1,7 @@
 ---
-// Iskačući prozor: pojavi se 3 sekunde po ulasku na sajt i lako se zatvara.
-// Varijante po datumu (src/lib/popup.ts): slava do 27.1.2027, Dan zaljubljenih do 14.2.2027, posle toga ništa.
+// Iskačući prozor: tek kad posetilac odgovori na obaveštenje o kolačićima, pa posle 30 sekundi
+// ili na drugoj otvorenoj stranici. Posle prikaza se 7 dana ne ponavlja.
+// Varijante po datumu (src/lib/popup.ts), samo dok ima rok za poručivanje.
 // Tokom akcije (SaleKit) prikazuje se akcija umesto njih.
 // Proba: ?novo=1 prikaže odmah; ?popup=slava ili ?popup=valentin bira varijantu.
 import { PRODUCTS } from "../data/products";
@@ -248,6 +249,17 @@ const today = belgradeDay();
 
 <script>
   import { belgradeDay, popupVariant, slavaNote, valentinNote } from "../lib/popup";
+  import { getConsent, measuringBlocked } from "../lib/pixel";
+
+  const WEEK = 7 * 24 * 60 * 60 * 1000;
+  // koja je ovo otvorena stranica u ovoj poseti
+  let pages = 1;
+  try {
+    pages = Number(sessionStorage.getItem("lumora.pages") || 0) + 1;
+    sessionStorage.setItem("lumora.pages", String(pages));
+  } catch {
+    /* bez skladišta važi samo čekanje od 30 sekundi */
+  }
 
   const pop = document.querySelector<HTMLElement>("[data-novo-pop]");
   if (pop) {
@@ -267,15 +279,16 @@ const today = belgradeDay();
       const store = () => (saleOn ? sessionStorage : localStorage);
       let seen = false;
       try {
-        seen = !!store().getItem(key);
+        seen = Date.now() - Number(store().getItem(key) || 0) < WEEK;
       } catch {
         /* bez skladišta prikaži bar jednom po stranici */
       }
       const path = location.pathname;
       const product = block?.dataset.product;
-      // ne smeta pri porudžbini, odjavi, ni na stranici proizvoda koji reklamira
+      // ne smeta pri porudžbini, odjavi, na slavskim proizvodima, ni na stranici proizvoda koji reklamira
       const skip =
         /\/(kasa|korpa|hvala|odjava)(\/|$)/.test(path) ||
+        !!document.querySelector("[data-slavski]") ||
         (!!product && path.includes(`/proizvod/${product}`)) ||
         (variant !== "slava" && document.documentElement.dataset.section === "modlice");
 
@@ -285,7 +298,16 @@ const today = belgradeDay();
           const note = block.querySelector<HTMLElement>("[data-note]");
           if (note) note.textContent = variant === "slava" ? slavaNote(day) : valentinNote(day, pop.dataset.delivery ?? "");
         }
+        const remember = () => {
+          if (force) return;
+          try {
+            store().setItem(key, String(Date.now()));
+          } catch {
+            /* nije važno */
+          }
+        };
         const close = () => {
+          remember();
           pop.hidden = true;
           document.removeEventListener("keydown", onKey);
         };
@@ -293,22 +315,35 @@ const today = belgradeDay();
           if (e.key === "Escape") close();
         };
         const img = block?.querySelector<HTMLImageElement>("img[data-src]");
-        // slika se učita unapred, da se prozor ne pojavi prazan
-        window.setTimeout(() => {
-          if (img?.dataset.src) img.src = img.dataset.src;
-        }, 1200);
-        window.setTimeout(() => {
+        const open = () => {
+          // ne preko otvorene korpe i ne dok neko kuca ili bira
+          const busy =
+            !!document.querySelector("[data-cart-drawer]:not([hidden])") ||
+            !!document.activeElement?.matches('input:not([type="radio"]), select, textarea');
+          if (busy && !force) return void window.setTimeout(open, 10_000);
           pop.hidden = false;
-          if (!force) {
-            try {
-              store().setItem(key, "1");
-            } catch {
-              /* nije važno */
-            }
-          }
+          remember();
           document.addEventListener("keydown", onKey);
           pop.querySelector<HTMLElement>(".novo-pop__x")?.focus({ preventScroll: true });
-        }, 3000);
+        };
+        const arm = (delay: number) => {
+          // slika se učita malo pre prikaza, da se prozor ne pojavi prazan
+          window.setTimeout(() => {
+            if (img?.dataset.src) img.src = img.dataset.src;
+          }, Math.max(0, delay - 1800));
+          window.setTimeout(open, delay);
+        };
+        const delay = pages >= 2 ? 2000 : 30_000;
+        if (force) arm(500);
+        else if (measuringBlocked() || getConsent() !== null) arm(delay);
+        else {
+          const answered = () => {
+            if (getConsent() === null) return;
+            window.removeEventListener("lumora:consent", answered);
+            arm(delay);
+          };
+          window.addEventListener("lumora:consent", answered);
+        }
         pop.querySelectorAll("[data-novo-close]").forEach((el) => el.addEventListener("click", close));
       }
     }

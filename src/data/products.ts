@@ -777,7 +777,7 @@ const BASE_PRODUCTS: Product[] = [
     "category": "figure",
     "price": 1800,
     "compareAt": null,
-    "lead": "Stilizovano lice inspirisano pozorišnim i plemenskim maskama — dekorativna skulptura za zid ili policu.",
+    "lead": "Stilizovano lice inspirisano pozorišnim i plemenskim maskama — dekorativna skulptura za policu ili komodu.",
     "forWhom": "Za ljubitelje umetnosti i etno detalja u enterijeru.",
     "dimension": "Visina: 18 cm",
     "colors": [
@@ -800,11 +800,11 @@ const BASE_PRODUCTS: Product[] = [
       },
       {
         "src": "/images/products/maska-figura/3.webp",
-        "alt": "Maska 3D ukras za zid ili policu Lumora Srbija"
+        "alt": "Maska 3D ukras za policu ili komodu Lumora Srbija"
       }
     ],
     "seoTitle": "Maska Figura – 3D Dekorativna Skulptura Maske | Lumora",
-    "seoDescription": "Maska Figura: Stilizovano lice inspirisano pozorišnim i plemenskim maskama — dekorativna skulptura za zid ili policu. 1.800 RSD · 7 boja · dostava po Srbiji.",
+    "seoDescription": "Maska Figura: Stilizovano lice inspirisano pozorišnim i plemenskim maskama — dekorativna skulptura za policu. 1.800 RSD · 7 boja · dostava po Srbiji.",
     "featured": true,
     "bestseller": false,
     "sourceHandle": "maska"

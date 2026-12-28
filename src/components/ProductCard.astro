@@ -1,6 +1,6 @@
 ---
 import type { Product } from "../data/products";
-import { PRODUCT_COLORS, colorLabel } from "../data/site";
+import { PRODUCT_COLORS, colorLabel, defaultColorOf } from "../data/site";
 import { money, discountPct } from "../lib/format";
 import { withBase } from "../lib/url";
 import { SALE } from "../lib/sale";
@@ -18,7 +18,7 @@ const href = withBase(`/proizvod/${p.slug}`);
 const img = p.images[0];
 const imgSrc = withBase(img?.src ?? "");
 const off = discountPct(p.price, p.compareAt);
-const defaultColor = p.colors[0] ?? "white";
+const defaultColor = defaultColorOf(p);
 const swatches = PRODUCT_COLORS.filter((c) => p.colors.includes(c.key));
 // setovi i trojke: boja se bira za svaki komad na stranici proizvoda, pa nema brzog dodavanja
 const inPromo = promoEligible(p.slug, p.price);
@@ -217,8 +217,5 @@ const pick = p.choice ? "Izaberi sveca" : p.surname ? "Upiši prezime" : needsCo
       image: btn.dataset.image!,
     });
     window.dispatchEvent(new CustomEvent("lumora:added"));
-    window.dispatchEvent(
-      new CustomEvent("lumora:toast", { detail: `„${btn.dataset.name}” dodato u korpu` }),
-    );
   });
 </script>

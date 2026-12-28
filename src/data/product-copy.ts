@@ -156,9 +156,9 @@ const BASE_COPY: Record<string, ProductCopy> = {
     faq: { q: "Zašto je Maca mreža šuplja?", a: "Namerno je izvedena kao otvorena mrežasta struktura, što je njen dizajn: puna forma, a lagana i prozračna." },
   },
   "maska-figura": {
-    title: "Maska figura – dekorativna maska za zid i policu",
+    title: "Maska figura – dekorativna maska za policu i komodu",
     body: [
-      "Maska je stilizovano lice inspirisano pozorišnim i plemenskim maskama. Radi kao dekorativna skulptura na polici, komodi ili uz zid, gde lice dobija ulogu centralnog komada.",
+      "Maska je stilizovano lice inspirisano pozorišnim i plemenskim maskama. Radi kao dekorativna skulptura na polici ili komodi, gde lice dobija ulogu centralnog komada.",
       "Odgovara etno i boho enterijerima, ali i modernim prostorima kojima treba jedan jači, grafički detalj. U crnoj boji je dramatična, u beloj ili bež mirnija.",
     ],
     faq: { q: "Kome odgovara Maska figura?", a: "Ljubiteljima umetnosti i etno detalja u enterijeru. Dobro se slaže sa boho i modernim stilovima." },

@@ -1,0 +1,144 @@
+---
+// Traka za kupovinu na dnu telefona: pojavi se kad glavno "Dodaj u korpu" nije na ekranu.
+// Dugme šalje isti obrazac sa stranice proizvoda, pa važe ista boja, količina, svetac i prezime.
+interface Props {
+  name: string;
+  until?: string;
+}
+const { name, until } = Astro.props;
+---
+
+<div class="buybar" data-buybar data-until={until}>
+  <div class="buybar__info">
+    <span class="buybar__name">{name}</span>
+    <span class="buybar__meta"><b data-bar-price></b><span data-bar-color></span></span>
+  </div>
+  <button type="button" class="btn buybar__add" data-bar-add>Dodaj u korpu</button>
+</div>
+
+<style is:global>
+  .buybar {
+    display: none;
+  }
+  @media (max-width: 760px) {
+    .buybar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.85rem calc(0.6rem + env(safe-area-inset-bottom));
+      background: var(--surface);
+      color: var(--ink);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -4px 18px rgb(0 0 0 / 10%);
+      transform: translateY(105%);
+      visibility: hidden;
+      transition: transform 0.2s ease, visibility 0.2s;
+    }
+    .buybar[data-on] {
+      transform: none;
+      visibility: visible;
+    }
+    .buybar__info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3;
+    }
+    .buybar__name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .buybar__meta {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .buybar__meta b {
+      color: var(--ink);
+    }
+    .buybar__add {
+      flex-shrink: 0;
+      min-height: 44px;
+    }
+    /* sadržaj na dnu, obaveštenje o kolačićima i poruke ostaju iznad trake */
+    body:has(.buybar) {
+      padding-bottom: 4.5rem;
+    }
+    html.has-buybar .consent {
+      bottom: calc(var(--buybar-h, 4.5rem) + 0.5rem);
+    }
+    html.has-buybar .toast-wrap {
+      bottom: calc(var(--buybar-h, 4.5rem) + 0.6rem);
+    }
+  }
+</style>
+
+<script>
+  import { effPrice } from "../lib/sale";
+  import { money } from "../lib/format";
+  import { cleanSurname, surnameExtra } from "../lib/personal";
+
+  const bar = document.querySelector<HTMLElement>("[data-buybar]");
+  const form = document.querySelector<HTMLFormElement>("[data-buy]");
+  const main = form?.querySelector<HTMLElement>(".buy__add");
+
+  if (bar && form && main) {
+    const priceEl = bar.querySelector<HTMLElement>("[data-bar-price]")!;
+    const colorEl = bar.querySelector<HTMLElement>("[data-bar-color]")!;
+    const personal = form.dataset.personal ? JSON.parse(form.dataset.personal) : null;
+
+    const sync = () => {
+      const opt = form.querySelector<HTMLInputElement>('input[name="option"]:checked');
+      let price = Number(opt ? opt.dataset.price : form.dataset.price);
+      if (personal?.surname && cleanSurname(form.querySelector<HTMLInputElement>('input[name="surname"]')?.value)) {
+        price += surnameExtra(personal.surname);
+      }
+      priceEl.textContent = money(effPrice(price));
+      // boje svih vidljivih komada; modlice su uvek bele, pa se ne ispisuje
+      const labels = [...form.querySelectorAll<HTMLFieldSetElement>("fieldset.colors:not([hidden]):not(.colors--fixed)")]
+        .map((f) => f.querySelector<HTMLInputElement>('input[type="radio"]:checked')?.dataset.label)
+        .filter(Boolean) as string[];
+      const unique = [...new Set(labels)];
+      colorEl.textContent = unique.length ? ` · ${unique.length === 1 ? unique[0] : labels.join(" + ")}` : "";
+    };
+    form.addEventListener("input", sync);
+    form.addEventListener("change", sync);
+    sync();
+
+    bar.querySelector("[data-bar-add]")!.addEventListener("click", () => form.requestSubmit());
+
+    let away = false;
+    let typing = false;
+    const show = () => {
+      const on = away && !typing;
+      bar.toggleAttribute("data-on", on);
+      document.documentElement.classList.toggle("has-buybar", on && bar.offsetHeight > 0);
+      if (bar.offsetHeight) document.documentElement.style.setProperty("--buybar-h", `${bar.offsetHeight}px`);
+    };
+    new IntersectionObserver(([e]) => {
+      away = !e.isIntersecting;
+      show();
+    }).observe(main);
+    // dok je otvorena tastatura ili lista svetaca, traka se sklanja da ne pokrije polje
+    const isField = (t: EventTarget | null) => t instanceof HTMLElement && t.matches('select, input[type="text"], input[type="number"]');
+    form.addEventListener("focusin", (e) => {
+      typing = isField(e.target);
+      show();
+    });
+    form.addEventListener("focusout", () => {
+      typing = false;
+      show();
+    });
+  }
+</script>

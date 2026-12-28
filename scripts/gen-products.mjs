@@ -169,7 +169,7 @@ const COPY = {
     forWhom: "Poklon za useljenje, iznajmljeni stan ili prvi zajednički dom.",
   },
   maska: {
-    lead: "Stilizovano lice inspirisano pozorišnim i plemenskim maskama — dekorativna skulptura za zid ili policu.",
+    lead: "Stilizovano lice inspirisano pozorišnim i plemenskim maskama — dekorativna skulptura za policu ili komodu.",
     forWhom: "Za ljubitelje umetnosti i etno detalja u enterijeru.",
   },
   "zaljubljeni-par-figura": {
