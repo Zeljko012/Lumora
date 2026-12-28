@@ -1,4 +1,5 @@
 ---
+import { HOLIDAY_END } from "../data/site";
 import { SITE } from "../data/site";
 import { withBase } from "../lib/url";
 import { sellerRows } from "../data/seller";
@@ -26,7 +27,8 @@ const L = withBase;
         <li><a href={L("/kategorija/svecnjaci")}>Svećnjaci</a></li>
         <li><a href={L("/kategorija/dom")}>Dom</a></li>
         <li><a href={L("/prodavnica")}>Svi proizvodi</a></li>
-        <li><a href={L("/novogodisnja-ponuda")}>Novogodišnja ponuda</a></li>
+        <li data-until={HOLIDAY_END}><a href={L("/novogodisnja-ponuda")}>Novogodišnja ponuda</a></li>
+        <li><a href={L("/novo")}>Novo</a></li>
         <li><a href={L("/setovi")}>Setovi</a></li>
         <li><a href={L("/pokloni")}>Ideje za poklon</a></li>
         <li><a href={L("/dekoracija")}>Dekoracija za dom</a></li>
@@ -40,6 +42,7 @@ const L = withBase;
       <ul>
         <li><a href={L("/dostava-i-povracaj")}>Dostava i povraćaj</a></li>
         <li><a href={L("/cesta-pitanja")}>Česta pitanja</a></li>
+        <li><a href={L("/o-nama")}>O nama</a></li>
         <li><a href={L("/kontakt")}>Kontakt</a></li>
         <li><a href={L("/uslovi-koriscenja")}>Uslovi korišćenja</a></li>
         <li><a href={L("/politika-privatnosti")}>Politika privatnosti</a></li>

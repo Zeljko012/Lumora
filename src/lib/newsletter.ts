@@ -9,7 +9,7 @@ const GREEN = "#4b6b5c";
 const SANS = "font-family:Arial,Helvetica,sans-serif;";
 const url = (path: string) => `${SITE.url}${path}`;
 const img = (file: string) => url(`/images/meta/${file}.jpg`);
-const product = (slug: string) => url(`/proizvod/${slug}`);
+const product = (slug: string) => url(`/proizvod/${slug}/`);
 
 const p = (html: string, extra = "") => `<p style="${SANS}font-size:16px;line-height:1.6;color:#2b2b2b;margin:0 32px 14px;${extra}">${html}</p>`;
 const box = (html: string) =>

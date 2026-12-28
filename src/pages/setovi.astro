@@ -8,11 +8,13 @@ import Threshold from "../components/Threshold.astro";
 import { SITE } from "../data/site";
 import { collectionProducts } from "../data/novo";
 import { money } from "../lib/format";
-import { withBase } from "../lib/url";
+import { withBase, siteUrl } from "../lib/url";
+import { isListed, isHoliday } from "../lib/season";
 
 const items = collectionProducts("setovi");
-const from = Math.min(...items.map((p) => p.price));
-const saves = items.map((p) => (p.compareAt ?? p.price) - p.price);
+const listed = items.filter((p) => isListed(p));
+const from = Math.min(...listed.map((p) => p.price));
+const saves = listed.map((p) => (p.compareAt ?? p.price) - p.price);
 const minSave = Math.min(...saves);
 const maxSave = Math.max(...saves);
 
@@ -43,7 +45,7 @@ const ld = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   name: "Setovi dekoracija",
-  url: new URL("/setovi", SITE.url).href,
+  url: siteUrl("/setovi"),
   inLanguage: "sr-RS",
   mainEntity: {
     "@type": "ItemList",
@@ -51,7 +53,7 @@ const ld = {
     itemListElement: items.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: new URL(`/proizvod/${p.slug}`, SITE.url).href,
+      url: siteUrl(`/proizvod/${p.slug}`),
       name: p.name,
     })),
   },
@@ -60,7 +62,7 @@ const ld = {
 
 <Base
   title="Setovi dekoracija – povoljniji pokloni za dom"
-  description={`Setovi 3D štampanih dekoracija: novogodišnji, za policu, romantični i za moderan dom. Boju biraš za svaki komad, ušteda do ${money(maxSave)}. Od ${money(from)}.`}
+  description={`Setovi 3D štampanih dekoracija: ${listed.some(isHoliday) ? "novogodišnji, " : ""}za policu, romantični i za moderan dom. Boju biraš za svaki komad, ušteda do ${money(maxSave)}. Od ${money(from)}.`}
   jsonLd={[ld]}
 >
   <div class="container">

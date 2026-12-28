@@ -4,7 +4,7 @@ import ProductCard from "../components/ProductCard.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import { SITE } from "../data/site";
 import { NOVO_SORTED } from "../data/novo";
-import { withBase } from "../lib/url";
+import { withBase, siteUrl } from "../lib/url";
 
 const itemListLd = {
   "@context": "https://schema.org",
@@ -14,7 +14,7 @@ const itemListLd = {
   itemListElement: NOVO_SORTED.map((p, i) => ({
     "@type": "ListItem",
     position: i + 1,
-    url: new URL(`/proizvod/${p.slug}`, SITE.url).href,
+    url: siteUrl(`/proizvod/${p.slug}`),
     name: p.name,
   })),
 };

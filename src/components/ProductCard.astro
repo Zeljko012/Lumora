@@ -3,17 +3,21 @@ import type { Product } from "../data/products";
 import { PRODUCT_COLORS, colorLabel, defaultColorOf } from "../data/site";
 import { money, discountPct } from "../lib/format";
 import { withBase } from "../lib/url";
-import { SALE } from "../lib/sale";
-import { promoEligible } from "../lib/promo";
+import { SALE, SALE_OVER } from "../lib/sale";
+import { listedUntil } from "../lib/season";
+import { promoEligible, PROMO_OVER } from "../lib/promo";
 import Price from "./Price.astro";
 
 interface Props {
   product: Product;
   /** prioritetno učitavanje slike (za prve u gridu) */
   eager?: boolean;
+  /** stranica praznične ponude: ne sklanja praznične proizvode posle praznika */
+  keepHoliday?: boolean;
 }
 
-const { product: p, eager = false } = Astro.props;
+const { product: p, eager = false, keepHoliday = false } = Astro.props;
+const until = keepHoliday ? p.availableUntil : listedUntil(p);
 const href = withBase(`/proizvod/${p.slug}`);
 const img = p.images[0];
 const imgSrc = withBase(img?.src ?? "");
@@ -21,17 +25,17 @@ const off = discountPct(p.price, p.compareAt);
 const defaultColor = defaultColorOf(p);
 const swatches = PRODUCT_COLORS.filter((c) => p.colors.includes(c.key));
 // setovi i trojke: boja se bira za svaki komad na stranici proizvoda, pa nema brzog dodavanja
-const inPromo = promoEligible(p.slug, p.price);
+const inPromo = !PROMO_OVER && promoEligible(p.slug, p.price);
 const needsColors = (p.options?.[0]?.pieces ?? 1) > 1;
 // izbor sveca ili prezime se upisuju na stranici proizvoda
 const pick = p.choice ? "Izaberi sveca" : p.surname ? "Upiši prezime" : needsColors ? "Izaberi boje" : "";
 ---
 
-<article class="pc" data-until={p.availableUntil}>
+<article class="pc" data-until={until}>
   <div class="pc__frame">
     <a class="pc__media" href={href}>
       {off && (p.setItems ? <span class="pill pill--sale pc__badge off-sale">Uštedi {money(p.compareAt! - p.price)}</span> : <span class="pill pill--sale pc__badge">−{off}%</span>)}
-      <span class="pill pill--sale pc__badge on-sale">−{SALE.percent}%</span>
+      {!SALE_OVER && <span class="pill pill--sale pc__badge on-sale">−{SALE.percent}%</span>}
       {inPromo && <span class="pill pill--sale pc__promo promo-only" title="Na svake 3 modlice do 900 RSD (osim slavskih setova), najjeftinija je besplatna">2+1</span>}
       <img
         src={imgSrc}

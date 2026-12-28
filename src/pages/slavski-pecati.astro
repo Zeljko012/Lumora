@@ -7,7 +7,7 @@ import FaqBlock from "../components/FaqBlock.astro";
 import { SITE } from "../data/site";
 import { PRODUCTS, type Product } from "../data/products";
 import { MODLICE_THEME_OF } from "../data/modlice";
-import { withBase } from "../lib/url";
+import { withBase, siteUrl } from "../lib/url";
 import { SLAVA_DEADLINES, SLAVA_LAST_DAY, deadlineText, deadlineEnd } from "../lib/slava";
 
 const slava = PRODUCTS.filter((p) => MODLICE_THEME_OF[p.slug] === "slava");
@@ -40,7 +40,7 @@ const itemListLd = {
   numberOfItems: slava.length,
   itemListElement: groups
     .flatMap((g) => g.items)
-    .map((p, i) => ({ "@type": "ListItem", position: i + 1, url: new URL(`/proizvod/${p.slug}`, SITE.url).href, name: p.name })),
+    .map((p, i) => ({ "@type": "ListItem", position: i + 1, url: siteUrl(`/proizvod/${p.slug}`), name: p.name })),
 };
 ---
 

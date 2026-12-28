@@ -1,7 +1,7 @@
 ---
-import { NAV, MODLICE_NAV, SITE, type SiteSection } from "../data/site";
+import { NAV, NAV_MORE, MODLICE_NAV, SITE, type SiteSection } from "../data/site";
 import { money } from "../lib/format";
-import { SALE } from "../lib/sale";
+import { SALE, SALE_OVER } from "../lib/sale";
 import { withBase, isCurrentPath } from "../lib/url";
 
 const { section = "dekoracija" } = Astro.props as { section?: SiteSection };
@@ -24,16 +24,20 @@ const isActive = (href: string) => !href.includes("#") && isCurrentPath(path, hr
       : <>Besplatna dostava za porudžbine preko {money(SITE.freeShippingThreshold)} · izrada i slanje za {SITE.deliveryTime}</>}
   </div>
 </div>
-<div class="shipbar shipbar--sale on-sale">
-  <div class="container">
-    <b class="sb__name">{SALE.name} −{SALE.percent}%</b>
-    <span class="sb__txt">na sve {SALE.untilText}</span>
-    <span class="sb__time" data-sale-countdown></span>
-    <span class="sb__ship">Besplatna dostava preko <s>{money(SITE.freeShippingThreshold)}</s> <b>{money(SALE.freeShipping)}</b></span>
-  </div>
-</div>
+{
+  !SALE_OVER && (
+    <div class="shipbar shipbar--sale on-sale">
+      <div class="container">
+        <b class="sb__name">{SALE.name} −{SALE.percent}%</b>
+        <span class="sb__txt">na sve {SALE.untilText}</span>
+        <span class="sb__time" data-sale-countdown></span>
+        <span class="sb__ship">Besplatna dostava preko <s>{money(SITE.freeShippingThreshold)}</s> <b>{money(SALE.freeShipping)}</b></span>
+      </div>
+    </div>
+  )
+}
 
-<header class:list={["site-header", { "long-nav": !isModlice }]} data-header>
+<header class="site-header" data-header>
   <div class="container header-inner">
     <a href={withBase(isModlice ? "/modlice" : "/")} class="brand" aria-label={`${SITE.name}${isModlice ? " Modlice" : ""} — početna`}>{SITE.name}{isModlice && <span class="brand__sub">Modlice</span>}</a>
 
@@ -92,6 +96,14 @@ const isActive = (href: string) => !href.includes("#") && isCurrentPath(path, hr
       ))
     }
     {
+      !isModlice &&
+        NAV_MORE.map((item) => (
+          <a href={withBase(item.href)} class="mobile-nav__more" data-until={item.until} aria-current={isActive(item.href) ? "page" : undefined}>
+            {item.label}
+          </a>
+        ))
+    }
+    {
       isModlice ? (
         <a href={withBase("/")} class="mobile-nav__all">← Dekoracija za dom</a>
       ) : (
@@ -102,6 +114,10 @@ const isActive = (href: string) => !href.includes("#") && isCurrentPath(path, hr
 </header>
 
 <style>
+  .mobile-nav__more {
+    font-size: 0.92em;
+    color: var(--ink-soft);
+  }
   .sections {
     background: var(--ink);
     color: var(--ground);
@@ -292,18 +308,6 @@ const isActive = (href: string) => !href.includes("#") && isCurrentPath(path, hr
       display: grid;
     }
     .mobile-nav[data-open] {
-      display: flex;
-    }
-  }
-  /* glavni meni ima mnogo stavki: u jedan red staje tek od oko 1180 px, ispod toga ide dugme za meni */
-  @media (max-width: 1180px) {
-    .long-nav .nav {
-      display: none;
-    }
-    .long-nav .menu-btn {
-      display: grid;
-    }
-    .long-nav .mobile-nav[data-open] {
       display: flex;
     }
   }

@@ -3,7 +3,8 @@ import Base from "../../layouts/Base.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ProductCard from "../../components/ProductCard.astro";
 import Price from "../../components/Price.astro";
-import { SALE } from "../../lib/sale";
+import { SALE, SALE_OVER } from "../../lib/sale";
+import { siteUrl } from "../../lib/url";
 import { SITE, PRODUCT_COLORS, defaultColorOf } from "../../data/site";
 import BuyBar from "../../components/BuyBar.astro";
 import ViberButton from "../../components/ViberButton.astro";
@@ -21,7 +22,7 @@ import {
 import { PRODUCT_COPY, CATEGORY_FAQ, CATEGORY_USE } from "../../data/product-copy";
 import { money, discountPct } from "../../lib/format";
 import { withBase } from "../../lib/url";
-import { PROMO, promoEligible } from "../../lib/promo";
+import { PROMO, PROMO_OVER, promoEligible } from "../../lib/promo";
 import { SURNAME_MAX, CHOICE_MAX } from "../../lib/personal";
 
 export function getStaticPaths() {
@@ -79,7 +80,9 @@ const faqLd = {
     acceptedAnswer: { "@type": "Answer", text: f.a },
   })),
 };
-const url = new URL(`/proizvod/${p.slug}`, SITE.url).href;
+const url = siteUrl(`/proizvod/${p.slug}`);
+// istekla ponuda (rok prošao u trenutku objavljivanja): stranica ostaje, ali se ne nudi kao dostupna
+const expired = !!p.availableUntil && Date.parse(p.availableUntil) < Date.now();
 
 const productLd = {
   "@context": "https://schema.org",
@@ -97,7 +100,7 @@ const productLd = {
     url,
     priceCurrency: SITE.currency,
     price: p.price,
-    availability: "https://schema.org/InStock",
+    availability: expired ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
     itemCondition: "https://schema.org/NewCondition",
     seller: { "@type": "Organization", name: SITE.name },
     hasMerchantReturnPolicy: {
@@ -147,7 +150,7 @@ const reviews = reviewsFor(p.slug);
 
 <Base
   title={pageTitle}
-  description={p.seoDescription}
+  description={expired ? `${p.name} više nije u prodaji. Pogledaj slične proizvode u Lumora ponudi.` : p.seoDescription}
   image={p.images[0]?.src}
   type="product"
   jsonLd={p.noAds ? [faqLd] : [productLd, faqLd]}
@@ -220,16 +223,20 @@ const reviews = reviewsFor(p.slug);
           <span class:list={["price", "info__now", { "price__now--sale": !!p.compareAt }]} data-price-now>
             <Price value={p.price} prefix={p.options && p.options.length > 1 ? "od " : ""} />
           </span>
-          <span class="sale-pill on-sale">−{SALE.percent}%</span>
+          {!SALE_OVER && (
+            <span class="sale-pill on-sale">−{SALE.percent}%</span>
+          )}
           {p.setItems && p.compareAt && <span class="save-pill off-sale">Uštedi {money(p.compareAt - p.price)}</span>}
         </p>
-        <p class="sale-note on-sale">
-          <b>{SALE.name}: −{SALE.percent}% na sve.</b> Akcija traje {SALE.untilText}
-          <span class="sale-note__t" data-sale-countdown></span>
-        </p>
+        {!SALE_OVER && (
+          <p class="sale-note on-sale">
+            <b>{SALE.name}: −{SALE.percent}% na sve.</b> Akcija traje {SALE.untilText}
+            <span class="sale-note__t" data-sale-countdown></span>
+          </p>
+        )}
 
         {
-          promoEligible(p.slug, p.price) && (
+          !PROMO_OVER && promoEligible(p.slug, p.price) && (
             <p class="promo-note promo-only">
               <b>2+1 na modlice:</b> na svake 3 modlice do 900 RSD (osim slavskih setova), najjeftinija je besplatna ({PROMO.untilText}). Popust se vidi u korpi.
             </p>
@@ -397,7 +404,9 @@ const reviews = reviewsFor(p.slug);
             </div>
             <button type="submit" class="btn btn--lg buy__add">Dodaj u korpu</button>
           </div>
-          <p class="buy__sale on-sale">⏳ {SALE.name} −{SALE.percent}%: akcija traje {SALE.untilText}. Poruči na vreme.</p>
+          {!SALE_OVER && (
+            <p class="buy__sale on-sale">⏳ {SALE.name} −{SALE.percent}%: akcija traje {SALE.untilText}. Poruči na vreme.</p>
+          )}
         </form>
         {
           p.availableUntil && (
@@ -415,7 +424,9 @@ const reviews = reviewsFor(p.slug);
           ) : (
             <>
               <li class="off-sale">Besplatna dostava preko {money(SITE.freeShippingThreshold)}</li>
-              <li class="on-sale">Besplatna dostava preko <s>{money(SITE.freeShippingThreshold)}</s> <b>{money(SALE.freeShipping)}</b> dok traje akcija</li>
+              {!SALE_OVER && (
+                <li class="on-sale">Besplatna dostava preko <s>{money(SITE.freeShippingThreshold)}</s> <b>{money(SALE.freeShipping)}</b> dok traje akcija</li>
+              )}
             </>
           )}
           <li>Izrada u Srbiji, {SITE.deliveryTime}</li>

@@ -1,4 +1,6 @@
 ---
+import { SALE_OVER } from "../lib/sale";
+import { PROMO_OVER } from "../lib/promo";
 import Base from "../layouts/Base.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import { SITE } from "../data/site";
@@ -13,7 +15,9 @@ import { withBase } from "../lib/url";
   <div class="container">
     <Breadcrumbs items={[{ label: "Korpa" }]} />
     <h1 class="page-h1">Korpa</h1>
-    <p class="k-sale on-sale"><b>Crni petak −20%</b> je već uračunat u cene · akcija traje do nedelje u ponoć <span data-sale-countdown></span></p>
+    {!SALE_OVER && (
+      <p class="k-sale on-sale"><b>Crni petak −20%</b> je već uračunat u cene · akcija traje do nedelje u ponoć <span data-sale-countdown></span></p>
+    )}
 
     <div class="cart" data-cart hidden>
       <ul class="cart__list" data-list></ul>
@@ -25,7 +29,7 @@ import { withBase } from "../lib/url";
           <span class="price" data-subtotal></span>
         </div>
         <div class="summary__row summary__promo" data-promo-row style="display:none">
-          <span>2+1 na modlice</span>
+          <span>{PROMO_OVER ? "Popust" : "2+1 na modlice"}</span>
           <span class="price" data-promo-amount></span>
         </div>
         <div class="summary__row summary__ship" data-ship-row>

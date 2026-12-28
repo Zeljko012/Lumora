@@ -8,7 +8,7 @@ import { PRODUCTS } from "../data/products";
 import { money } from "../lib/format";
 import { withBase } from "../lib/url";
 import { SITE } from "../data/site";
-import { SALE } from "../lib/sale";
+import { SALE, SALE_OVER } from "../lib/sale";
 import { slavaNote, valentinNote, belgradeDay } from "../lib/popup";
 
 const stamp = PRODUCTS.find((x) => x.slug === "pecat-zito-sa-prezimenom");
@@ -28,16 +28,20 @@ const today = belgradeDay();
         <path d="M5 5l14 14M19 5L5 19" />
       </svg>
     </button>
-    <a class="novo-pop__img novo-pop__img--sale on-sale" href={withBase("/prodavnica")}>
-      <img src={withBase("/images/crni-petak-hero.webp")} alt={`${SALE.name}: −${SALE.percent}% na sve ${SALE.untilText}`} width="1080" height="1200" loading="lazy" decoding="async" />
-    </a>
-    <div class="novo-pop__body on-sale">
-      <h2>{SALE.name} −{SALE.percent}%</h2>
-      <p>Na sve {SALE.untilText}. Besplatna dostava preko <s>{money(SITE.freeShippingThreshold)}</s> <b>{money(SALE.freeShipping)}</b>.</p>
-      <div class="novo-pop__price" data-sale-countdown></div>
-      <a class="btn novo-pop__cta" href={withBase("/prodavnica")}>Pogledaj akciju</a>
-      <button type="button" class="novo-pop__later" data-novo-close>Nastavi razgledanje</button>
-    </div>
+    {!SALE_OVER && (
+      <Fragment>
+        <a class="novo-pop__img novo-pop__img--sale on-sale" href={withBase("/prodavnica")}>
+          <img src={withBase("/images/crni-petak-hero.webp")} alt={`${SALE.name}: −${SALE.percent}% na sve ${SALE.untilText}`} width="1080" height="1200" loading="lazy" decoding="async" />
+        </a>
+        <div class="novo-pop__body on-sale">
+          <h2>{SALE.name} −{SALE.percent}%</h2>
+          <p>Na sve {SALE.untilText}. Besplatna dostava preko <s>{money(SITE.freeShippingThreshold)}</s> <b>{money(SALE.freeShipping)}</b>.</p>
+          <div class="novo-pop__price" data-sale-countdown></div>
+          <a class="btn novo-pop__cta" href={withBase("/prodavnica")}>Pogledaj akciju</a>
+          <button type="button" class="novo-pop__later" data-novo-close>Nastavi razgledanje</button>
+        </div>
+      </Fragment>
+    )}
 
     {
       slava && (

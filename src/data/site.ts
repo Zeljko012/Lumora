@@ -77,20 +77,31 @@ export function colorLabel(key: string): string {
   return PRODUCT_COLORS.find((c) => c.key === key)?.label ?? key;
 }
 
+/**
+ * PRAZNIČNI PROIZVODI — jedno podešavanje: poslednji dan kad se vide u kategorijama, na početnoj,
+ * u predlozima i u meniju. Posle tog dana se sami sklone (bez novog objavljivanja), a njihove stranice ostaju.
+ */
+export const HOLIDAY_LAST_DAY = "2027-01-07";
+export const HOLIDAY_END = `${HOLIDAY_LAST_DAY}T23:59:59+01:00`;
+
 export const NAV = [
   { label: "Slava", href: "/slavski-pecati/" },
   { label: "Vaze", href: "/kategorija/vaze" },
   { label: "Figure", href: "/kategorija/figure" },
   { label: "Svećnjaci", href: "/kategorija/svecnjaci" },
-  { label: "Dom", href: "/kategorija/dom" },
-  { label: "Novo", href: "/novo" },
-  { label: "Novogodišnja ponuda", href: "/novogodisnja-ponuda" },
-  { label: "Setovi", href: "/setovi" },
   { label: "Pokloni", href: "/pokloni" },
   { label: "Modlice", href: "/modlice" },
+  { label: "Setovi", href: "/setovi" },
+] as const;
+
+/** Niže u meniju na telefonu (i u podnožju). `until` = posle tog trenutka se sakrije. */
+export const NAV_MORE: readonly { label: string; href: string; until?: string }[] = [
+  { label: "Dom", href: "/kategorija/dom" },
+  { label: "Novo", href: "/novo" },
+  { label: "Novogodišnja ponuda", href: "/novogodisnja-ponuda", until: HOLIDAY_END },
   { label: "O nama", href: "/o-nama" },
   { label: "Kontakt", href: "/kontakt" },
-] as const;
+];
 
 /** Meni odeljka Modlice (/modlice/). Sidra vode na filtere na istoj stranici. */
 export const MODLICE_NAV = [

@@ -7,7 +7,8 @@ import { SITE } from "../data/site";
 import type { Product } from "../data/products";
 import { fill, type GiftPage, type SeoLink } from "../data/seo";
 import { money } from "../lib/format";
-import { withBase } from "../lib/url";
+import { withBase, siteUrl } from "../lib/url";
+import { isListed } from "../lib/season";
 
 interface Props {
   page: GiftPage;
@@ -20,9 +21,10 @@ interface Props {
 }
 const { page: g, items, section, hubLabel, alsoTitle, also } = Astro.props;
 
-const prices = items.map((p) => p.price);
+const listed = items.filter((p) => isListed(p));
+const prices = listed.map((p) => p.price);
 const vars = {
-  count: items.length,
+  count: listed.length,
   from: money(Math.min(...prices)),
   to: money(Math.max(...prices)),
 };
@@ -31,15 +33,15 @@ const ld = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   name: g.h1,
-  url: new URL(`/${section}/${g.slug}`, SITE.url).href,
+  url: siteUrl(`/${section}/${g.slug}`),
   inLanguage: "sr-RS",
   mainEntity: {
     "@type": "ItemList",
-    numberOfItems: items.length,
-    itemListElement: items.map((p, i) => ({
+    numberOfItems: listed.length,
+    itemListElement: listed.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: new URL(`/proizvod/${p.slug}`, SITE.url).href,
+      url: siteUrl(`/proizvod/${p.slug}`),
       name: p.name,
     })),
   },

@@ -14,19 +14,23 @@ import { GIFT_PAGES, THEME_PAGES } from "../data/seo";
 import { SHOP_PRODUCTS as PRODUCTS, PRODUCTS as PRODUCTS_ALL } from "../data/products";
 import { withBase } from "../lib/url";
 import Price from "../components/Price.astro";
-import { SALE } from "../lib/sale";
+import { SALE, SALE_OVER } from "../lib/sale";
+import { isListed } from "../lib/season";
+import { HOLIDAY_END } from "../data/site";
+import { VALENTIN_ORDER_BY, VALENTIN_END } from "../lib/popup";
 import { SLAVA_DEADLINES, SLAVA_LAST_DAY, deadlineText, deadlineEnd } from "../lib/slava";
 
 const best = bestsellers();
 const slavaImg = PRODUCTS_ALL.find((p) => p.slug === "pecat-zito-sa-prezimenom")?.images[0];
 const minPrice = Math.min(...PRODUCTS.map((p) => p.price));
 const featured = featuredProducts().slice(0, 2);
+const valentinImg = PRODUCTS_ALL.find((p) => p.slug === "zaljubljeni-par-figura")?.images[0];
 const heroImg = withBase("/images/products/donut-vaza/1-lg.webp");
 const heroSale = withBase("/images/crni-petak-hero.webp");
 
 const cats: Category[] = ["vaze", "figure", "svecnjaci", "dom"];
 const catCounts = Object.fromEntries(
-  cats.map((c) => [c, productsByCategory(c).length]),
+  cats.map((c) => [c, productsByCategory(c).filter((p) => isListed(p)).length]),
 ) as Record<Category, number>;
 
 const websiteLd = {
@@ -59,22 +63,38 @@ const modliceMin = Math.min(...PRODUCTS_ALL.filter((p) => p.category === "modlic
     </div>
   </aside>
 
+  {/* posle praznika (HOLIDAY_LAST_DAY) početna ističe Dan zaljubljenih; pojavi se i nestane sam */}
+  <aside class="slava container" aria-labelledby="valentin-h" data-from={HOLIDAY_END} data-until={VALENTIN_END} hidden>
+    <div class="slava__in">
+      {valentinImg && <img src={withBase(valentinImg.src)} alt="" width="160" height="200" loading="lazy" />}
+      <div class="slava__copy">
+        <h2 id="valentin-h">Poklon za Dan zaljubljenih</h2>
+        <ul>
+          <li data-until={deadlineEnd(VALENTIN_ORDER_BY)}>Rok za porudžbinu: 8.2.</li>
+        </ul>
+        <a href={withBase("/pokloni/poklon-za-dan-zaljubljenih")} class="btn">Pogledaj poklone</a>
+      </div>
+    </div>
+  </aside>
+
   <section class="hero container">
     <div class="hero__copy">
       <span class="eyebrow off-sale">Štampano u 3D-u · dizajnirano u Srbiji</span>
-      <p class="hero__sale on-sale">
-        <span class="sale-pill">{SALE.name} −{SALE.percent}%</span>
-        <span>na sve {SALE.untilText}</span>
-        <b data-sale-countdown></b>
-        <span class="hero__sale-ship">Besplatna dostava preko <s>{money(SITE.freeShippingThreshold)}</s> <b>{money(SALE.freeShipping)}</b></span>
-      </p>
+      {!SALE_OVER && (
+        <p class="hero__sale on-sale">
+          <span class="sale-pill">{SALE.name} −{SALE.percent}%</span>
+          <span>na sve {SALE.untilText}</span>
+          <b data-sale-countdown></b>
+          <span class="hero__sale-ship">Besplatna dostava preko <s>{money(SITE.freeShippingThreshold)}</s> <b>{money(SALE.freeShipping)}</b></span>
+        </p>
+      )}
       <h1>3D štampane dekoracije za dom koje menjaju sobu, ne samo policu.</h1>
       <p class="hero__lead">
         Vaze, figure i svećnjaci crtani digitalno i štampani iz PLA materijala —
         svaki komad po porudžbini, u 7 boja.
       </p>
       <div class="hero__cta">
-        <a href={withBase("/prodavnica")} class="btn btn--lg"><span class="off-sale">Pogledaj sve proizvode</span><span class="on-sale">Pogledaj akciju −{SALE.percent}%</span></a>
+        <a href={withBase("/prodavnica")} class="btn btn--lg"><span class="off-sale">Pogledaj sve proizvode</span>{!SALE_OVER && <span class="on-sale">Pogledaj akciju −{SALE.percent}%</span>}</a>
         <a href={withBase("/o-nama")} class="btn btn--ghost btn--lg">Kako nastaju</a>
       </div>
       <ul class="hero__trust">
@@ -93,15 +113,17 @@ const modliceMin = Math.min(...PRODUCTS_ALL.filter((p) => p.category === "modlic
         height="1125"
         fetchpriority="high"
       />
-      <a class="on-sale hero__sale-link" href={withBase("/prodavnica")}>
-        <img
-          src={heroSale}
-          alt="Crni petak: −20% na sve do nedelje u ponoć, svećnjak irvas i jelka, Lumora"
-          width="1080"
-          height="1200"
-          fetchpriority="high"
-        />
-      </a>
+      {!SALE_OVER && (
+        <a class="on-sale hero__sale-link" href={withBase("/prodavnica")}>
+          <img
+            src={heroSale}
+            alt="Crni petak: −20% na sve do nedelje u ponoć, svećnjak irvas i jelka, Lumora"
+            width="1080"
+            height="1200"
+            fetchpriority="high"
+          />
+        </a>
+      )}
     </div>
   </section>
 
@@ -137,7 +159,9 @@ const modliceMin = Math.min(...PRODUCTS_ALL.filter((p) => p.category === "modlic
     <div class="section-head">
       <h2>Izdvajamo</h2>
       <span class="eyebrow off-sale">{money(SITE.freeShippingThreshold)}+ = besplatna dostava</span>
-      <span class="eyebrow on-sale">{money(SALE.freeShipping)}+ = besplatna dostava u akciji</span>
+      {!SALE_OVER && (
+        <span class="eyebrow on-sale">{money(SALE.freeShipping)}+ = besplatna dostava u akciji</span>
+      )}
     </div>
     <div class="feature">
       {

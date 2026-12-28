@@ -4,6 +4,7 @@
 import { PRODUCTS, isModlice } from "../data/products";
 import { MODLICE_THEME_OF } from "../data/modlice";
 import { colorLabel, defaultColorOf } from "../data/site";
+import { listedUntil } from "../lib/season";
 import { withBase } from "../lib/url";
 
 const cands = PRODUCTS.map((p) => ({
@@ -16,7 +17,7 @@ const cands = PRODUCTS.map((p) => ({
   top: p.featured || p.bestseller || undefined,
   parts: p.setItems?.map((i) => i.slug).filter(Boolean),
   off: !p.images[0] || undefined,
-  until: p.availableUntil,
+  until: listedUntil(p),
   // izbor boje po komadu, sveca ili prezimena: samo na stranici proizvoda
   page: p.options || p.choice || p.surname ? true : undefined,
   image: p.images[0] ? withBase(p.images[0].src) : "",

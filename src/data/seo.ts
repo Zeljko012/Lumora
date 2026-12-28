@@ -483,7 +483,7 @@ const BASE_GIFT_PAGES: GiftPage[] = [
     faqs: [
       {
         q: "Koji je najjeftiniji poklon u ponudi?",
-        a: "Bubble Svećnjak od 700 RSD je najpristupačniji, a Rebrasti Svećnjak košta 1.000 RSD.",
+        a: "Najpristupačniji komad u ovoj ponudi košta {from}. Bubble Svećnjak je 700 RSD, a Rebrasti Svećnjak 1.000 RSD.",
       },
       {
         q: "Da li je dostava besplatna?",
@@ -721,7 +721,7 @@ export const GUIDES: Guide[] = [
       {
         h2: "Za prijatelje, kolege i radni sto",
         p: [
-          "Mislilac je sedeća figura u pozi razmišljanja i lepo stoji na radnom stolu ili polici sa knjigama. Maska je dekorativna skulptura za policu ili zid. Labrador je za vlasnike pasa. To su tri ideje za nekoga koga ne poznaješ previše, a želiš da mu poklon bude upečatljiv.",
+          "Mislilac je sedeća figura u pozi razmišljanja i lepo stoji na radnom stolu ili polici sa knjigama. Maska je dekorativna skulptura za policu ili komodu. Labrador je za vlasnike pasa. To su tri ideje za nekoga koga ne poznaješ previše, a želiš da mu poklon bude upečatljiv.",
         ],
       },
       {

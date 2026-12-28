@@ -1,6 +1,6 @@
 ---
 import { SITE } from "../data/site";
-import { withBase } from "../lib/url";
+import { withBase, siteUrl } from "../lib/url";
 
 interface Crumb {
   label: string;
@@ -18,7 +18,7 @@ const ld = {
     "@type": "ListItem",
     position: i + 1,
     name: c.label,
-    ...(c.href ? { item: new URL(c.href, SITE.url).href } : {}),
+    ...(c.href ? { item: siteUrl(c.href) } : {}),
   })),
 };
 ---

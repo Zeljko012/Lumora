@@ -1,4 +1,7 @@
 ---
+import { PROMO_OVER } from "../../lib/promo";
+import { isListed } from "../../lib/season";
+import { siteUrl } from "../../lib/url";
 import Base from "../../layouts/Base.astro";
 import ProductCard from "../../components/ProductCard.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
@@ -29,7 +32,7 @@ const itemListLd = {
   itemListElement: items.map((p, i) => ({
     "@type": "ListItem",
     position: i + 1,
-    url: new URL(`/proizvod/${p.slug}`, SITE.url).href,
+    url: siteUrl(`/proizvod/${p.slug}`),
     name: p.name,
   })),
 };
@@ -69,7 +72,9 @@ const faqs = [
           <a href={withBase("/")} class="btn btn--ghost btn--lg">Dekoracija za dom</a>
         </div>
         <p class="mhero__note">Besplatna dostava za modlice od {money(SITE.freeShippingThresholdModlice)} · izrada {SITE.deliveryTime}</p>
-        <p class="mhero__promo promo-only"><b>2+1</b> na modlice do 900 RSD, osim slavskih setova · do 20.12.</p>
+        {!PROMO_OVER && (
+          <p class="mhero__promo promo-only"><b>2+1</b> na modlice do 900 RSD, osim slavskih setova · do 20.12.</p>
+        )}
       </div>
       <div class="mhero__art" aria-hidden="true">
         {hero.map((p, i) => <img src={withBase(p.images[0].src)} alt="" class={`mhero__img mhero__img--${i}`} width="300" height="375" loading={i === 0 ? "eager" : "lazy"} />)}
@@ -112,7 +117,7 @@ const faqs = [
     </section>
 
     {
-      pkg && (
+      pkg && isListed(pkg) && (
         <section class="section mpkg" data-until={pkg.availableUntil} aria-labelledby="paket">
           <div class="section-head"><h2 id="paket">Božićni paket: modlice i svećnjak</h2></div>
           <p class="mpkg__lead">Božićne modlice set i svećnjak Irvas i Jelka sa LED svećicom, a Bubble svećnjak dobijaš na poklon. {money(pkg.price)} umesto {money(pkg.compareAt ?? pkg.price)}. Važi do 28.12.</p>

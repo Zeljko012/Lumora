@@ -1,5 +1,6 @@
 ---
-import { SALE } from "../lib/sale";
+import { SALE, SALE_OVER } from "../lib/sale";
+import { PROMO_OVER } from "../lib/promo";
 import { SITE } from "../data/site";
 import { withBase } from "../lib/url";
 ---
@@ -24,7 +25,9 @@ import { withBase } from "../lib/url";
     </button>
   </header>
 
-  <p class="cd-sale on-sale"><b>{SALE.name} −{SALE.percent}%</b> · akcija traje {SALE.untilText} <span data-sale-countdown></span></p>
+  {!SALE_OVER && (
+    <p class="cd-sale on-sale"><b>{SALE.name} −{SALE.percent}%</b> · akcija traje {SALE.untilText} <span data-sale-countdown></span></p>
+  )}
 
   <div class="cd-ship" data-cart-ship hidden>
     <div class="cd-ship__bar"><span data-cart-ship-fill></span></div>
@@ -45,7 +48,7 @@ import { withBase } from "../lib/url";
       <span class="price" data-cart-subtotal></span>
     </div>
     <div class="cd-subtotal cd-promo" data-cart-promo style="display:none">
-      <span>2+1 na modlice</span>
+      <span>{PROMO_OVER ? "Popust" : "2+1 na modlice"}</span>
       <span class="price" data-cart-promo-amount></span>
     </div>
     <div class="cd-subtotal cd-total" data-cart-total-row style="display:none">

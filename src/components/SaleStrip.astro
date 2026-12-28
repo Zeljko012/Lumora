@@ -1,15 +1,19 @@
 ---
 // Traka akcije na vrhu stranica sa spiskom proizvoda (vidi se samo dok akcija traje).
 import { SITE } from "../data/site";
-import { SALE } from "../lib/sale";
+import { SALE, SALE_OVER } from "../lib/sale";
 import { money } from "../lib/format";
 ---
 
-<div class="sale-strip on-sale">
-  <span class="sale-strip__name">{SALE.name} −{SALE.percent}%</span>
-  <span>na sve {SALE.untilText} <b data-sale-countdown></b></span>
-  <span class="sale-strip__ship">Besplatna dostava preko <s>{money(SITE.freeShippingThreshold)}</s> <b>{money(SALE.freeShipping)}</b></span>
-</div>
+{
+  !SALE_OVER && (
+    <div class="sale-strip on-sale">
+      <span class="sale-strip__name">{SALE.name} −{SALE.percent}%</span>
+      <span>na sve {SALE.untilText} <b data-sale-countdown></b></span>
+      <span class="sale-strip__ship">Besplatna dostava preko <s>{money(SITE.freeShippingThreshold)}</s> <b>{money(SALE.freeShipping)}</b></span>
+    </div>
+  )
+}
 
 <style>
   .sale-strip {

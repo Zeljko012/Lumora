@@ -4,22 +4,24 @@ import ProductCard from "../../components/ProductCard.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import { SITE } from "../../data/site";
 import { SHOP_PRODUCTS as PRODUCTS, CATEGORY_META, type Category } from "../../data/products";
-import { priceRange } from "../../data/products";
+import { isListed } from "../../lib/season";
 import { money } from "../../lib/format";
-import { withBase } from "../../lib/url";
+import { withBase, siteUrl } from "../../lib/url";
 
 const cats: Category[] = ["vaze", "figure", "svecnjaci", "dom"];
-const [minP, maxP] = priceRange();
+const listed = PRODUCTS.filter((p) => isListed(p));
+const minP = Math.min(...listed.map((p) => p.price));
+const maxP = Math.max(...listed.map((p) => p.price));
 
 const itemListLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: "Svi proizvodi — Lumora",
-  numberOfItems: PRODUCTS.length,
-  itemListElement: PRODUCTS.map((p, i) => ({
+  numberOfItems: listed.length,
+  itemListElement: listed.map((p, i) => ({
     "@type": "ListItem",
     position: i + 1,
-    url: new URL(`/proizvod/${p.slug}`, SITE.url).href,
+    url: siteUrl(`/proizvod/${p.slug}`),
     name: p.name,
   })),
 };
@@ -29,7 +31,7 @@ import Threshold from "../../components/Threshold.astro";
 
 <Base
   title="Sve dekoracije za dom – vaze, figure i svećnjaci"
-  description={`Kompletna ponuda Lumora — ${PRODUCTS.length} skulpturalnih 3D dekoracija: vaze, figure, svećnjaci i detalji za dom. Cene od ${money(minP)}. Dostava po celoj Srbiji.`}
+  description={`Kompletna ponuda Lumora — ${listed.length} skulpturalnih 3D dekoracija: vaze, figure, svećnjaci i detalji za dom. Cene od ${money(minP)}. Dostava po celoj Srbiji.`}
   jsonLd={[itemListLd]}
 >
   <div class="container">
@@ -38,7 +40,7 @@ import Threshold from "../../components/Threshold.astro";
     <header class="listing-head">
       <h1>Svi proizvodi</h1>
       <p>
-        {PRODUCTS.length} komada, svaki u 7 boja. Cene {money(minP)}–{money(maxP)}.
+        {listed.length} komada, svaki u 7 boja. Cene {money(minP)}–{money(maxP)}.
         Besplatna dostava preko <Threshold />.
       </p>
       <nav class="chips" aria-label="Kategorije">

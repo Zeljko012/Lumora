@@ -20,7 +20,7 @@
 
   function tick() {
     const now = Date.now();
-    const on = forced() || (now >= SALE.startsAt && now < SALE.endsAt);
+    const on = now < SALE.endsAt && (forced() || now >= SALE.startsAt);
     const was = root.dataset.sale === "on";
     if (on !== was) {
       root.dataset.sale = on ? "on" : "off";
@@ -37,6 +37,10 @@
     document.querySelectorAll<HTMLElement>("[data-until]").forEach((el) => {
       const over = now > Date.parse(el.dataset.until || "") ;
       el.style.display = over ? "none" : "";
+    });
+    // blokovi koji se pojavljuju tek od određenog dana (npr. Dan zaljubljenih posle praznika)
+    document.querySelectorAll<HTMLElement>("[data-from]").forEach((el) => {
+      el.hidden = now < Date.parse(el.dataset.from || "");
     });
     document.querySelectorAll<HTMLElement>("[data-expired]").forEach((el) => {
       const over = now > Date.parse(el.dataset.expired || "");

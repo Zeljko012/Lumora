@@ -106,7 +106,7 @@ const umamiId = import.meta.env.PUBLIC_UMAMI_ID as string | undefined;
           on = sessionStorage.getItem("lumora.sale") === "1";
         } catch (e) {}
         var n = Date.now();
-        document.documentElement.setAttribute("data-sale", on || (n >= saleStart && n < saleEnd) ? "on" : "off");
+        document.documentElement.setAttribute("data-sale", n < saleEnd && (on || n >= saleStart) ? "on" : "off");
       })();
     </script>
 

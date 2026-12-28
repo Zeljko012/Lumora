@@ -6,7 +6,7 @@ import FaqBlock from "../components/FaqBlock.astro";
 import { SITE } from "../data/site";
 import { collectionProducts } from "../data/novo";
 import { money } from "../lib/format";
-import { withBase } from "../lib/url";
+import { withBase, siteUrl } from "../lib/url";
 
 const items = collectionProducts("novogodisnja-ponuda");
 const from = Math.min(...items.map((p) => p.price));
@@ -50,7 +50,7 @@ const ld = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   name: "Novogodišnja ponuda",
-  url: new URL("/novogodisnja-ponuda", SITE.url).href,
+  url: siteUrl("/novogodisnja-ponuda"),
   inLanguage: "sr-RS",
   mainEntity: {
     "@type": "ItemList",
@@ -58,7 +58,7 @@ const ld = {
     itemListElement: items.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: new URL(`/proizvod/${p.slug}`, SITE.url).href,
+      url: siteUrl(`/proizvod/${p.slug}`),
       name: p.name,
     })),
   },
@@ -88,7 +88,7 @@ import SaleStrip from "../components/SaleStrip.astro";
 
     <div class="section">
       <div class="product-grid">
-        {items.map((p, i) => <ProductCard product={p} eager={i < 4} />)}
+        {items.map((p, i) => <ProductCard product={p} eager={i < 4} keepHoliday />)}
       </div>
     </div>
 

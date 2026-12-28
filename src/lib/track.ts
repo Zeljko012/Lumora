@@ -29,7 +29,8 @@ function sessionId(): string {
 }
 
 function send(kind: "pv" | "hb", sid: string) {
-  const body = JSON.stringify({ sid, kind, path: location.pathname, ref: kind === "pv" ? document.referrer : "" });
+  const body = JSON.stringify({ sid, kind, // bez kose crte na kraju, da ista stranica u statistici bude jedna
+    path: location.pathname.replace(/\/+$/, "") || "/", ref: kind === "pv" ? document.referrer : "" });
   const url = "/api/hit";
   try {
     if (navigator.sendBeacon?.(url, new Blob([body], { type: "application/json" }))) return;

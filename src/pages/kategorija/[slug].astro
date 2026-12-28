@@ -24,9 +24,11 @@ const meta = CATEGORY_META[slug];
 const seo = CATEGORY_SEO[slug];
 const items = productsByCategory(slug);
 
-const prices = items.map((p) => p.price);
+// brojevi i cene u opisima: samo ono što se u trenutku objavljivanja vidi na spisku
+const listed = items.filter((p) => isListed(p));
+const prices = listed.map((p) => p.price);
 const vars = {
-  count: items.length,
+  count: listed.length,
   from: money(Math.min(...prices)),
   to: money(Math.max(...prices)),
 };
@@ -39,20 +41,22 @@ const ld = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   name: seo.h1,
-  url: new URL(`/kategorija/${slug}`, SITE.url).href,
+  url: siteUrl(`/kategorija/${slug}`),
   inLanguage: "sr-RS",
   mainEntity: {
     "@type": "ItemList",
-    numberOfItems: items.length,
-    itemListElement: items.map((p, i) => ({
+    numberOfItems: listed.length,
+    itemListElement: listed.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: new URL(`/proizvod/${p.slug}`, SITE.url).href,
+      url: siteUrl(`/proizvod/${p.slug}`),
       name: p.name,
     })),
   },
 };
 import SaleStrip from "../../components/SaleStrip.astro";
+import { isListed } from "../../lib/season";
+import { siteUrl } from "../../lib/url";
 ---
 
 <Base title={seo.title} description={fill(seo.description, vars)} jsonLd={[ld]}>

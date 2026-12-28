@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { PRODUCTS, CATEGORY_META } from "../data/products";
 import { PRODUCT_COPY } from "../data/product-copy";
 import { SITE } from "../data/site";
-import { SALE, salePrice } from "../lib/sale";
+import { SALE, SALE_OVER, salePrice } from "../lib/sale";
 
 // Meta sama primenjuje akcijsku cenu samo u datom periodu (Crni petak), pa se feed ne menja ručno
 const iso = (ms: number) => new Date(ms).toISOString().slice(0, 16) + "Z";
@@ -52,8 +52,9 @@ export const GET: APIRoute = () => {
       "in stock",
       "new",
       `${p.price}.00 ${SITE.currency}`,
-      `${salePrice(p.price)}.00 ${SITE.currency}`,
-      SALE_WINDOW,
+      // istekla akcija se ne šalje Meta katalogu
+      SALE_OVER ? "" : `${salePrice(p.price)}.00 ${SITE.currency}`,
+      SALE_OVER ? "" : SALE_WINDOW,
       `${SITE.url}/proizvod/${p.slug}/`,
       img(1),
       extra,

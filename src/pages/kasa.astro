@@ -1,4 +1,6 @@
 ---
+import { SALE_OVER } from "../lib/sale";
+import { PROMO_OVER } from "../lib/promo";
 import Base from "../layouts/Base.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import { SITE } from "../data/site";
@@ -102,10 +104,12 @@ import { withBase } from "../lib/url";
 
       <aside class="co__summary">
         <h2>Vaša porudžbina</h2>
-        <p class="co__sale on-sale"><b>Crni petak −20%</b> je već uračunat u cene. Akcija traje do nedelje u ponoć <span data-sale-countdown></span></p>
+        {!SALE_OVER && (
+          <p class="co__sale on-sale"><b>Crni petak −20%</b> je već uračunat u cene. Akcija traje do nedelje u ponoć <span data-sale-countdown></span></p>
+        )}
         <ul class="co__items" data-items></ul>
         <div class="co__line"><span>Međuzbir</span><span class="price" data-subtotal></span></div>
-        <div class="co__line co__promo" data-promo-row style="display:none"><span>2+1 na modlice</span><span class="price" data-promo-amount></span></div>
+        <div class="co__line co__promo" data-promo-row style="display:none"><span>{PROMO_OVER ? "Popust" : "2+1 na modlice"}</span><span class="price" data-promo-amount></span></div>
         <div class="co__line"><span>Dostava</span><span data-shipping></span></div>
         <div class="co__line co__total"><span>Ukupno</span><span class="price" data-total></span></div>
         <p class="co__hint" data-ship-hint></p>

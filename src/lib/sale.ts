@@ -19,6 +19,9 @@ export const SALE = {
   untilText: "do nedelje u ponoć",
 } as const;
 
+/** Akcija je prošla u trenutku objavljivanja: njeni natpisi i cene se tada uopšte ne ugrađuju u stranice. */
+export const SALE_OVER = Date.now() >= SALE.endsAt;
+
 /** Akcijska cena: 1200 -> 960 */
 export function salePrice(price: number): number {
   return Math.round((price * (100 - SALE.percent)) / 100);

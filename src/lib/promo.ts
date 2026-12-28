@@ -13,6 +13,9 @@ export const PROMO = {
   untilText: "do 20.12.",
 } as const;
 
+/** Prošla u trenutku objavljivanja: natpisi "2+1" se tada ne ugrađuju u stranice. */
+export const PROMO_OVER = Date.now() > PROMO.endsAt;
+
 export function inPromoWindow(now = Date.now()): boolean {
   return now <= PROMO.endsAt;
 }

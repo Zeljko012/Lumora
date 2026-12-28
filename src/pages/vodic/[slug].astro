@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import { SITE } from "../../data/site";
 import { GUIDES, getGuide } from "../../data/seo";
-import { withBase } from "../../lib/url";
+import { withBase, siteUrl } from "../../lib/url";
 
 export function getStaticPaths() {
   return GUIDES.map((g) => ({ params: { slug: g.slug } }));
@@ -13,7 +13,7 @@ const { slug } = Astro.params as { slug: string };
 const g = getGuide(slug)!;
 const others = GUIDES.filter((x) => x.slug !== g.slug);
 
-const url = new URL(`/vodic/${g.slug}`, SITE.url).href;
+const url = siteUrl(`/vodic/${g.slug}`);
 const articleLd = {
   "@context": "https://schema.org",
   "@type": "Article",
