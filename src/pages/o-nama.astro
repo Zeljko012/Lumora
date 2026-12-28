@@ -3,6 +3,8 @@ import Base from "../layouts/Base.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import { SITE } from "../data/site";
 import { money } from "../lib/format";
+import { ABOUT } from "../data/seller";
+import { withBase } from "../lib/url";
 ---
 
 <Base
@@ -18,6 +20,14 @@ import { money } from "../lib/format";
         dekoracije za dom — vaze, figure i svećnjake — spajajući digitalni dizajn i
         precizne 3D štampe.
       </p>
+
+      {ABOUT.story && (
+        <>
+          <h2>{ABOUT.name ? `Ko pravi Lumoru: ${ABOUT.name}` : "Ko pravi Lumoru"}</h2>
+          {ABOUT.photo && <img class="about__photo" src={withBase(ABOUT.photo)} alt="Lumora radionica" loading="lazy" />}
+          <p>{ABOUT.story}</p>
+        </>
+      )}
 
       <h2>Kako nastaje jedan komad</h2>
       <p>
@@ -60,6 +70,11 @@ import { money } from "../lib/format";
 <style>
   .prose {
     padding-block: 0.5rem 2rem;
+  }
+  .about__photo {
+    width: 100%;
+    max-width: 32rem;
+    border-radius: var(--radius-lg);
   }
   .prose h1 {
     font-size: var(--step-3);

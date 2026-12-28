@@ -24,6 +24,7 @@ export const SITE = {
   email: "homedecorlumora@gmail.com",
   phone: "+381 69 400 70 70",
   phoneHref: "tel:+381694007070",
+  viberHref: "viber://chat?number=%2B381694007070",
   /** Bez grada/sedišta namerno — samo zemlja proizvodnje i dostave. */
   address: {
     country: "Srbija",

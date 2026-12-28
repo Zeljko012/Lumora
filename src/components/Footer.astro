@@ -1,6 +1,8 @@
 ---
 import { SITE } from "../data/site";
 import { withBase } from "../lib/url";
+import { sellerRows } from "../data/seller";
+const seller = sellerRows();
 const year = new Date().getFullYear();
 const L = withBase;
 ---
@@ -53,6 +55,12 @@ const L = withBase;
       </ul>
     </nav>
   </div>
+
+  {seller.length > 0 && (
+    <div class="container foot-seller">
+      {seller.map((r) => <span>{r.label}: {r.value}</span>)}
+    </div>
+  )}
 
   <div class="container foot-legal">
     <span>© {year} {SITE.name}. Sva prava zadržana.</span>
@@ -126,6 +134,14 @@ const L = withBase;
   }
   li a:hover {
     color: var(--accent);
+  }
+  .foot-seller {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+    margin-top: 2rem;
+    color: var(--ink-soft);
+    font-size: 0.8rem;
   }
   .foot-legal {
     display: flex;

@@ -1,0 +1,15 @@
+# RECENZIJE KUPACA
+#
+# Ovde se upisuju SAMO prave recenzije, uz dozvolu kupca. Dok je spisak prazan, na sajtu se ništa ne prikazuje.
+# Svaka recenzija je jedan blok, a između blokova ide prazan red. Redovi koji počinju sa # se preskaču.
+#
+# Primer (bez znaka #):
+#
+# proizvod: https://www.homedecorlumora.com/proizvod/maska-figura/
+# ime: Ime kupca
+# datum: 5.1.2027.
+# tekst: Ovde ide ono što je kupac napisao.
+# slika: maska-kupac.webp
+#
+# "slika" nije obavezna. Ako je ima, fajl se stavlja u public/images/recenzije/
+

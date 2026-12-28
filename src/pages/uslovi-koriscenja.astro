@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import { SITE } from "../data/site";
+import { sellerRows } from "../data/seller";
 import { money } from "../lib/format";
 const updated = "2026";
 ---
@@ -75,6 +76,16 @@ const updated = "2026";
 
       <h2>8. Kontakt</h2>
       <p>{SITE.legalName}, {SITE.address.country} · {SITE.email}</p>
+      {sellerRows().length > 0 && (
+        <p>
+          {sellerRows().map((r) => (
+            <>
+              {r.label}: {r.value}
+              <br />
+            </>
+          ))}
+        </p>
+      )}
     </article>
   </div>
 </Base>

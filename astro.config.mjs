@@ -1,4 +1,5 @@
 // @ts-check
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
@@ -16,6 +17,8 @@ export default defineConfig({
   output: "static",
   adapter: PAGES ? undefined : vercel(),
   trailingSlash: "ignore",
+  // folder projekta, da src/lib/photos.ts nađe slike bez obzira odakle je pokrenut
+  vite: { define: { "import.meta.env.PROJECT_ROOT": JSON.stringify(fileURLToPath(new URL(".", import.meta.url))) } },
   prefetch: {
     prefetchAll: true,
     defaultStrategy: "viewport",

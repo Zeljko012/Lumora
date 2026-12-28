@@ -1,0 +1,63 @@
+---
+import type { Review } from "../lib/reviews";
+import { withBase } from "../lib/url";
+
+interface Props {
+  reviews: Review[];
+}
+const { reviews } = Astro.props;
+---
+
+{
+  reviews.length > 0 && (
+    <section class="section reviews" aria-labelledby="reviews-h">
+      <h2 id="reviews-h">Utisci kupaca</h2>
+      <ul>
+        {reviews.map((r) => (
+          <li>
+            {r.photo && <img src={withBase(`/images/recenzije/${r.photo}`)} alt={`Fotografija kupca: ${r.name}`} width="320" height="320" loading="lazy" />}
+            <p>{r.text}</p>
+            <footer>
+              <b>{r.name}</b> · <span>{r.date}</span>
+            </footer>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .reviews ul {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+  }
+  .reviews li {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .reviews img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .reviews p {
+    margin: 0;
+  }
+  .reviews footer {
+    margin-top: auto;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+</style>

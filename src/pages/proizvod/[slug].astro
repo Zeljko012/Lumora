@@ -6,6 +6,10 @@ import Price from "../../components/Price.astro";
 import { SALE } from "../../lib/sale";
 import { SITE, PRODUCT_COLORS, defaultColorOf } from "../../data/site";
 import BuyBar from "../../components/BuyBar.astro";
+import ViberButton from "../../components/ViberButton.astro";
+import Reviews from "../../components/Reviews.astro";
+import { reviewsFor } from "../../lib/reviews";
+import { extraPhotos, colorPhotos } from "../../lib/photos";
 import { MODLICE_THEME_OF } from "../../data/modlice";
 import {
   PRODUCTS,
@@ -39,20 +43,32 @@ const copy = PRODUCT_COPY[p.slug];
 const pageTitle = copy?.title ?? p.seoTitle;
 
 // pitanja: jedno specifično za proizvod, jedno za kategoriju i dva opšta
+const ownFaqs = copy ? [copy.faq].flat() : [];
+// opšte pitanje se ne dodaje kad proizvod već ima svoje na istu temu
+const ownCovers: Partial<Record<typeof p.category, boolean>> = {
+  vaze: ownFaqs.some((f) => /vodom/i.test(f.q)),
+  figure: ownFaqs.some((f) => /gde .*stoji/i.test(f.q)),
+  svecnjaci: ownFaqs.some((f) => /svećic/i.test(f.q) && /(dobija|u kompletu)/i.test(f.a)),
+};
+const ownColor = ownFaqs.some((f) => /boju za svaki komad/i.test(f.q));
 const faqs = [
-  ...(copy ? [copy.faq].flat() : []),
-  CATEGORY_FAQ[p.category],
+  ...ownFaqs,
+  ...(ownCovers[p.category] ? [] : [CATEGORY_FAQ[p.category]]),
   ...(p.priceNote ? [{ q: "Da li se cena odnosi na jedan komad?", a: p.priceNote.replace(/^Napomena:\s*/, "").replace(/^./, (c) => c.toUpperCase()) }] : []),
   {
     q: "Koliko traje izrada i dostava?",
     a: `Komad se štampa po porudžbini, izrada i slanje obično traju ${SITE.deliveryTime}, a pred praznike ${SITE.deliveryTimeBusy}. Dostava kurirskom službom po celoj Srbiji, plaćanje pouzećem.`,
   },
-  modl
-    ? { q: "Mogu li da poručim modlice zajedno sa dekoracijom?", a: "Da, korpa je zajednička za ceo sajt. Dostava je besplatna za modlice od 3.000 RSD, a za celu porudžbinu (modlice i dekoracija zajedno) preko 6.000 RSD." }
-    : {
-        q: "Mogu li da izaberem boju?",
-        a: `Da, komad je dostupan u ${swatches.length} boja: ${swatches.map((c) => c.label.toLowerCase()).join(", ")}. Boju birate pri poručivanju.`,
-      },
+  ...(modl
+    ? [{ q: "Mogu li da poručim modlice zajedno sa dekoracijom?", a: "Da, korpa je zajednička za ceo sajt. Dostava je besplatna za modlice od 3.000 RSD, a za celu porudžbinu (modlice i dekoracija zajedno) preko 6.000 RSD." }]
+    : ownColor
+      ? []
+      : [
+          {
+            q: "Mogu li da izaberem boju?",
+            a: `Da, komad je dostupan u ${swatches.length} boja: ${swatches.map((c) => c.label.toLowerCase()).join(", ")}. Boju birate pri poručivanju.`,
+          },
+        ]),
 ];
 const faqLd = {
   "@context": "https://schema.org",
@@ -117,11 +133,16 @@ const specs = p.dimension
   .map((s) => s.trim())
   .filter(Boolean);
 
-const gallery = p.images.map((im) => ({
-  src: withBase(im.src),
-  zoom: withBase(im.src.replace(".webp", "-lg.webp")),
-  alt: im.alt,
-}));
+const gallery = [
+  ...p.images.map((im) => ({ src: im.src, zoom: im.src.replace(".webp", "-lg.webp"), alt: im.alt })),
+  ...extraPhotos(p.slug, p.name),
+].map((im) => ({ src: withBase(im.src), zoom: withBase(im.zoom), alt: im.alt }));
+const byColor = Object.fromEntries(
+  Object.entries(colorPhotos(p.slug, p.name, swatches)).map(([k, im]) => [k, { src: withBase(im.src), zoom: withBase(im.zoom), alt: im.alt }]),
+);
+// ako postoji slika početne boje, ona je prva koju kupac vidi
+const mainImage = (startColor && byColor[startColor.key]) || gallery[0];
+const reviews = reviewsFor(p.slug);
 ---
 
 <Base
@@ -154,9 +175,13 @@ const gallery = p.images.map((im) => ({
           {off && <span class="pill pill--sale gallery__badge">−{off}%</span>}
           <img
             data-main
-            src={gallery[0]?.src}
-            data-zoom={gallery[0]?.zoom}
-            alt={gallery[0]?.alt}
+            src={mainImage?.src}
+            data-zoom={mainImage?.zoom}
+            alt={mainImage?.alt}
+            data-first-src={gallery[0]?.src}
+            data-first-zoom={gallery[0]?.zoom}
+            data-first-alt={gallery[0]?.alt}
+            data-color-shown={mainImage !== gallery[0] || undefined}
             width="1000"
             height="1250"
             fetchpriority="high"
@@ -169,7 +194,8 @@ const gallery = p.images.map((im) => ({
                 <button
                   type="button"
                   role="tab"
-                  aria-selected={i === 0 ? "true" : "false"}
+                  aria-selected={im.src === mainImage?.src ? "true" : "false"}
+                  aria-label={`Slika ${i + 1} od ${gallery.length}: ${im.alt}`}
                   data-thumb
                   data-src={im.src}
                   data-zoom={im.zoom}
@@ -285,6 +311,9 @@ const gallery = p.images.map((im) => ({
                       value={c.key}
                       data-label={c.label}
                       checked={c.key === startColor?.key}
+                      data-photo={byColor[c.key]?.src}
+                      data-photo-zoom={byColor[c.key]?.zoom}
+                      data-photo-alt={byColor[c.key]?.alt}
                       required
                     />
                     <span aria-hidden="true" />
@@ -377,6 +406,8 @@ const gallery = p.images.map((im) => ({
             </p>
           )
         }
+
+        <ViberButton />
 
         <ul class="usp">
           {modl ? (
@@ -487,6 +518,8 @@ const gallery = p.images.map((im) => ({
       </div>
     </section>
 
+    <Reviews reviews={reviews} />
+
     <section class="section pfaq">
       <h2>Česta pitanja</h2>
       <div class="acc">
@@ -583,6 +616,10 @@ const gallery = p.images.map((im) => ({
     top: 0.8rem;
     left: 0.8rem;
     z-index: 2;
+  }
+  .info :global(.viber) {
+    width: 100%;
+    margin-top: 0.75rem;
   }
   .gallery__note {
     margin: 0.7rem 0 0;
@@ -1076,15 +1113,35 @@ const gallery = p.images.map((im) => ({
   const gallery = document.querySelector<HTMLElement>("[data-gallery]");
   if (gallery) {
     const main = gallery.querySelector<HTMLImageElement>("[data-main]")!;
-    gallery.querySelectorAll<HTMLButtonElement>("[data-thumb]").forEach((btn) => {
+    const thumbs = [...gallery.querySelectorAll<HTMLButtonElement>("[data-thumb]")];
+    const show = (src: string, zoom: string, alt: string) => {
+      main.src = src;
+      main.dataset.zoom = zoom;
+      main.alt = alt;
+      thumbs.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.src === src)));
+    };
+    // poslednja umanjena slika koju je kupac sam izabrao
+    let picked: HTMLButtonElement | undefined;
+    let colorShown = "colorShown" in main.dataset;
+    thumbs.forEach((btn) => {
       btn.addEventListener("click", () => {
-        main.src = btn.dataset.src!;
-        main.dataset.zoom = btn.dataset.zoom!;
-        main.alt = btn.dataset.alt || "";
-        gallery
-          .querySelectorAll("[data-thumb]")
-          .forEach((b) => b.setAttribute("aria-selected", "false"));
-        btn.setAttribute("aria-selected", "true");
+        picked = btn;
+        colorShown = false;
+        show(btn.dataset.src!, btn.dataset.zoom!, btn.dataset.alt || "");
+      });
+    });
+    // slika po boji: prikaže se kad postoji; boja bez svoje slike ne menja i ne prefarbava ništa
+    document.querySelectorAll<HTMLInputElement>('input[name="color"]').forEach((r) => {
+      r.addEventListener("change", () => {
+        const d = r.dataset;
+        if (d.photo) {
+          colorShown = true;
+          show(d.photo, d.photoZoom!, d.photoAlt || "");
+        } else if (colorShown) {
+          colorShown = false;
+          if (picked) show(picked.dataset.src!, picked.dataset.zoom!, picked.dataset.alt || "");
+          else show(main.dataset.firstSrc!, main.dataset.firstZoom!, main.dataset.firstAlt || "");
+        }
       });
     });
     main.addEventListener("click", () => {

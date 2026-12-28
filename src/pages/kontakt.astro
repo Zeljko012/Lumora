@@ -2,6 +2,10 @@
 import Base from "../layouts/Base.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import { SITE } from "../data/site";
+import ViberButton from "../components/ViberButton.astro";
+import { sellerRows } from "../data/seller";
+
+const seller = sellerRows();
 ---
 
 <Base
@@ -32,7 +36,14 @@ import { SITE } from "../data/site";
               {SITE.social.instagramHandle}
             </a>
           </li>
+          {seller.map((r) => (
+            <li>
+              <span>{r.label}</span>
+              <span class="contact__value">{r.value}</span>
+            </li>
+          ))}
         </ul>
+        <div class="contact__viber"><ViberButton /></div>
         <p class="contact__note">
           Radno vreme za poruke: ponedeljak–subota, 9–20h. Porudžbine se obrađuju i
           vikendom.
@@ -84,6 +95,9 @@ import { SITE } from "../data/site";
     gap: 1rem;
     padding-bottom: 0.9rem;
     border-bottom: 1px solid var(--line);
+  }
+  .contact__viber {
+    margin-top: 1.25rem;
   }
   .contact__list span:first-child {
     font: 500 0.74rem/1.6 var(--font-mono);
