@@ -34,5 +34,9 @@ Dok si prijavljen u aplikaciju, sajt te namerno ne meri. Za proveru otvori sajt 
 
 Chrome ekstenzija **Meta Pixel Helper**: prihvati kolačiće, otvori proizvod, dodaj u korpu, otvori kasu i pošalji porudžbinu. Mora da se vide svih pet događaja.
 
-## Conversions API (opciono, kasnije)
-Pixel gubi deo događaja zbog blokatora i iPhone-a. Serverski Purchase poziv se dodaje u `src/pages/api/order.ts` sa istim `event_id` (broj porudžbine). Treba **Access Token** iz Events Manager-a (Settings → Conversions API) koji ide u Vercel kao `META_CAPI_TOKEN` (nikad u kod, ni u razgovor). Napomena: serverski događaj se sme poslati samo za kupce koji su prihvatili kolačiće, pa treba preneti saglasnost sa sajta.
+## Conversions API
+Svaki događaj iz tabele ide i sa servera (`src/pages/api/capi.ts`), sa istim `eventID` kao u pregledaču, pa ih Meta spaja. Šalje se samo posle „Prihvatam", uz IP adresu, vrstu pregledača i `_fbp`/`_fbc`; bez imena, telefona i mejla.
+
+Potreban je **Access Token** (Events Manager → skup podataka → Settings → Conversions API → Generate access token). Unosi se u Vercel kao `META_CAPI_TOKEN` (Production), nikad u kod ni u razgovor, pa nova objava sajta.
+
+Provera: `https://www.homedecorlumora.com/api/capi` mora da vrati `"enabled": true`; u Events Manager-u uz događaje treba da piše „Browser · Server".

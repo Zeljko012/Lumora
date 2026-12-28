@@ -97,13 +97,54 @@ function load(): void {
     document.head.appendChild(s);
   }
   w.fbq!("init", SITE.metaPixelId);
-  w.fbq!("track", "PageView");
+  send("PageView");
+}
+
+function cookie(name: string): string | undefined {
+  return document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`))?.[1];
+}
+
+/** Oznaka klika na oglas: kolačić koji pravi Meta, ili iz adrese ako ga još nema. */
+function clickId(): string | undefined {
+  const saved = cookie("_fbc");
+  if (saved) return saved;
+  const id = new URLSearchParams(location.search).get("fbclid");
+  return id ? `fb.1.${Date.now()}.${id}` : undefined;
+}
+
+/** Adresa stranice bez ličnih oznaka (ostaju samo oznake oglasa). */
+function pageUrl(): string {
+  const q = [...new URLSearchParams(location.search)].filter(([k]) => k === "fbclid" || k.startsWith("utm_"));
+  return location.origin + location.pathname + (q.length ? `?${new URLSearchParams(q)}` : "");
+}
+
+/** Isti događaj preko našeg servera (Conversions API, v. pages/api/capi.ts). */
+function relay(name: string, id: string, data?: Record<string, unknown>): void {
+  const url = pageUrl();
+  const fbc = clickId();
+  const post = () =>
+    void fetch("/api/capi", {
+      method: "POST",
+      keepalive: true,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, id, url, data, fbp: cookie("_fbp"), fbc }),
+    }).catch(() => {});
+  // Meta pravi _fbp tek kad se njen kod učita; malo se sačeka da događaj ne ode bez te oznake
+  if (cookie("_fbp")) post();
+  else window.setTimeout(post, 1500);
+}
+
+/** Jedan događaj, i iz pregledača i sa servera, sa istim eventID (Meta ih broji kao jedan). */
+function send(event: string, params?: Record<string, unknown>, opts?: Record<string, unknown>): void {
+  const eventID = String(opts?.eventID ?? `${event}.${Date.now().toString(36)}.${Math.random().toString(36).slice(2, 10)}`);
+  window.fbq!("track", event, params ?? {}, { ...opts, eventID });
+  relay(event, eventID, params);
 }
 
 function flush(): void {
   while (pending.length) {
     const [event, params, opts] = pending.shift()!;
-    window.fbq!("track", event, params ?? {}, opts ?? {});
+    send(event, params, opts);
   }
 }
 
@@ -139,7 +180,7 @@ export function px(event: string, params0?: Record<string, unknown>, opts?: Reco
   if (c === "denied") return;
   if (c === "granted") {
     load();
-    window.fbq!("track", event, params ?? {}, opts ?? {});
+    send(event, params, opts);
   } else {
     pending.push([event, params, opts]);
   }
