@@ -9,7 +9,8 @@ export function LiveSite({ ordersToday }: { ordersToday: number }) {
     d.setHours(0, 0, 0, 0)
     return d.getTime()
   }, [])
-  const s = useVisitStats(from, Date.now())
+  // `to` mora biti stabilan: Date.now() ovde pravi beskonačnu petlju zahteva. Hook sam uzima trenutno vreme pri svakom osvežavanju.
+  const s = useVisitStats(from, from)
   if (!s) return null
   const conv = s.visitors > 0 ? (ordersToday / s.visitors) * 100 : null
   return (
